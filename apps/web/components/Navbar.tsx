@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
@@ -20,10 +20,26 @@ export function Navbar() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const { items } = useCart();
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cartCount = useMemo(
     () => items.reduce((sum, item) => sum + item.quantity, 0),
     [items]
   );
+  const openMega = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    setMegaOpen(true);
+  };
+  const closeMega = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+    }
+    closeTimer.current = setTimeout(() => {
+      setMegaOpen(false);
+    }, 120);
+  };
 
   return (
     <header className="border-b border-black/10 bg-white">
@@ -34,8 +50,8 @@ export function Navbar() {
         <nav className="relative hidden items-center gap-6 text-sm font-semibold uppercase text-slate md:flex">
           <div
             className="relative"
-            onMouseEnter={() => setMegaOpen(true)}
-            onMouseLeave={() => setMegaOpen(false)}
+            onMouseEnter={openMega}
+            onMouseLeave={closeMega}
           >
             <Link
               href="/products"
@@ -50,6 +66,8 @@ export function Navbar() {
             <ProductsMegaMenu
               open={megaOpen}
               onNavigate={() => setMegaOpen(false)}
+              onOpen={openMega}
+              onClose={closeMega}
             />
           </div>
           {navItems.map((item) => (
