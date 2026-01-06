@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/lib/cart";
 
 const navItems = [
   { label: "Editions", href: "/products?category=systems" },
@@ -72,6 +74,11 @@ export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
+  const { items } = useCart();
+  const cartCount = useMemo(
+    () => items.reduce((sum, item) => sum + item.quantity, 0),
+    [items]
+  );
 
   return (
     <header className="border-b border-black/10 bg-white">
@@ -155,7 +162,15 @@ export function Navbar() {
             <Link href="/account">Login</Link>
           </Button>
           <Button asChild>
-            <Link href="/cart">Warenkorb</Link>
+            <Link href="/cart" className="relative flex items-center gap-2">
+              <ShoppingCart size={18} />
+              <span className="sr-only">Warenkorb</span>
+              {cartCount > 0 && (
+                <span className="absolute -right-2 -top-2 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1 text-[10px] text-white">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
           </Button>
           <button
             className="rounded-lg border border-black/10 px-3 py-2 text-xs uppercase text-slate md:hidden"
