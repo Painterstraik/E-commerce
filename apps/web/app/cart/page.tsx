@@ -36,10 +36,10 @@ export default function CartPage() {
         </p>
 
         {items.length === 0 ? (
-          <div className="mt-10 grid gap-8 lg:grid-cols-[1.3fr,1fr]">
+          <div className="mt-10 grid gap-8 lg:grid-cols-[3fr,1fr]">
             <div className="rounded-3xl border border-black/10 bg-white p-8 shadow-soft">
               <div
-                className="h-72 rounded-2xl bg-cover bg-center"
+                className="h-80 rounded-2xl bg-cover bg-center"
                 style={{
                   backgroundImage:
                     "url(https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80)"
