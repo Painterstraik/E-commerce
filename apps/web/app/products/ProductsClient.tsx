@@ -16,6 +16,7 @@ export default function ProductsClient() {
     searchParams.get("category") ?? "all"
   );
   const [maxPrice, setMaxPrice] = useState<number>(2000);
+  const [pendingMaxPrice, setPendingMaxPrice] = useState<number>(2000);
   const { addItem } = useCart();
 
   useEffect(() => {
@@ -27,6 +28,10 @@ export default function ProductsClient() {
     setQuery(searchParams.get("q") ?? "");
     setFilter(searchParams.get("category") ?? "all");
   }, [searchParams]);
+
+  useEffect(() => {
+    setPendingMaxPrice(maxPrice);
+  }, []);
 
   const categoryMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -73,8 +78,10 @@ export default function ProductsClient() {
               min={0}
               max={3000}
               step={100}
-              value={maxPrice}
-              onChange={(event) => setMaxPrice(Number(event.target.value))}
+              value={pendingMaxPrice}
+              onChange={(event) => setPendingMaxPrice(Number(event.target.value))}
+              onMouseUp={() => setMaxPrice(pendingMaxPrice)}
+              onTouchEnd={() => setMaxPrice(pendingMaxPrice)}
               className="mt-2 w-full accent-primary"
               list="price-marks"
             />
