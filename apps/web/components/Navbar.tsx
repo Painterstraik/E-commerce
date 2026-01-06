@@ -17,6 +17,7 @@ const navItems = [
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const { items } = useCart();
   const cartCount = useMemo(
@@ -31,17 +32,25 @@ export function Navbar() {
           Bubble PC Shop
         </Link>
         <nav className="relative hidden items-center gap-6 text-sm font-semibold uppercase text-slate md:flex">
-          <div className="relative group">
+          <div
+            className="relative"
+            onMouseEnter={() => setMegaOpen(true)}
+            onMouseLeave={() => setMegaOpen(false)}
+          >
             <Link
               href="/products"
               className={`flex items-center gap-2 hover:text-primary ${
                 pathname === "/products" ? "text-primary" : "text-slate"
               }`}
+              onClick={() => setMegaOpen(false)}
             >
               Produkte
               <span className="text-xs">v</span>
             </Link>
-            <ProductsMegaMenu />
+            <ProductsMegaMenu
+              open={megaOpen}
+              onNavigate={() => setMegaOpen(false)}
+            />
           </div>
           {navItems.map((item) => (
             <Link
