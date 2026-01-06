@@ -37,7 +37,7 @@ export default function CartPage() {
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-black/10">
                 <CreditCard size={16} />
               </span>
-              Checkout
+              Kasse
               <span className="hidden text-muted md:inline">———</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-black/10">
                 <PackageCheck size={16} />
@@ -137,10 +137,10 @@ export default function CartPage() {
                 </div>
               </div>
               <div className="mt-6 rounded-2xl bg-blue/80 p-4">
-                <p className="text-xs text-white/80">Coupon</p>
+                <p className="text-xs text-white/80">Gutschein</p>
                 <div className="mt-2 flex items-center gap-2">
                   <input
-                    placeholder="Code eingeben"
+                    placeholder="Gutscheincode"
                     className="w-full rounded-lg border border-white/20 bg-transparent px-3 py-2 text-sm text-white placeholder:text-white/60"
                   />
                   <button className="rounded-lg bg-white/10 px-3 py-2 text-sm">
