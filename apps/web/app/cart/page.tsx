@@ -152,7 +152,9 @@ export default function CartPage() {
                 <span>Gesamt</span>
                 <span>{total.toFixed(2)} EUR</span>
               </div>
-              <Button className="mt-6 w-full">Zur Kasse</Button>
+              <Button asChild className="mt-6 w-full">
+                <Link href="/checkout">Zur Kasse</Link>
+              </Button>
             </div>
           </div>
         </div>
