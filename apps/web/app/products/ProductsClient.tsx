@@ -4,20 +4,15 @@ import { useSearchParams } from "next/navigation";
 
 export default function ProductsClient() {
   const searchParams = useSearchParams();
-
   const q = searchParams.get("q") ?? "";
   const category = searchParams.get("category") ?? "all";
 
   return (
-    <div>
-      <div className="mb-4 text-sm opacity-80">
-        Filter: <b>{category}</b> | Suche: <b>{q || "—"}</b>
+    <div className="rounded-2xl border border-black/10 bg-white p-6 shadow-soft">
+      <div className="text-sm text-muted">
+        Filter: q="{q}" | category="{category}"
       </div>
-
-      {/* Hier kommt dein echtes Listing/Filter UI rein */}
-      <div className="grid gap-4">
-        <div className="rounded-lg border p-4">Produktliste…</div>
-      </div>
+      <div className="mt-4 text-sm text-muted">Produktliste folgt…</div>
     </div>
   );
 }
