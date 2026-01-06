@@ -47,6 +47,27 @@ const megaLinks = [
   }
 ];
 
+const megaCards = [
+  {
+    label: "PC Systeme",
+    href: "/products?category=systems",
+    imageUrl:
+      "https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    label: "Komponenten",
+    href: "/products?category=components",
+    imageUrl:
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    label: "Reinigung",
+    href: "/products?category=cleaning",
+    imageUrl:
+      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=500&q=80"
+  }
+];
+
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -72,8 +93,8 @@ export function Navbar() {
               <span className="text-xs">v</span>
             </button>
             {megaOpen && (
-              <div className="absolute left-0 top-10 z-20 w-[760px] rounded-2xl border border-black/10 bg-white p-5 shadow-soft">
-                <div className="grid gap-6 md:grid-cols-3">
+              <div className="absolute left-0 top-10 z-20 w-[860px] rounded-2xl border border-black/10 bg-white p-5 shadow-soft">
+                <div className="grid gap-6 md:grid-cols-[1fr,1fr,1fr,1.2fr]">
                   {megaLinks.map((group) => (
                     <div key={group.title}>
                       <p className="text-xs font-semibold uppercase text-muted">
@@ -91,17 +112,26 @@ export function Navbar() {
                           </Link>
                         ))}
                       </div>
-                      <div className="mt-4 rounded-xl border border-black/10 bg-mist p-3">
-                        <div
-                          className="h-20 w-full rounded-lg bg-cover bg-center"
-                          style={{ backgroundImage: `url(${group.imageUrl})` }}
-                        />
-                        <p className="mt-2 text-xs font-semibold uppercase text-slate">
-                          {group.imageLabel}
-                        </p>
-                      </div>
                     </div>
                   ))}
+                  <div className="grid gap-3">
+                    {megaCards.map((card) => (
+                      <Link
+                        key={card.label}
+                        href={card.href}
+                        className="rounded-xl border border-black/10 bg-mist p-3 hover:shadow-soft"
+                        onClick={() => setMegaOpen(false)}
+                      >
+                        <div
+                          className="h-20 w-full rounded-lg bg-cover bg-center"
+                          style={{ backgroundImage: `url(${card.imageUrl})` }}
+                        />
+                        <p className="mt-2 text-xs font-semibold uppercase text-slate">
+                          {card.label}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
