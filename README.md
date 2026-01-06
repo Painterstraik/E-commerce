@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Bubble PC Shop Monorepo
 
 Modernes E-Commerce Setup fuer PC Komponenten und Reinigungsutensilien.
@@ -69,3 +70,7 @@ Setze dann `NEXT_PUBLIC_API_URL` im Frontend auf die Backend URL.
 
 ## Stripe Placeholder
 Im Backend ist ein Platzhalter fuer Stripe vorgesehen. Aktuell werden Bestellungen ohne Zahlung gespeichert.
+=======
+# E-commerce
+Project for Module XXXXXX
+>>>>>>> 79a5265f106ff545f0b9b984dccf1b36517a3146
