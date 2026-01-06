@@ -1,0 +1,17 @@
+{
+  "name": "ecommerce-shop",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "pnpm -C apps/web dev",
+    "build:web": "pnpm -C apps/web build",
+    "lint:web": "pnpm -C apps/web lint",
+    "dev:api": "python -m uvicorn apps.api.main:app --reload --port 8000",
+    "format": "pnpm -C apps/web format",
+    "typecheck": "pnpm -C apps/web typecheck"
+  }
+}

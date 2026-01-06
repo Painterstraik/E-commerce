@@ -1,0 +1,35 @@
+import Link from "next/link";
+import { Product } from "@acme/shared";
+import { Button } from "@/components/ui/button";
+
+export function ProductCard({
+  product,
+  onAdd
+}: {
+  product: Product;
+  onAdd?: (product: Product) => void;
+}) {
+  return (
+    <div className="rounded-xl border border-white/10 bg-bubble/80 p-4 shadow-soft">
+      <div
+        className="aspect-[4/3] w-full rounded-lg bg-gradient-to-br from-white/5 to-white/10 bg-cover bg-center"
+        style={product.image_url ? { backgroundImage: `url(${product.image_url})` } : undefined}
+      />
+      <div className="mt-4 flex items-start justify-between gap-3">
+        <div>
+          <h3 className="font-display text-lg">{product.name}</h3>
+          <p className="mt-1 text-xs text-muted">{product.description}</p>
+        </div>
+        <span className="text-sm text-accent">{product.price.toFixed(2)} EUR</span>
+      </div>
+      <div className="mt-4 flex items-center justify-between">
+        <Link href={`/products/${product.slug}`} className="text-xs text-glow">
+          Details
+        </Link>
+        <Button size="sm" onClick={() => onAdd?.(product)}>
+          In den Warenkorb
+        </Button>
+      </div>
+    </div>
+  );
+}

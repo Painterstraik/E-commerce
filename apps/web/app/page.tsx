@@ -1,0 +1,279 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { AnimatedSection } from "@/components/AnimatedSection";
+import { Button } from "@/components/ui/button";
+import { HeroSlider } from "@/components/HeroSlider";
+
+const highlights = [
+  "30 Tage Rueckgaberecht",
+  "3 Jahre Garantie",
+  "Lebenslanger Support",
+  "0% Finanzierung"
+];
+
+const latestConfigs = [
+  {
+    title: "Nova Strike 2024",
+    desc: "RTX 4070 Super, 32GB DDR5, 2TB NVMe.",
+    price: "1.899 EUR",
+    image:
+      "https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    title: "Creator Forge Z",
+    desc: "Ryzen 9, 64GB RAM, leiser Airflow.",
+    price: "2.499 EUR",
+    image:
+      "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    title: "Office Breeze",
+    desc: "Kompakt, leise, energieeffizient.",
+    price: "899 EUR",
+    image:
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80"
+  }
+];
+
+const guides = [
+  {
+    slug: "pc-pflege",
+    title: "User Guide: PC Pflege",
+    desc: "So haeltst du dein System sauber und schnell.",
+    image:
+      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    slug: "komponentenwahl",
+    title: "FAQ: Komponentenwahl",
+    desc: "Welche GPU passt zu deinem Budget?",
+    image:
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    slug: "kabelmanagement",
+    title: "Guide: Kabelmanagement",
+    desc: "Clean Builds in 30 Minuten.",
+    image:
+      "https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=700&q=80"
+  }
+];
+
+const accessories = [
+  {
+    name: "CryoClean Air Blast",
+    price: "12,90 EUR",
+    image:
+      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    name: "PureIso 99",
+    price: "7,90 EUR",
+    image:
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    name: "StaticSafe Brush Set",
+    price: "11,50 EUR",
+    image:
+      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    name: "DustGuard Vacuum Mini",
+    price: "24,90 EUR",
+    image:
+      "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80"
+  }
+];
+
+const reviews = [
+  {
+    name: "Georg Graf",
+    text: "Top Build, schneller Versand und sauberer Support.",
+    rating: 5
+  },
+  {
+    name: "Miriam K.",
+    text: "Leiser PC, perfekte Beratung. Werde wieder bestellen.",
+    rating: 5
+  },
+  {
+    name: "Lukas P.",
+    text: "Preis-Leistung sehr gut, schneller Check-out.",
+    rating: 4
+  },
+  {
+    name: "Sophie W.",
+    text: "Setup kam sauber verpackt und sofort einsatzbereit.",
+    rating: 5
+  },
+  {
+    name: "Daniel R.",
+    text: "Gute Beratung bei Komponenten, Build sieht top aus.",
+    rating: 5
+  },
+  {
+    name: "Nico S.",
+    text: "Sehr leise unter Last, genau was ich wollte.",
+    rating: 4
+  },
+  {
+    name: "Aylin T.",
+    text: "Reinigungskit ist mega praktisch, schneller Versand.",
+    rating: 5
+  },
+  {
+    name: "Jonas M.",
+    text: "Konfigurator easy, Team hilft schnell bei Fragen.",
+    rating: 5
+  }
+];
+
+export default function HomePage() {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<string | null>(null);
+
+  async function handleNewsletter() {
+    setStatus(null);
+    const res = await fetch("/api/newsletter", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email })
+    });
+    if (res.ok) {
+      setStatus("Danke! Bitte Email bestaetigen, falls noetig.");
+      setEmail("");
+    } else {
+      setStatus("Bitte pruefe deine Email.");
+    }
+  }
+
+  return (
+    <div className="bg-hero-radial">
+      <HeroSlider />
+
+      <AnimatedSection className="container py-8">
+        <div className="grid gap-4 md:grid-cols-4">
+          {highlights.map((item) => (
+            <div
+              key={item}
+              className="rounded-xl border border-black/10 bg-white p-4 text-sm shadow-soft"
+            >
+              {item}
+            </div>
+          ))}
+        </div>
+      </AnimatedSection>
+
+      <AnimatedSection className="container py-10">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-2xl">Neueste Konfigurationen</h2>
+          <Link href="/products" className="text-sm text-primary">
+            Alle ansehen
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          {latestConfigs.map((item) => (
+            <div key={item.title} className="rounded-2xl bg-white p-6 shadow-soft">
+              <div
+                className="h-40 rounded-xl bg-cover bg-center"
+                style={{ backgroundImage: `url(${item.image})` }}
+              />
+              <h3 className="mt-4 font-display text-lg">{item.title}</h3>
+              <p className="mt-2 text-sm text-muted">{item.desc}</p>
+              <p className="mt-3 text-sm text-primary">{item.price}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-muted">
+          Frisch konfigurierte Systeme mit validierter Kompatibilitaet und Leistung.
+        </p>
+      </AnimatedSection>
+
+      <AnimatedSection className="container py-10">
+        <h2 className="font-display text-2xl">Guides & Artikel</h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          {guides.map((guide) => (
+            <div key={guide.title} className="rounded-2xl bg-white p-5 shadow-soft">
+              <div
+                className="h-40 rounded-xl bg-cover bg-center"
+                style={{ backgroundImage: `url(${guide.image})` }}
+              />
+              <h3 className="mt-4 font-display text-lg">{guide.title}</h3>
+              <p className="mt-2 text-sm text-muted">{guide.desc}</p>
+              <Button className="mt-4" variant="outline" asChild>
+                <Link href={`/guides/${guide.slug}`}>Weiterlesen</Link>
+              </Button>
+            </div>
+          ))}
+        </div>
+      </AnimatedSection>
+
+      <AnimatedSection className="container py-10">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-2xl">Zubehoer: Reinigung</h2>
+          <Link href="/products" className="text-sm text-primary">
+            Mehr Zubehoer
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-4 md:grid-cols-4">
+          {accessories.map((item) => (
+            <div key={item.name} className="rounded-xl bg-white p-4 shadow-soft">
+              <div
+                className="h-28 rounded-lg bg-cover bg-center"
+                style={{ backgroundImage: `url(${item.image})` }}
+              />
+              <p className="mt-3 text-sm">{item.name}</p>
+              <p className="text-xs text-muted">{item.price}</p>
+            </div>
+          ))}
+        </div>
+      </AnimatedSection>
+
+      <AnimatedSection className="container py-10">
+        <h2 className="font-display text-2xl">Kundenstimmen</h2>
+        <div className="mt-6 overflow-hidden">
+          <div className="marquee-track flex gap-4">
+            {[...reviews, ...reviews].map((review, index) => (
+              <div
+                key={`${review.name}-${index}`}
+                className="min-w-[260px] rounded-2xl bg-white p-6 shadow-soft"
+              >
+                <div className="text-primary">{"*".repeat(review.rating)}</div>
+                <p className="mt-3 text-sm">{review.text}</p>
+                <p className="mt-4 text-xs text-muted">{review.name}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </AnimatedSection>
+
+      <AnimatedSection className="container py-12">
+        <div className="rounded-2xl bg-white p-8 shadow-soft">
+          <div className="grid gap-6 md:grid-cols-[1.2fr,1fr]">
+            <div>
+              <h2 className="font-display text-2xl">Newsletter</h2>
+              <p className="mt-2 text-sm text-muted">
+                Erhalte Updates zu neuen Konfigurationen, Angeboten und Guides.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3">
+              <div className="flex gap-2">
+                <input
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="Deine Email"
+                  className="w-full rounded-lg border border-black/10 bg-transparent px-3 py-2 text-sm"
+                />
+                <Button onClick={handleNewsletter}>Anmelden</Button>
+              </div>
+              {status && <p className="text-xs text-muted">{status}</p>}
+            </div>
+          </div>
+        </div>
+      </AnimatedSection>
+    </div>
+  );
+}
