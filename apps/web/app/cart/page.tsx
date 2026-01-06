@@ -38,13 +38,16 @@ export default function CartPage() {
         {items.length === 0 ? (
           <div className="mt-10 grid gap-8 lg:grid-cols-[3fr,1fr]">
             <div className="rounded-3xl border border-black/10 bg-white p-8 shadow-soft">
-              <div
-                className="h-80 rounded-2xl bg-cover bg-center"
-                style={{
-                  backgroundImage:
-                    "url(https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80)"
-                }}
-              />
+              <div className="aspect-[16/9] w-full overflow-hidden rounded-2xl border border-black/10 bg-white">
+                <iframe
+                  title="Cute Robot Companion (GLB)"
+                  frameBorder="0"
+                  allow="autoplay; fullscreen; xr-spatial-tracking"
+                  allowFullScreen
+                  className="h-full w-full"
+                  src="https://sketchfab.com/models/0f64197efce74fba8145b941efea323a/embed?autospin=0.4&autostart=1&ui_infos=0&ui_watermark=0&ui_watermark_link=0"
+                />
+              </div>
               <p className="mt-6 text-sm text-muted">
                 Dein Warenkorb ist leer. Starte mit einer Konfiguration oder
                 finde passende Komponenten.
