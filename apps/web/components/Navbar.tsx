@@ -14,6 +14,9 @@ const navItems = [
 const megaLinks = [
   {
     title: "PC Systeme",
+    imageLabel: "Gaming PCs",
+    imageUrl:
+      "https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=400&q=80",
     items: [
       { label: "Gaming PCs", href: "/products?category=systems" },
       { label: "Creator PCs", href: "/products?category=systems" },
@@ -22,6 +25,9 @@ const megaLinks = [
   },
   {
     title: "Komponenten",
+    imageLabel: "GPUs",
+    imageUrl:
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=80",
     items: [
       { label: "GPUs", href: "/products?category=components" },
       { label: "CPUs", href: "/products?category=components" },
@@ -30,10 +36,13 @@ const megaLinks = [
   },
   {
     title: "Reinigung",
+    imageLabel: "Reinigung",
+    imageUrl:
+      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80",
     items: [
       { label: "Druckluft", href: "/products?category=cleaning" },
       { label: "Isopropanol", href: "/products?category=cleaning" },
-      { label: "Pinsel & Tücher", href: "/products?category=cleaning" }
+      { label: "Pinsel & Tuecher", href: "/products?category=cleaning" }
     ]
   }
 ];
@@ -60,11 +69,11 @@ export function Navbar() {
               type="button"
             >
               Produkte
-              <span className="text-xs">▾</span>
+              <span className="text-xs">v</span>
             </button>
             {megaOpen && (
-              <div className="absolute left-0 top-10 z-20 w-[720px] rounded-2xl border border-black/10 bg-white p-5 shadow-soft">
-                <div className="grid gap-6 md:grid-cols-[1fr,1fr,1fr,1.1fr]">
+              <div className="absolute left-0 top-10 z-20 w-[760px] rounded-2xl border border-black/10 bg-white p-5 shadow-soft">
+                <div className="grid gap-6 md:grid-cols-3">
                   {megaLinks.map((group) => (
                     <div key={group.title}>
                       <p className="text-xs font-semibold uppercase text-muted">
@@ -82,34 +91,17 @@ export function Navbar() {
                           </Link>
                         ))}
                       </div>
+                      <div className="mt-4 rounded-xl border border-black/10 bg-mist p-3">
+                        <div
+                          className="h-20 w-full rounded-lg bg-cover bg-center"
+                          style={{ backgroundImage: `url(${group.imageUrl})` }}
+                        />
+                        <p className="mt-2 text-xs font-semibold uppercase text-slate">
+                          {group.imageLabel}
+                        </p>
+                      </div>
                     </div>
                   ))}
-                  <div className="grid gap-3">
-                    <div className="rounded-xl border border-black/10 bg-mist p-3">
-                      <div
-                        className="h-20 w-full rounded-lg bg-cover bg-center"
-                        style={{
-                          backgroundImage:
-                            "url(https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=400&q=80)"
-                        }}
-                      />
-                      <p className="mt-2 text-xs font-semibold uppercase text-slate">
-                        Gaming PCs
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-black/10 bg-mist p-3">
-                      <div
-                        className="h-20 w-full rounded-lg bg-cover bg-center"
-                        style={{
-                          backgroundImage:
-                            "url(https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80)"
-                        }}
-                      />
-                      <p className="mt-2 text-xs font-semibold uppercase text-slate">
-                        Reinigung
-                      </p>
-                    </div>
-                  </div>
                 </div>
               </div>
             )}
@@ -152,7 +144,7 @@ export function Navbar() {
               onClick={() => setMegaOpen((prev) => !prev)}
             >
               Produkte
-              <span className="text-xs">▾</span>
+              <span className="text-xs">v</span>
             </button>
             {megaOpen && (
               <div className="grid gap-3 rounded-lg bg-mist p-3 text-xs">

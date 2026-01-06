@@ -42,42 +42,68 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="container py-12">
-      <h1 className="font-display text-3xl">Account</h1>
-      {!userEmail ? (
-        <div className="mt-6">
-          <AuthForms onAuthed={loadUser} />
-        </div>
-      ) : (
-        <div className="mt-6 grid gap-6">
-          <div className="rounded-2xl border border-white/10 bg-bubble/80 p-6">
-            <p className="text-sm text-muted">Eingeloggt als</p>
-            <p className="font-display text-lg">{userEmail}</p>
-            <Button className="mt-4" variant="outline" onClick={handleLogout}>
-              Logout
-            </Button>
+    <div className="bg-hero-radial">
+      <div className="container py-12">
+        <div className="grid gap-10 lg:grid-cols-[1fr,1.1fr]">
+          <div className="space-y-4">
+            <h1 className="font-display text-3xl">Account</h1>
+            <p className="text-sm text-muted">
+              Logge dich ein, um Bestellungen zu sehen, deinen Warenkorb zu
+              speichern und Support schneller zu bekommen.
+            </p>
+            <div className="grid gap-3">
+              {[
+                "Schneller Checkout",
+                "Bestellstatus live",
+                "Support mit Verlauf"
+              ].map((item) => (
+                <div
+                  key={item}
+                  className="rounded-xl border border-black/10 bg-white p-4 text-sm shadow-soft"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-bubble/80 p-6">
-            <h3 className="font-display text-lg">Bestellungen</h3>
-            {orders.length === 0 ? (
-              <p className="mt-2 text-sm text-muted">Noch keine Bestellungen.</p>
-            ) : (
-              <div className="mt-4 grid gap-2">
-                {orders.map((order) => (
-                  <div
-                    key={order.id}
-                    className="flex items-center justify-between rounded-lg border border-white/10 px-3 py-2 text-sm"
-                  >
-                    <span>{order.id.slice(0, 8)}</span>
-                    <span>{order.status}</span>
-                    <span>{order.total.toFixed(2)} EUR</span>
-                  </div>
-                ))}
+          {!userEmail ? (
+            <div className="rounded-3xl border border-black/10 bg-white p-6 shadow-soft">
+              <AuthForms onAuthed={loadUser} />
+            </div>
+          ) : (
+            <div className="grid gap-6">
+              <div className="rounded-2xl border border-black/10 bg-white p-6 shadow-soft">
+                <p className="text-sm text-muted">Eingeloggt als</p>
+                <p className="font-display text-lg">{userEmail}</p>
+                <Button className="mt-4" variant="outline" onClick={handleLogout}>
+                  Logout
+                </Button>
               </div>
-            )}
-          </div>
+              <div className="rounded-2xl border border-black/10 bg-white p-6 shadow-soft">
+                <h3 className="font-display text-lg">Bestellungen</h3>
+                {orders.length === 0 ? (
+                  <p className="mt-2 text-sm text-muted">
+                    Noch keine Bestellungen.
+                  </p>
+                ) : (
+                  <div className="mt-4 grid gap-2">
+                    {orders.map((order) => (
+                      <div
+                        key={order.id}
+                        className="flex items-center justify-between rounded-lg border border-black/10 px-3 py-2 text-sm"
+                      >
+                        <span>{order.id.slice(0, 8)}</span>
+                        <span>{order.status}</span>
+                        <span>{order.total.toFixed(2)} EUR</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

@@ -5,16 +5,44 @@ import { Bot } from "lucide-react";
 
 const FAQ = [
   {
-    q: "Welche GPU passt?",
-    a: "Fuer Gaming empfehlen wir GPUs der 70er Klasse, fuer Creator mehr VRAM. Sag uns dein Budget."
+    q: "Welchen PC brauche ich wann?",
+    a: "Gaming: starke GPU, Creator: mehr Kerne + RAM, Office: leiser und effizient."
   },
   {
-    q: "Wie reinige ich...?",
-    a: "Nutze Druckluft in kurzen Stoe?en, Isopropanol fuer Oberflaechen und ein antistatisches Tuch."
+    q: "Welche GPU passt zu meinem Budget?",
+    a: "1080p: Mittelklasse, 1440p: obere Mittelklasse, 4K: High-End."
   },
   {
-    q: "Versand/Retoure",
-    a: "Versand in 2-4 Werktagen. Rueckgabe innerhalb von 30 Tagen."
+    q: "Wie viel RAM brauche ich?",
+    a: "Gaming: 32GB, Creator/Workstation: 64GB oder mehr."
+  },
+  {
+    q: "Was ist die Lieferzeit?",
+    a: "In der Regel 2-4 Werktage, bei Konfigurationen kann es laenger dauern."
+  },
+  {
+    q: "Garantie und Support?",
+    a: "3 Jahre Garantie und lebenslanger Support sind inklusive."
+  },
+  {
+    q: "Rueckgabe moeglich?",
+    a: "Ja, 30 Tage Rueckgaberecht."
+  },
+  {
+    q: "Zahlung und Finanzierung?",
+    a: "Kreditkarte, PayPal und 0% Finanzierung sind moeglich."
+  },
+  {
+    q: "Reinigung: Wie gehe ich vor?",
+    a: "Druckluft kurz stossen, Filter reinigen, Isopropanol fuer Oberflaechen."
+  },
+  {
+    q: "Ist der PC vormontiert?",
+    a: "Ja, alle Systeme werden aufgebaut, getestet und startklar geliefert."
+  },
+  {
+    q: "Kann ich upgraden?",
+    a: "Ja, wir beraten bei GPU/CPU/RAM Upgrades."
   }
 ];
 
