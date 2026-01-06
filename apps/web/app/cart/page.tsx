@@ -36,9 +36,9 @@ export default function CartPage() {
         </p>
 
         {items.length === 0 ? (
-          <div className="mt-10 grid gap-8 lg:grid-cols-[3fr,1fr]">
-            <div className="rounded-3xl border border-black/10 bg-white p-8 shadow-soft">
-              <div className="aspect-[16/9] w-full overflow-hidden rounded-2xl border border-black/10 bg-white">
+          <div className="mt-10 grid gap-8 lg:grid-cols-[4fr,1fr]">
+            <div className="relative min-h-[520px] overflow-hidden rounded-3xl border border-black/10 bg-white shadow-soft">
+              <div className="absolute inset-0 opacity-70">
                 <iframe
                   title="Cute Robot Companion (GLB)"
                   frameBorder="0"
@@ -48,30 +48,46 @@ export default function CartPage() {
                   src="https://sketchfab.com/models/0f64197efce74fba8145b941efea323a/embed?autospin=0.4&autostart=1&ui_infos=0&ui_watermark=0&ui_watermark_link=0"
                 />
               </div>
-              <p className="mt-6 text-sm text-muted">
-                Dein Warenkorb ist leer. Starte mit einer Konfiguration oder
-                finde passende Komponenten.
-              </p>
-              <div className="mt-4 flex gap-3">
-                <Button asChild>
-                  <Link href="/products">Jetzt shoppen</Link>
-                </Button>
-                <Button variant="outline" asChild>
-                  <Link href="/products?category=systems">Gaming PCs</Link>
-                </Button>
+              <div className="relative z-10 max-w-md p-8">
+                <h2 className="font-display text-xl">Dein Warenkorb ist leer</h2>
+                <p className="mt-2 text-sm text-muted">
+                  Entdecke unsere beliebtesten Systeme oder Reinigungskits.
+                </p>
+                <div className="mt-6 rounded-2xl border border-black/10 bg-white/90 p-4 backdrop-blur">
+                  <input
+                    placeholder="Suche Produkte..."
+                    className="w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm"
+                  />
+                  <Button className="mt-3 w-full">Suchen</Button>
+                </div>
+                <div className="mt-4 flex gap-3">
+                  <Button asChild>
+                    <Link href="/products">Jetzt shoppen</Link>
+                  </Button>
+                  <Button variant="outline" asChild>
+                    <Link href="/products?category=systems">Gaming PCs</Link>
+                  </Button>
+                </div>
               </div>
             </div>
             <div className="rounded-3xl border border-black/10 bg-white p-8 shadow-soft">
-              <h2 className="font-display text-xl">Dein Warenkorb ist leer</h2>
+              <h2 className="font-display text-xl">Quick Picks</h2>
               <p className="mt-2 text-sm text-muted">
-                Entdecke unsere beliebtesten Systeme oder Reinigungskits.
+                Unsere Bestseller fuer einen schnellen Start.
               </p>
-              <div className="mt-6 rounded-2xl border border-black/10 bg-mist p-4">
-                <input
-                  placeholder="Suche Produkte..."
-                  className="w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm"
-                />
-                <Button className="mt-3 w-full">Suchen</Button>
+              <div className="mt-6 grid gap-3">
+                {[
+                  "Aurora Gaming X",
+                  "Creator Studio Z",
+                  "Office Silent S"
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="rounded-xl border border-black/10 bg-mist px-4 py-3 text-sm"
+                  >
+                    {item}
+                  </div>
+                ))}
               </div>
             </div>
           </div>
