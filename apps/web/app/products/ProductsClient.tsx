@@ -15,7 +15,6 @@ export default function ProductsClient() {
   const [filter, setFilter] = useState<string>(
     searchParams.get("category") ?? "all"
   );
-  const [minPrice, setMinPrice] = useState<number>(0);
   const [maxPrice, setMaxPrice] = useState<number>(2000);
   const { addItem } = useCart();
 
@@ -51,8 +50,7 @@ export default function ProductsClient() {
         filterUnknown ||
         product.category_id === categoryId ||
         product.category_id === filter;
-      const matchesPrice =
-        product.price >= minPrice && product.price <= maxPrice;
+      const matchesPrice = product.price <= maxPrice;
       return matchesQuery && matchesFilter && matchesPrice;
     });
   }, [products, query, filter, categoryMap]);
@@ -69,35 +67,26 @@ export default function ProductsClient() {
             className="mt-4 w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm"
           />
           <div className="mt-4">
-            <p className="text-xs text-muted">
-              Preis: {minPrice} - {maxPrice} EUR
-            </p>
+            <p className="text-xs text-muted">Preis bis: {maxPrice} EUR</p>
             <input
               type="range"
               min={0}
               max={3000}
-              step={50}
-              value={minPrice}
-              onChange={(event) =>
-                setMinPrice(
-                  Math.min(Number(event.target.value), maxPrice - 50)
-                )
-              }
-              className="mt-2 w-full"
-            />
-            <input
-              type="range"
-              min={0}
-              max={3000}
-              step={50}
+              step={100}
               value={maxPrice}
-              onChange={(event) =>
-                setMaxPrice(
-                  Math.max(Number(event.target.value), minPrice + 50)
-                )
-              }
-              className="mt-1 w-full"
+              onChange={(event) => setMaxPrice(Number(event.target.value))}
+              className="mt-2 w-full accent-primary"
+              list="price-marks"
             />
+            <datalist id="price-marks">
+              <option value="0" />
+              <option value="500" />
+              <option value="1000" />
+              <option value="1500" />
+              <option value="2000" />
+              <option value="2500" />
+              <option value="3000" />
+            </datalist>
           </div>
           <div className="mt-4 grid gap-2 text-sm">
             <button
