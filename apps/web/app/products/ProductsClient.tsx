@@ -31,7 +31,7 @@ export default function ProductsClient() {
 
   useEffect(() => {
     setPendingMaxPrice(maxPrice);
-  }, []);
+  }, [maxPrice]);
 
   const categoryMap = useMemo(() => {
     const map = new Map<string, string>();
