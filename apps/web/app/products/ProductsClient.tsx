@@ -15,8 +15,6 @@ export default function ProductsClient() {
   const [filter, setFilter] = useState<string>(
     searchParams.get("category") ?? "all"
   );
-  const [maxPrice, setMaxPrice] = useState<number>(2000);
-  const [pendingMaxPrice, setPendingMaxPrice] = useState<number>(2000);
   const { addItem } = useCart();
 
   useEffect(() => {
@@ -28,10 +26,6 @@ export default function ProductsClient() {
     setQuery(searchParams.get("q") ?? "");
     setFilter(searchParams.get("category") ?? "all");
   }, [searchParams]);
-
-  useEffect(() => {
-    setPendingMaxPrice(maxPrice);
-  }, [maxPrice]);
 
   const categoryMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -55,8 +49,7 @@ export default function ProductsClient() {
         filterUnknown ||
         product.category_id === categoryId ||
         product.category_id === filter;
-      const matchesPrice = product.price <= maxPrice;
-      return matchesQuery && matchesFilter && matchesPrice;
+      return matchesQuery && matchesFilter;
     });
   }, [products, query, filter, categoryMap]);
 
@@ -71,30 +64,6 @@ export default function ProductsClient() {
             placeholder="Produkt suchen"
             className="mt-4 w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm"
           />
-          <div className="mt-4">
-            <p className="text-xs text-muted">Preis bis: {maxPrice} EUR</p>
-            <input
-              type="range"
-              min={0}
-              max={3000}
-              step={100}
-              value={pendingMaxPrice}
-              onChange={(event) => setPendingMaxPrice(Number(event.target.value))}
-              onMouseUp={() => setMaxPrice(pendingMaxPrice)}
-              onTouchEnd={() => setMaxPrice(pendingMaxPrice)}
-              className="mt-2 w-full accent-primary"
-              list="price-marks"
-            />
-            <datalist id="price-marks">
-              <option value="0" />
-              <option value="500" />
-              <option value="1000" />
-              <option value="1500" />
-              <option value="2000" />
-              <option value="2500" />
-              <option value="3000" />
-            </datalist>
-          </div>
           <div className="mt-4 grid gap-2 text-sm">
             <button
               onClick={() => setFilter("all")}
