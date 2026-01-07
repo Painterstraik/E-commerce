@@ -230,6 +230,307 @@ set image_url = case
 end
 where image_url is null or image_url = '';
 
+-- Real component names + license-free images
+update products
+set name = case slug
+  when 'aeroflow-gpu-760' then 'NVIDIA GeForce RTX 4060 GPU 8GB'
+  when 'aeroflow-gpu-770' then 'NVIDIA GeForce RTX 4070 GPU 12GB'
+  when 'aeroflow-gpu-780' then 'NVIDIA GeForce RTX 4070 Ti GPU 12GB'
+  when 'photon-gpu-700' then 'AMD Radeon RX 7600 GPU 8GB'
+  when 'photon-gpu-720' then 'AMD Radeon RX 7700 XT GPU 12GB'
+  when 'photon-gpu-740' then 'AMD Radeon RX 7800 XT GPU 16GB'
+  when 'nebula-gpu-800' then 'AMD Radeon RX 7900 XT GPU 20GB'
+  when 'nebula-gpu-820' then 'AMD Radeon RX 7900 XTX GPU 24GB'
+  when 'nebula-gpu-840' then 'NVIDIA GeForce RTX 4080 SUPER GPU 16GB'
+  when 'vector-gpu-650' then 'Intel Arc A750 GPU 8GB'
+  when 'vector-gpu-660' then 'Intel Arc A770 GPU 16GB'
+  when 'vector-gpu-670' then 'NVIDIA GeForce RTX 4060 Ti GPU 16GB'
+  when 'orbit-gpu-900' then 'NVIDIA GeForce RTX 4090 GPU 24GB'
+  when 'orbit-gpu-910' then 'NVIDIA GeForce RTX 4090 GPU OC 24GB'
+  when 'orbit-gpu-920' then 'NVIDIA RTX 6000 Ada GPU 48GB'
+  else name
+end,
+description = case slug
+  when 'aeroflow-gpu-760' then 'Effiziente 1080p GPU mit DLSS 3.'
+  when 'aeroflow-gpu-770' then 'Starke 1440p GPU fuer moderne Games.'
+  when 'aeroflow-gpu-780' then 'High FPS GPU fuer kompetitives Gaming.'
+  when 'photon-gpu-700' then 'Solide Einsteiger GPU fuer 1080p.'
+  when 'photon-gpu-720' then 'Starke 1440p Leistung fuer Creator Light.'
+  when 'photon-gpu-740' then 'Guter Mix aus Preis und Power.'
+  when 'nebula-gpu-800' then '4K Einstieg mit viel VRAM.'
+  when 'nebula-gpu-820' then 'Creator Fokus fuer Render Jobs.'
+  when 'nebula-gpu-840' then 'Maximale Leistung fuer 4K.'
+  when 'vector-gpu-650' then 'Effiziente GPU fuer Budget Builds.'
+  when 'vector-gpu-660' then 'Upgrade fuer 1080p Ultra.'
+  when 'vector-gpu-670' then 'Solide Karte fuer Streaming.'
+  when 'orbit-gpu-900' then 'Enthusiast GPU fuer Benchmarking.'
+  when 'orbit-gpu-910' then 'Silent Edition mit starker Kuehlung.'
+  when 'orbit-gpu-920' then 'Workstation GPU fuer Pro Apps.'
+  else description
+end,
+image_url = 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80'
+where slug in (
+  'aeroflow-gpu-760','aeroflow-gpu-770','aeroflow-gpu-780',
+  'photon-gpu-700','photon-gpu-720','photon-gpu-740',
+  'nebula-gpu-800','nebula-gpu-820','nebula-gpu-840',
+  'vector-gpu-650','vector-gpu-660','vector-gpu-670',
+  'orbit-gpu-900','orbit-gpu-910','orbit-gpu-920'
+);
+
+update products
+set name = case slug
+  when 'fluxcore-cpu-6x' then 'AMD Ryzen 5 7600 CPU'
+  when 'fluxcore-cpu-8x' then 'AMD Ryzen 7 7700X CPU'
+  when 'fluxcore-cpu-9x' then 'AMD Ryzen 9 7900X CPU'
+  when 'fluxcore-cpu-11x' then 'AMD Ryzen 9 7950X CPU'
+  when 'zenpulse-cpu-5' then 'Intel Core i5-13600K CPU'
+  when 'zenpulse-cpu-7' then 'Intel Core i7-13700K CPU'
+  when 'zenpulse-cpu-9' then 'Intel Core i9-13900K CPU'
+  when 'nova-cpu-4' then 'Intel Core i5-12400F CPU'
+  when 'nova-cpu-6' then 'Intel Core i5-14600K CPU'
+  when 'nova-cpu-8' then 'Intel Core i7-14700K CPU'
+  when 'lumen-cpu-10' then 'Intel Core i9-14900K CPU'
+  when 'lumen-cpu-12' then 'AMD Ryzen 7 7800X3D CPU'
+  else name
+end,
+description = case slug
+  when 'fluxcore-cpu-6x' then '6 Kerne fuer Allround Builds.'
+  when 'fluxcore-cpu-8x' then '8 Kerne fuer Gaming und Streaming.'
+  when 'fluxcore-cpu-9x' then '12 Kerne fuer Creator Workflows.'
+  when 'fluxcore-cpu-11x' then '16 Kerne fuer Multitasking.'
+  when 'zenpulse-cpu-5' then 'Starker Allrounder fuer Gaming.'
+  when 'zenpulse-cpu-7' then 'Gaming Fokus mit hohem Takt.'
+  when 'zenpulse-cpu-9' then 'Creator Fokus mit viel Cache.'
+  when 'nova-cpu-4' then 'Budget CPU fuer Office Builds.'
+  when 'nova-cpu-6' then 'Starker Einstieg fuer Casual Gaming.'
+  when 'nova-cpu-8' then 'Mehr Kerne fuer Creator Lite.'
+  when 'lumen-cpu-10' then 'High-End CPU fuer maximale Performance.'
+  when 'lumen-cpu-12' then 'Gaming CPU mit 3D-Cache.'
+  else description
+end,
+image_url = 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80'
+where slug in (
+  'fluxcore-cpu-6x','fluxcore-cpu-8x','fluxcore-cpu-9x','fluxcore-cpu-11x',
+  'zenpulse-cpu-5','zenpulse-cpu-7','zenpulse-cpu-9',
+  'nova-cpu-4','nova-cpu-6','nova-cpu-8',
+  'lumen-cpu-10','lumen-cpu-12'
+);
+
+update products
+set name = case slug
+  when 'pulse-ram-16gb' then 'Corsair Vengeance RAM 16GB DDR4-3200'
+  when 'pulse-ram-32gb' then 'Corsair Vengeance RAM 32GB DDR5-6000'
+  when 'pulse-ram-64gb' then 'Corsair Vengeance RAM 64GB DDR5-6000'
+  when 'spark-ram-16gb' then 'G.Skill Ripjaws RAM 16GB DDR4-3600'
+  when 'spark-ram-32gb' then 'G.Skill Trident Z5 RAM 32GB DDR5-6400'
+  when 'spark-ram-64gb' then 'G.Skill Trident Z5 RAM 64GB DDR5-6400'
+  when 'orbit-ram-16gb' then 'Kingston Fury RAM 16GB DDR4-3600'
+  when 'orbit-ram-32gb' then 'Kingston Fury RAM 32GB DDR5-5600'
+  when 'orbit-ram-64gb' then 'Kingston Fury RAM 64GB DDR5-5600'
+  when 'wave-ram-16gb' then 'Crucial Pro RAM 16GB DDR4-3200'
+  when 'wave-ram-32gb' then 'Crucial Pro RAM 32GB DDR5-5600'
+  when 'wave-ram-64gb' then 'Crucial Pro RAM 64GB DDR5-5600'
+  else name
+end,
+description = case slug
+  when 'pulse-ram-16gb' then '2x8GB Kit fuer Mainstream Builds.'
+  when 'pulse-ram-32gb' then '2x16GB DDR5 fuer Creator.'
+  when 'pulse-ram-64gb' then '2x32GB DDR5 fuer Workstations.'
+  when 'spark-ram-16gb' then 'Low Profile RAM fuer SFF.'
+  when 'spark-ram-32gb' then 'Schnelle Timings fuer Gaming.'
+  when 'spark-ram-64gb' then 'Creator RAM fuer 4K Workflows.'
+  when 'orbit-ram-16gb' then 'RGB Kit mit niedriger Spannung.'
+  when 'orbit-ram-32gb' then 'RGB Kit fuer Enthusiasten.'
+  when 'orbit-ram-64gb' then 'RGB Kit fuer Creator Pro.'
+  when 'wave-ram-16gb' then 'Einsteiger Kit fuer Office.'
+  when 'wave-ram-32gb' then 'Budget Kit fuer Gaming.'
+  when 'wave-ram-64gb' then 'Budget Kit fuer Creator.'
+  else description
+end,
+image_url = 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80'
+where slug in (
+  'pulse-ram-16gb','pulse-ram-32gb','pulse-ram-64gb',
+  'spark-ram-16gb','spark-ram-32gb','spark-ram-64gb',
+  'orbit-ram-16gb','orbit-ram-32gb','orbit-ram-64gb',
+  'wave-ram-16gb','wave-ram-32gb','wave-ram-64gb'
+);
+
+update products
+set name = case slug
+  when 'bubble-case-airflow' then 'Corsair 4000D Airflow Case'
+  when 'bubble-case-glass' then 'Lian Li O11 Dynamic Case'
+  when 'bubble-case-mini' then 'NZXT H210 Case'
+  when 'bubble-case-pro' then 'Fractal Design Meshify 2 Case'
+  when 'bubble-case-studio' then 'be quiet! Pure Base 500DX Case'
+  when 'bubble-case-lite' then 'Phanteks P300A Case'
+  when 'bubble-case-flow' then 'NZXT H5 Flow Case'
+  when 'bubble-case-neo' then 'Corsair 5000D Airflow Case'
+  when 'bubble-case-edge' then 'Lian Li Lancool 216 Case'
+  when 'bubble-case-vault' then 'Fractal Design Define 7 Case'
+  else name
+end,
+description = case slug
+  when 'bubble-case-airflow' then 'Airflow Case mit Mesh Front.'
+  when 'bubble-case-glass' then 'Glas Case fuer Showcase Builds.'
+  when 'bubble-case-mini' then 'Kompaktes Mini-ITX Case.'
+  when 'bubble-case-pro' then 'Premium Case mit viel Platz.'
+  when 'bubble-case-studio' then 'Leises Case fuer Studio Builds.'
+  when 'bubble-case-lite' then 'Guenstiges Case mit gutem Airflow.'
+  when 'bubble-case-flow' then 'Airflow optimiert fuer Gaming.'
+  when 'bubble-case-neo' then 'Modernes Case mit USB-C.'
+  when 'bubble-case-edge' then 'Case mit starkem Airflow.'
+  when 'bubble-case-vault' then 'Case mit vielen Laufwerksplaetzen.'
+  else description
+end,
+image_url = 'https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=900&q=80'
+where slug in (
+  'bubble-case-airflow','bubble-case-glass','bubble-case-mini','bubble-case-pro',
+  'bubble-case-studio','bubble-case-lite','bubble-case-flow','bubble-case-neo',
+  'bubble-case-edge','bubble-case-vault'
+);
+
+update products
+set name = case slug
+  when 'pulse-psu-550w' then 'Corsair RM550x PSU 550W'
+  when 'pulse-psu-650w' then 'Corsair RM650x PSU 650W'
+  when 'pulse-psu-750w' then 'Corsair RM750x PSU 750W'
+  when 'pulse-psu-850w' then 'Corsair RM850x PSU 850W'
+  when 'core-psu-500w' then 'be quiet! Pure Power PSU 500W'
+  when 'core-psu-600w' then 'be quiet! Pure Power PSU 600W'
+  when 'core-psu-700w' then 'Seasonic Focus PSU 700W'
+  when 'core-psu-900w' then 'Seasonic Focus PSU 900W'
+  else name
+end,
+description = case slug
+  when 'pulse-psu-550w' then '80+ Gold Netzteil fuer Budget Builds.'
+  when 'pulse-psu-650w' then 'Leises 80+ Gold Netzteil.'
+  when 'pulse-psu-750w' then 'Fuer Gaming Systeme mit starker GPU.'
+  when 'pulse-psu-850w' then 'Fuer Creator Workstations.'
+  when 'core-psu-500w' then 'Basic PSU fuer Office Builds.'
+  when 'core-psu-600w' then 'Stabiler Allrounder.'
+  when 'core-psu-700w' then 'Fuer Midrange Gaming.'
+  when 'core-psu-900w' then 'High End PSU fuer Multi GPU.'
+  else description
+end,
+image_url = 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=900&q=80'
+where slug in (
+  'pulse-psu-550w','pulse-psu-650w','pulse-psu-750w','pulse-psu-850w',
+  'core-psu-500w','core-psu-600w','core-psu-700w','core-psu-900w'
+);
+
+update products
+set name = case slug
+  when 'breeze-cooler-120' then 'Noctua NH-U12S Cooler'
+  when 'breeze-cooler-140' then 'be quiet! Dark Rock 4 Cooler'
+  when 'glacier-aio-240' then 'Corsair iCUE H100i AIO 240'
+  when 'glacier-aio-280' then 'NZXT Kraken X63 AIO 280'
+  when 'glacier-aio-360' then 'Corsair iCUE H150i AIO 360'
+  when 'nimbus-cooler-92' then 'Noctua NH-L9a Cooler'
+  when 'nimbus-cooler-120' then 'be quiet! Pure Rock 2 Cooler'
+  when 'nimbus-cooler-140' then 'DeepCool AK620 Cooler'
+  else name
+end,
+description = case slug
+  when 'breeze-cooler-120' then 'Leiser Tower Cooler fuer Gaming CPUs.'
+  when 'breeze-cooler-140' then 'Starker Air Cooler mit 140mm Fan.'
+  when 'glacier-aio-240' then 'AIO Wasserkuehler fuer Clean Builds.'
+  when 'glacier-aio-280' then 'Mehr Radiatorflaeche fuer Creator.'
+  when 'glacier-aio-360' then 'Top Performance fuer High End.'
+  when 'nimbus-cooler-92' then 'SFF Cooler fuer Mini Cases.'
+  when 'nimbus-cooler-120' then 'Kompakt und effizient.'
+  when 'nimbus-cooler-140' then 'Leiser Workstation Cooler.'
+  else description
+end,
+image_url = 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=900&q=80'
+where slug in (
+  'breeze-cooler-120','breeze-cooler-140','glacier-aio-240','glacier-aio-280',
+  'glacier-aio-360','nimbus-cooler-92','nimbus-cooler-120','nimbus-cooler-140'
+);
+
+update products
+set name = case slug
+  when 'pulse-board-b550' then 'MSI B550 Tomahawk Board'
+  when 'pulse-board-x570' then 'ASUS ROG X570-E Board'
+  when 'nova-board-b760' then 'MSI B760 Gaming Plus Board'
+  when 'nova-board-z790' then 'ASUS ROG Z790 Hero Board'
+  when 'orbit-board-itx' then 'ASUS ROG Strix B650-I Board'
+  when 'orbit-board-atx' then 'Gigabyte X670 Aorus Elite Board'
+  when 'zen-board-a520' then 'ASRock A520M Pro4 Board'
+  when 'zen-board-b650' then 'MSI B650 Tomahawk Board'
+  else name
+end,
+description = case slug
+  when 'pulse-board-b550' then 'Mainstream Board fuer Gaming.'
+  when 'pulse-board-x570' then 'Creator Board mit mehr Slots.'
+  when 'nova-board-b760' then 'Stabiles Board fuer Office Builds.'
+  when 'nova-board-z790' then 'High End Board fuer OC.'
+  when 'orbit-board-itx' then 'Mini ITX fuer kompakte Builds.'
+  when 'orbit-board-atx' then 'ATX Board mit viel Platz.'
+  when 'zen-board-a520' then 'Budget Board fuer Einsteiger.'
+  when 'zen-board-b650' then 'Modernes Board fuer neue CPUs.'
+  else description
+end,
+image_url = 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=80'
+where slug in (
+  'pulse-board-b550','pulse-board-x570','nova-board-b760','nova-board-z790',
+  'orbit-board-itx','orbit-board-atx','zen-board-a520','zen-board-b650'
+);
+
+update products
+set name = case slug
+  when 'swift-ssd-500gb' then 'Samsung 970 EVO Plus SSD 500GB'
+  when 'swift-ssd-1tb' then 'Samsung 990 PRO SSD 1TB'
+  when 'swift-ssd-2tb' then 'Samsung 990 PRO SSD 2TB'
+  when 'drift-ssd-500gb' then 'Crucial P3 SSD 500GB'
+  when 'drift-ssd-1tb' then 'Crucial P3 SSD 1TB'
+  when 'drift-ssd-2tb' then 'WD Black SN770 SSD 2TB'
+  when 'vault-ssd-4tb' then 'Samsung 990 PRO SSD 4TB'
+  else name
+end,
+description = case slug
+  when 'swift-ssd-500gb' then 'Schnelle NVMe fuer OS.'
+  when 'swift-ssd-1tb' then 'Genug Platz fuer Games.'
+  when 'swift-ssd-2tb' then 'Creator Storage fuer Projekte.'
+  when 'drift-ssd-500gb' then 'Budget NVMe fuer Einsteiger.'
+  when 'drift-ssd-1tb' then 'Gutes Preis Leistungs Verhaeltnis.'
+  when 'drift-ssd-2tb' then 'Mehr Platz fuer Creator.'
+  when 'vault-ssd-4tb' then 'High Capacity fuer Workstations.'
+  else description
+end,
+image_url = 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=900&q=80'
+where slug in (
+  'swift-ssd-500gb','swift-ssd-1tb','swift-ssd-2tb',
+  'drift-ssd-500gb','drift-ssd-1tb','drift-ssd-2tb','vault-ssd-4tb'
+);
+
+update products
+set name = case
+  when slug ilike '%air%' then 'Druckluftspray 400ml'
+  when slug ilike '%iso%' then 'Isopropanol 99% 500ml'
+  when slug ilike '%wipe%' then 'Display Wipes 50 Stueck'
+  when slug ilike '%brush%' then 'ESD Pinsel Set'
+  when slug ilike '%cloth%' then 'Mikrofaser Tuch Set'
+  when slug ilike '%gel%' then 'Reinigungsgel fuer Tastaturen'
+  else name
+end,
+description = case
+  when slug ilike '%air%' then 'Druckluft zur staubfreien Reinigung.'
+  when slug ilike '%iso%' then 'Isopropanol fuer Elektronik und Kontakte.'
+  when slug ilike '%wipe%' then 'Fuer Displays und Oberflaechen.'
+  when slug ilike '%brush%' then 'Pinsel fuer enge Stellen und Ports.'
+  when slug ilike '%cloth%' then 'Sanftes Tuch fuer Monitore.'
+  when slug ilike '%gel%' then 'Gel fuer Keyboard Reinigung.'
+  else description
+end,
+image_url = case
+  when slug ilike '%air%' then 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80'
+  when slug ilike '%iso%' then 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80'
+  when slug ilike '%brush%' then 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80'
+  when slug ilike '%cloth%' then 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80'
+  else 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=900&q=80'
+end
+where category_id = (select id from categories where slug = 'cleaning');
+
 -- Set specs per product type
 update products
 set specs = case
