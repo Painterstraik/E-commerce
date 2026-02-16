@@ -1,18 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { Button } from "@/components/ui/button";
 import { HeroSlider } from "@/components/HeroSlider";
 
 const highlights = [
-  "30 Tage Rückgaberecht",
-  "3 Jahre Garantie",
-  "Lebenslanger Support",
-  "0% Finanzierung"
+  {
+    strong: "30 Tage",
+    text: "Rückgaberecht ohne Risiko und ohne komplizierte Bedingungen"
+  },
+  {
+    strong: "3 Jahre",
+    text: "Garantie auf deine Konfiguration inklusive schneller Abwicklung"
+  },
+  {
+    strong: "Lebenslanger Support",
+    text: "durch unser Team bei Fragen, Upgrades und Wartung"
+  },
+  {
+    strong: "0% Finanzierung",
+    text: "für flexible Raten und planbare monatliche Kosten"
+  },
+  {
+    strong: "Sicher verpackter Versand",
+    text: "mit Tracking und transparentem Lieferstatus"
+  },
+  {
+    strong: "Persönliche Beratung",
+    text: "vor und nach dem Kauf für die passende Auswahl"
+  }
 ];
-const tickerHighlights = [...highlights, ...highlights];
+const tickerChunk = [
+  ...highlights,
+  ...highlights,
+  ...highlights,
+  ...highlights,
+  ...highlights,
+  ...highlights,
+  ...highlights,
+  ...highlights
+];
+const tickerHighlights = [...tickerChunk, ...tickerChunk];
 
 const latestConfigs = [
   {
@@ -135,6 +165,34 @@ const reviews = [
 export default function HomePage() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<string | null>(null);
+  const marqueeViewportRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const reviewsLoop = [...reviews, ...reviews];
+
+  useEffect(() => {
+    let rafId = 0;
+    const updateFocus = () => {
+      const viewport = marqueeViewportRef.current;
+      if (viewport) {
+        const viewportRect = viewport.getBoundingClientRect();
+        const viewportCenter = viewportRect.left + viewportRect.width / 2;
+        const maxDistance = viewportRect.width * 0.42;
+
+        cardRefs.current.forEach((card) => {
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          const cardCenter = rect.left + rect.width / 2;
+          const distance = Math.abs(cardCenter - viewportCenter);
+          const focus = Math.max(0, 1 - distance / maxDistance);
+          card.style.setProperty("--focus", focus.toFixed(3));
+        });
+      }
+      rafId = requestAnimationFrame(updateFocus);
+    };
+
+    rafId = requestAnimationFrame(updateFocus);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
 
   async function handleNewsletter() {
     setStatus(null);
@@ -159,8 +217,13 @@ export default function HomePage() {
         <div className="overflow-hidden">
           <div className="ticker-track flex w-max items-center gap-8 whitespace-nowrap text-sm font-semibold italic text-white md:text-base">
             {tickerHighlights.map((item, index) => (
-              <span key={`${item}-${index}`} className="flex items-center gap-8">
-                <span>{item}</span>
+              <span key={`${item.strong}-${index}`} className="flex items-center gap-8">
+                <span>
+                  <strong className="font-black [font-weight:950] text-white">
+                    {item.strong}
+                  </strong>{" "}
+                  {item.text}
+                </span>
                 <span className="text-white/65">|</span>
               </span>
             ))}
@@ -170,7 +233,9 @@ export default function HomePage() {
 
       <AnimatedSection className="container py-10">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-2xl">Neueste Konfigurationen</h2>
+          <h2 className="font-display text-2xl font-black tracking-tight md:text-3xl">
+            Neueste Konfigurationen
+          </h2>
           <Link href="/products" className="text-sm text-primary">
             Alle ansehen
           </Link>
@@ -194,7 +259,9 @@ export default function HomePage() {
       </AnimatedSection>
 
       <AnimatedSection className="container py-10">
-        <h2 className="font-display text-2xl">Guides & Artikel</h2>
+        <h2 className="font-display text-2xl font-black tracking-tight md:text-3xl">
+          Guides & Artikel
+        </h2>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {guides.map((guide) => (
             <div key={guide.title} className="rounded-2xl bg-white p-5 shadow-soft">
@@ -214,7 +281,9 @@ export default function HomePage() {
 
       <AnimatedSection className="container py-10">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-2xl">Zubehör: Reinigung</h2>
+          <h2 className="font-display text-2xl font-black tracking-tight md:text-3xl">
+            Zubehör: Reinigung
+          </h2>
           <Link href="/products" className="text-sm text-primary">
             Mehr Zubehör
           </Link>
@@ -234,13 +303,18 @@ export default function HomePage() {
       </AnimatedSection>
 
       <AnimatedSection className="container py-10">
-        <h2 className="font-display text-2xl">Kundenstimmen</h2>
-        <div className="mt-6 overflow-hidden">
+        <h2 className="font-display text-2xl font-black tracking-tight md:text-3xl">
+          Kundenstimmen
+        </h2>
+        <div ref={marqueeViewportRef} className="mt-6 overflow-hidden">
           <div className="marquee-track flex gap-4">
-            {[...reviews, ...reviews].map((review, index) => (
+            {reviewsLoop.map((review, index) => (
               <div
                 key={`${review.name}-${index}`}
-                className="min-w-[260px] rounded-2xl bg-white p-6 shadow-soft"
+                ref={(element) => {
+                  cardRefs.current[index] = element;
+                }}
+                className="review-card rounded-2xl bg-white p-6 shadow-soft"
               >
                 <div className="text-primary">{"*".repeat(review.rating)}</div>
                 <p className="mt-3 text-sm">{review.text}</p>
@@ -255,7 +329,9 @@ export default function HomePage() {
         <div className="rounded-2xl bg-white p-8 shadow-soft">
           <div className="grid gap-6 md:grid-cols-[1.2fr,1fr]">
             <div>
-              <h2 className="font-display text-2xl">Newsletter</h2>
+              <h2 className="font-display text-2xl font-black tracking-tight md:text-3xl">
+                Newsletter
+              </h2>
               <p className="mt-2 text-sm text-muted">
                 Erhalte Updates zu neuen Konfigurationen, Angeboten und Guides.
               </p>
