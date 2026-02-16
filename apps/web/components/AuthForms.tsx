@@ -21,7 +21,7 @@ export function AuthForms({ onAuthed }: { onAuthed?: () => void }) {
     if (error) {
       setMessage(error.message);
     } else {
-      setMessage("Erfolg. Bitte Email bestaetigen falls noetig.");
+      setMessage("Erfolg. Bitte Email bestätigen falls nötig.");
       onAuthed?.();
     }
     setLoading(false);

@@ -6,7 +6,7 @@ import { ChatWidget } from "@/components/ChatWidget";
 import { CartProvider } from "@/lib/cart";
 
 export const metadata: Metadata = {
-  title: "Bubble PC Shop",
+  title: "Plug & Scrub",
   description: "Moderne PC Komponenten und Reinigungsutensilien."
 };
 

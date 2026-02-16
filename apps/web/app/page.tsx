@@ -7,11 +7,12 @@ import { Button } from "@/components/ui/button";
 import { HeroSlider } from "@/components/HeroSlider";
 
 const highlights = [
-  "30 Tage Rueckgaberecht",
+  "30 Tage Rückgaberecht",
   "3 Jahre Garantie",
   "Lebenslanger Support",
   "0% Finanzierung"
 ];
+const tickerHighlights = [...highlights, ...highlights];
 
 const latestConfigs = [
   {
@@ -41,7 +42,7 @@ const guides = [
   {
     slug: "pc-pflege",
     title: "User Guide: PC Pflege",
-    desc: "So haeltst du dein System sauber und schnell.",
+    desc: "So hältst du dein System sauber und schnell.",
     image:
       "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80"
   },
@@ -143,10 +144,10 @@ export default function HomePage() {
       body: JSON.stringify({ email })
     });
     if (res.ok) {
-      setStatus("Danke! Bitte Email bestaetigen, falls noetig.");
+      setStatus("Danke! Bitte Email bestätigen, falls nötig.");
       setEmail("");
     } else {
-      setStatus("Bitte pruefe deine Email.");
+      setStatus("Bitte prüfe deine Email.");
     }
   }
 
@@ -154,16 +155,16 @@ export default function HomePage() {
     <div className="bg-hero-radial">
       <HeroSlider />
 
-      <AnimatedSection className="container py-8">
-        <div className="grid gap-4 md:grid-cols-4">
-          {highlights.map((item) => (
-            <div
-              key={item}
-              className="rounded-xl border border-black/10 bg-white p-4 text-sm shadow-soft"
-            >
-              {item}
-            </div>
-          ))}
+      <AnimatedSection className="ticker-band border-y border-primary/30 bg-primary py-3">
+        <div className="overflow-hidden">
+          <div className="ticker-track flex w-max items-center gap-8 whitespace-nowrap text-sm font-semibold italic text-white md:text-base">
+            {tickerHighlights.map((item, index) => (
+              <span key={`${item}-${index}`} className="flex items-center gap-8">
+                <span>{item}</span>
+                <span className="text-white/65">|</span>
+              </span>
+            ))}
+          </div>
         </div>
       </AnimatedSection>
 
@@ -188,7 +189,7 @@ export default function HomePage() {
           ))}
         </div>
         <p className="mt-4 text-sm text-muted">
-          Frisch konfigurierte Systeme mit validierter Kompatibilitaet und Leistung.
+          Frisch konfigurierte Systeme mit validierter Kompatibilität und Leistung.
         </p>
       </AnimatedSection>
 
@@ -213,9 +214,9 @@ export default function HomePage() {
 
       <AnimatedSection className="container py-10">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-2xl">Zubehoer: Reinigung</h2>
+          <h2 className="font-display text-2xl">Zubehör: Reinigung</h2>
           <Link href="/products" className="text-sm text-primary">
-            Mehr Zubehoer
+            Mehr Zubehör
           </Link>
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-4">
@@ -226,7 +227,7 @@ export default function HomePage() {
                 style={{ backgroundImage: `url(${item.image})` }}
               />
               <p className="mt-3 text-sm">{item.name}</p>
-              <p className="text-xs text-muted">{item.price}</p>
+              <p className="text-xs text-primary">{item.price}</p>
             </div>
           ))}
         </div>

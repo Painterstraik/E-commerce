@@ -93,7 +93,7 @@ export default function CheckoutPage() {
           <div className="rounded-3xl border border-black/10 bg-white p-8 shadow-soft">
             <h1 className="font-display text-3xl">Checkout</h1>
             <p className="mt-2 text-sm text-muted">
-              Bitte pruefe deine Angaben, bevor du bestellst.
+              Bitte prüfe deine Angaben, bevor du bestellst.
             </p>
 
             <div className="mt-8 grid gap-4">
@@ -190,7 +190,7 @@ export default function CheckoutPage() {
             </div>
 
             <Button className="mt-8" onClick={handleOrder}>
-              Bestellung abschliessen
+              Bestellung abschließen
             </Button>
             {status && <p className="mt-4 text-sm text-muted">{status}</p>}
           </div>
@@ -217,18 +217,20 @@ export default function CheckoutPage() {
                   <CreditCard size={14} />
                   Zwischensumme
                 </span>
-                <span>{total.toFixed(2)} EUR</span>
+                <span className="text-primary">{total.toFixed(2)} EUR</span>
               </div>
               <div className="mt-2 flex items-center justify-between text-sm">
                 <span className="flex items-center gap-2">
                   <Truck size={14} />
                   Versand
                 </span>
-                <span>{delivery === "standard" ? "0.00" : "19.00"} EUR</span>
+                <span className="text-primary">
+                  {delivery === "standard" ? "0.00" : "19.00"} EUR
+                </span>
               </div>
               <div className="mt-4 flex items-center justify-between text-lg font-semibold">
                 <span>Total</span>
-                <span>
+                <span className="text-primary">
                   {(total + (delivery === "standard" ? 0 : 19)).toFixed(2)} EUR
                 </span>
               </div>

@@ -94,7 +94,9 @@ export default function AccountPage() {
                       >
                         <span>{order.id.slice(0, 8)}</span>
                         <span>{order.status}</span>
-                        <span>{order.total.toFixed(2)} EUR</span>
+                        <span className="text-primary">
+                          {order.total.toFixed(2)} EUR
+                        </span>
                       </div>
                     ))}
                   </div>

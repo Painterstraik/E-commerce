@@ -10,7 +10,7 @@ fallback_products = [
         "id": "local-1",
         "name": "AeroFlow GPU 770",
         "slug": "aeroflow-gpu-770",
-        "description": "Solide Gaming GPU fuer 1440p.",
+        "description": "Solide Gaming GPU für 1440p.",
         "price": 469,
         "image_url": "",
         "category_id": "components",

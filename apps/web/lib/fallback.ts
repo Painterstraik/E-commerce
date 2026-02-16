@@ -5,7 +5,7 @@ export const fallbackProducts: Product[] = [
     id: "local-1",
     name: "AeroFlow GPU 770",
     slug: "aeroflow-gpu-770",
-    description: "Solide Gaming GPU fuer 1440p.",
+    description: "Solide Gaming GPU für 1440p.",
     price: 469,
     image_url:
       "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80",
@@ -16,7 +16,7 @@ export const fallbackProducts: Product[] = [
     id: "local-2",
     name: "CryoClean Air Blast",
     slug: "cryoclean-air-blast",
-    description: "Druckluft fuer empfindliche Komponenten.",
+    description: "Druckluft für empfindliche Komponenten.",
     price: 12.9,
     image_url:
       "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80",
@@ -27,7 +27,7 @@ export const fallbackProducts: Product[] = [
     id: "local-3",
     name: "FluxCore CPU 9X",
     slug: "fluxcore-cpu-9x",
-    description: "Starker 12-Core fuer Creator Workflows.",
+    description: "Starker 12-Core für Creator Workflows.",
     price: 389,
     image_url:
       "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=700&q=80",
@@ -60,7 +60,7 @@ export const fallbackProducts: Product[] = [
     id: "local-6",
     name: "Office Silent S",
     slug: "office-silent-s",
-    description: "Leise Office Konfiguration fuer Alltag und Home Office.",
+    description: "Leise Office Konfiguration für Alltag und Home Office.",
     price: 899,
     image_url:
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80",

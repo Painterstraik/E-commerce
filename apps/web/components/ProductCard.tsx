@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Product } from "@acme/shared";
 import { Button } from "@/components/ui/button";
+import { normalizeGermanText } from "@/lib/utils";
 
 export function ProductCard({
   product,
@@ -18,7 +19,9 @@ export function ProductCard({
       <div className="mt-4 flex items-start justify-between gap-3">
         <div>
           <h3 className="font-display text-lg">{product.name}</h3>
-          <p className="mt-1 text-xs text-muted">{product.description}</p>
+          <p className="mt-1 text-xs text-muted">
+            {normalizeGermanText(product.description)}
+          </p>
         </div>
         <span className="text-sm font-display text-primary">
           {product.price.toFixed(2)} EUR

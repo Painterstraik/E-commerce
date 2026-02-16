@@ -10,8 +10,8 @@ module.exports = {
         ink: "#0b0d12",
         slate: "#1f2937",
         mist: "#f5f7fb",
-        primary: "#d1001f",
-        primaryDark: "#a40018",
+        primary: "#44a7e0",
+        primaryDark: "#44a7e0",
         blue: "#1e3a8a",
         muted: "#6b7280"
       },
@@ -21,7 +21,7 @@ module.exports = {
       },
       boxShadow: {
         soft: "0 10px 40px rgba(15, 23, 42, 0.08)",
-        glow: "0 0 30px rgba(209, 0, 31, 0.25)"
+        glow: "0 0 30px rgba(68, 167, 224, 0.25)"
       },
       backgroundImage: {
         "hero-radial": "radial-gradient(1200px 500px at 20% 0%, rgba(30,58,138,0.18), transparent)"

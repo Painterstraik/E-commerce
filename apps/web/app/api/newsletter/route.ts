@@ -6,7 +6,7 @@ export async function POST(request: Request) {
   const email = String(body.email || "").trim().toLowerCase();
 
   if (!email || !email.includes("@")) {
-    return NextResponse.json({ error: "Ungueltige Email" }, { status: 400 });
+    return NextResponse.json({ error: "Ungültige Email" }, { status: 400 });
   }
 
   const supabaseUrl = process.env.SUPABASE_URL || "";

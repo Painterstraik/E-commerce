@@ -13,7 +13,7 @@ export function Footer() {
           <p>Versand in 2-4 Werktagen</p>
         </div>
         <div className="text-sm text-muted">
-          <p>Rueckgabe: 30 Tage</p>
+          <p>Rückgabe: 30 Tage</p>
           <p>Support: Mo-Fr 9-17 Uhr</p>
         </div>
       </div>

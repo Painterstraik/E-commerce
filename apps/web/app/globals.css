@@ -6,8 +6,8 @@
 
 body {
   @apply bg-mist text-ink font-body;
-  background-image: radial-gradient(900px 600px at 80% -10%, rgba(30, 58, 138, 0.12), transparent),
-    radial-gradient(800px 500px at 10% 10%, rgba(209, 0, 31, 0.12), transparent);
+  background-image: radial-gradient(900px 600px at 80% -10%, rgba(68, 167, 224, 0.12), transparent),
+    radial-gradient(800px 500px at 10% 10%, rgba(68, 167, 224, 0.12), transparent);
 }
 
 .container {
@@ -23,6 +23,55 @@ body {
   }
 }
 
+.ticker-band {
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes ticker-shine {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  62% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  72% {
+    opacity: 0.4;
+  }
+  86% {
+    transform: translateX(140%);
+    opacity: 0.22;
+  }
+  100% {
+    transform: translateX(140%);
+    opacity: 0;
+  }
+}
+
 .marquee-track {
   animation: marquee 28s linear infinite;
+}
+
+.ticker-track {
+  animation: marquee 36s linear infinite;
+}
+
+.ticker-band::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 44%;
+  background: linear-gradient(
+    102deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.42) 52%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  mix-blend-mode: screen;
+  animation: ticker-shine 8.2s ease-in-out infinite;
 }

@@ -8,196 +8,196 @@ on conflict (slug) do nothing;
 insert into products (name, slug, description, price, image_url, category_id, stock) values
   ('Aurora Gaming X', 'aurora-gaming-x', 'RTX 4070 + Ryzen 7 7800X3D, 32GB DDR5.', 1799.00, 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=80', (select id from categories where slug = 'systems'), 8),
   ('Creator Studio Z', 'creator-studio-z', 'RTX 4080 + Ryzen 9 7900X, 64GB DDR5.', 2399.00, 'https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=900&q=80', (select id from categories where slug = 'systems'), 6),
-  ('Office Silent S', 'office-silent-s', 'Leise Office Konfiguration fuer Alltag und Home Office.', 899.00, 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80', (select id from categories where slug = 'systems'), 12)
+  ('Office Silent S', 'office-silent-s', 'Leise Office Konfiguration für Alltag und Home Office.', 899.00, 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80', (select id from categories where slug = 'systems'), 12)
 on conflict (slug) do nothing;
 
 -- Additional components with images
 insert into products (name, slug, description, price, image_url, category_id, stock) values
-  ('Vertex GPU 680', 'vertex-gpu-680', 'Midrange GPU fuer 1440p Gaming.', 369.00, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 14),
-  ('Vertex GPU 790', 'vertex-gpu-790', 'High FPS GPU fuer kompetitives Gaming.', 589.00, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 9),
-  ('CoreBurst CPU 10X', 'coreburst-cpu-10x', '10 Kerne fuer Creator und Gaming.', 349.00, 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 10),
-  ('CoreBurst CPU 12X', 'coreburst-cpu-12x', '12 Kerne fuer Render Jobs.', 429.00, 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 8),
-  ('Pulse RAM 128GB', 'pulse-ram-128gb', '4x32GB DDR5 fuer Workstations.', 339.00, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 6),
-  ('Glacier AIO 420', 'glacier-aio-420', 'High-End AIO fuer Overclocking.', 189.00, 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 5),
-  ('Shield PSU 1000W', 'shield-psu-1000w', '1000W Netzteil fuer High-End Builds.', 189.00, 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 7),
+  ('Vertex GPU 680', 'vertex-gpu-680', 'Midrange GPU für 1440p Gaming.', 369.00, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 14),
+  ('Vertex GPU 790', 'vertex-gpu-790', 'High FPS GPU für kompetitives Gaming.', 589.00, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 9),
+  ('CoreBurst CPU 10X', 'coreburst-cpu-10x', '10 Kerne für Creator und Gaming.', 349.00, 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 10),
+  ('CoreBurst CPU 12X', 'coreburst-cpu-12x', '12 Kerne für Render Jobs.', 429.00, 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 8),
+  ('Pulse RAM 128GB', 'pulse-ram-128gb', '4x32GB DDR5 für Workstations.', 339.00, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 6),
+  ('Glacier AIO 420', 'glacier-aio-420', 'High-End AIO für Overclocking.', 189.00, 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 5),
+  ('Shield PSU 1000W', 'shield-psu-1000w', '1000W Netzteil für High-End Builds.', 189.00, 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 7),
   ('Aero Case Elite', 'aero-case-elite', 'Premium Airflow Case mit Glas.', 159.00, 'https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 6)
 on conflict (slug) do nothing;
 
 -- Additional cleaning products with images
 insert into products (name, slug, description, price, image_url, category_id, stock) values
-  ('MicroFiber Duo Pack', 'microfiber-duo-pack', 'Zwei Mikrofasertuecher fuer Displays.', 6.90, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 65),
-  ('Case Brush Pro', 'case-brush-pro', 'Detailbuerste fuer enge Stellen.', 4.20, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 80),
+  ('MicroFiber Duo Pack', 'microfiber-duo-pack', 'Zwei Mikrofasertücher für Displays.', 6.90, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 65),
+  ('Case Brush Pro', 'case-brush-pro', 'Detailbürste für enge Stellen.', 4.20, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 80),
   ('AntiStatic Spray', 'antistatic-spray', 'Schutz gegen statische Aufladung.', 7.90, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 45),
-  ('Port Dust Caps', 'port-dust-caps', 'Staubschutz fuer USB und Audio.', 5.90, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 50),
-  ('CleanAir Station', 'cleanair-station', 'Druckluft Station fuer Werkstatt.', 29.90, 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 18),
-  ('Thermal Paste Kit', 'thermal-paste-kit', 'Waermeleitpaste + Spatel Set.', 9.90, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 32)
+  ('Port Dust Caps', 'port-dust-caps', 'Staubschutz für USB und Audio.', 5.90, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 50),
+  ('CleanAir Station', 'cleanair-station', 'Druckluft Station für Werkstatt.', 29.90, 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 18),
+  ('Thermal Paste Kit', 'thermal-paste-kit', 'Wärmeleitpaste + Spatel Set.', 9.90, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 32)
 on conflict (slug) do nothing;
 
 -- More components
 insert into products (name, slug, description, price, image_url, category_id, stock) values
-  ('Nova GPU 750', 'nova-gpu-750', 'Leistungsstarke GPU fuer 1440p.', 479.00, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 11),
-  ('Nova GPU 850', 'nova-gpu-850', 'High-End GPU fuer 4K Gaming.', 799.00, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 7),
+  ('Nova GPU 750', 'nova-gpu-750', 'Leistungsstarke GPU für 1440p.', 479.00, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 11),
+  ('Nova GPU 850', 'nova-gpu-850', 'High-End GPU für 4K Gaming.', 799.00, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 7),
   ('ZenBoard X870', 'zenboard-x870', 'Mainboard mit PCIe 5.0 Support.', 249.00, 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 9),
-  ('Spark SSD 2TB', 'spark-ssd-2tb', 'Schnelle NVMe fuer Games.', 159.00, 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 13),
-  ('Spark SSD 4TB', 'spark-ssd-4tb', 'High Capacity fuer Creator.', 299.00, 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 5),
-  ('Pulse RAM 96GB', 'pulse-ram-96gb', '3x32GB DDR5 fuer Workstations.', 279.00, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 6),
-  ('Orbit Case XL', 'orbit-case-xl', 'Grosses Case fuer Wasserkuehlung.', 189.00, 'https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 4),
-  ('CoolWave Fan Kit', 'coolwave-fan-kit', 'RGB Luefter Set 3x120mm.', 39.00, 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 20)
+  ('Spark SSD 2TB', 'spark-ssd-2tb', 'Schnelle NVMe für Games.', 159.00, 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 13),
+  ('Spark SSD 4TB', 'spark-ssd-4tb', 'High Capacity für Creator.', 299.00, 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 5),
+  ('Pulse RAM 96GB', 'pulse-ram-96gb', '3x32GB DDR5 für Workstations.', 279.00, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 6),
+  ('Orbit Case XL', 'orbit-case-xl', 'Grosses Case für Wasserkühlung.', 189.00, 'https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 4),
+  ('CoolWave Fan Kit', 'coolwave-fan-kit', 'RGB Lüfter Set 3x120mm.', 39.00, 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=700&q=80', (select id from categories where slug = 'components'), 20)
 on conflict (slug) do nothing;
 
 -- More cleaning products
 insert into products (name, slug, description, price, image_url, category_id, stock) values
-  ('ScreenSafe Cloth Pack', 'screensafe-cloth-pack', '3x Mikrofasertuch fuer Displays.', 7.50, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 70),
-  ('DustGuard Blower', 'dustguard-blower', 'Handblower fuer staubfreie PCs.', 11.90, 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 55),
-  ('Isopropanol 500ml', 'isopropanol-500ml', 'Isopropanol fuer Elektronik.', 8.90, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 60),
-  ('AntiDust Case Spray', 'antidust-case-spray', 'Anti-Staub Spray fuer Gehaeuse.', 6.90, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 45),
+  ('ScreenSafe Cloth Pack', 'screensafe-cloth-pack', '3x Mikrofasertuch für Displays.', 7.50, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 70),
+  ('DustGuard Blower', 'dustguard-blower', 'Handblower für staubfreie PCs.', 11.90, 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 55),
+  ('Isopropanol 500ml', 'isopropanol-500ml', 'Isopropanol für Elektronik.', 8.90, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 60),
+  ('AntiDust Case Spray', 'antidust-case-spray', 'Anti-Staub Spray für Gehäuse.', 6.90, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 45),
   ('ToolClean Kit', 'toolclean-kit', 'Reinigungsset mit Pinseln und Sticks.', 9.90, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 40),
-  ('Keycap Cleaner', 'keycap-cleaner', 'Cleaner fuer Tastenkappen.', 5.50, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 65),
-  ('Fan Blade Wipes', 'fan-blade-wipes', 'Wipes fuer Luefterblaetter.', 4.90, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 58)
+  ('Keycap Cleaner', 'keycap-cleaner', 'Cleaner für Tastenkappen.', 5.50, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 65),
+  ('Fan Blade Wipes', 'fan-blade-wipes', 'Wipes für Lüfterblätter.', 4.90, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 58)
 on conflict (slug) do nothing;
 
 -- GPUs (15)
 insert into products (name, slug, description, price, category_id, stock) values
-  ('AeroFlow GPU 760', 'aeroflow-gpu-760', 'Leise 1080p GPU fuer solide Frames.', 329.00, (select id from categories where slug = 'components'), 18),
-  ('AeroFlow GPU 770', 'aeroflow-gpu-770', '1440p Performance mit effizientem Kuehler.', 469.00, (select id from categories where slug = 'components'), 12),
-  ('AeroFlow GPU 780', 'aeroflow-gpu-780', 'High FPS fuer kompetitives Gaming.', 599.00, (select id from categories where slug = 'components'), 9),
-  ('Photon GPU 700', 'photon-gpu-700', 'Einsteiger GPU fuer eSports.', 249.00, (select id from categories where slug = 'components'), 22),
-  ('Photon GPU 720', 'photon-gpu-720', 'Stabile Leistung fuer Creator Light.', 359.00, (select id from categories where slug = 'components'), 16),
+  ('AeroFlow GPU 760', 'aeroflow-gpu-760', 'Leise 1080p GPU für solide Frames.', 329.00, (select id from categories where slug = 'components'), 18),
+  ('AeroFlow GPU 770', 'aeroflow-gpu-770', '1440p Performance mit effizientem Kühler.', 469.00, (select id from categories where slug = 'components'), 12),
+  ('AeroFlow GPU 780', 'aeroflow-gpu-780', 'High FPS für kompetitives Gaming.', 599.00, (select id from categories where slug = 'components'), 9),
+  ('Photon GPU 700', 'photon-gpu-700', 'Einsteiger GPU für eSports.', 249.00, (select id from categories where slug = 'components'), 22),
+  ('Photon GPU 720', 'photon-gpu-720', 'Stabile Leistung für Creator Light.', 359.00, (select id from categories where slug = 'components'), 16),
   ('Photon GPU 740', 'photon-gpu-740', 'Guter Mix aus Preis und Power.', 419.00, (select id from categories where slug = 'components'), 14),
   ('Nebula GPU 800', 'nebula-gpu-800', '4K Einstieg mit viel VRAM.', 699.00, (select id from categories where slug = 'components'), 6),
-  ('Nebula GPU 820', 'nebula-gpu-820', 'Creator Fokus fuer Render Jobs.', 799.00, (select id from categories where slug = 'components'), 5),
-  ('Nebula GPU 840', 'nebula-gpu-840', 'Maximale Leistung fuer Workstations.', 949.00, (select id from categories where slug = 'components'), 4),
+  ('Nebula GPU 820', 'nebula-gpu-820', 'Creator Fokus für Render Jobs.', 799.00, (select id from categories where slug = 'components'), 5),
+  ('Nebula GPU 840', 'nebula-gpu-840', 'Maximale Leistung für Workstations.', 949.00, (select id from categories where slug = 'components'), 4),
   ('Vector GPU 650', 'vector-gpu-650', 'Effiziente Budget GPU.', 219.00, (select id from categories where slug = 'components'), 20),
-  ('Vector GPU 660', 'vector-gpu-660', 'Upgrade fuer 1080p Ultra.', 279.00, (select id from categories where slug = 'components'), 19),
-  ('Vector GPU 670', 'vector-gpu-670', 'Solide Karte fuer Streaming.', 339.00, (select id from categories where slug = 'components'), 15),
-  ('Orbit GPU 900', 'orbit-gpu-900', 'Enthusiast GPU fuer Benchmarking.', 1099.00, (select id from categories where slug = 'components'), 3),
-  ('Orbit GPU 910', 'orbit-gpu-910', 'Silent Edition mit dicker Kuehlung.', 1199.00, (select id from categories where slug = 'components'), 2),
+  ('Vector GPU 660', 'vector-gpu-660', 'Upgrade für 1080p Ultra.', 279.00, (select id from categories where slug = 'components'), 19),
+  ('Vector GPU 670', 'vector-gpu-670', 'Solide Karte für Streaming.', 339.00, (select id from categories where slug = 'components'), 15),
+  ('Orbit GPU 900', 'orbit-gpu-900', 'Enthusiast GPU für Benchmarking.', 1099.00, (select id from categories where slug = 'components'), 3),
+  ('Orbit GPU 910', 'orbit-gpu-910', 'Silent Edition mit dicker Kühlung.', 1199.00, (select id from categories where slug = 'components'), 2),
   ('Orbit GPU 920', 'orbit-gpu-920', 'Creator Ultra mit 24GB VRAM.', 1399.00, (select id from categories where slug = 'components'), 2)
 on conflict (slug) do nothing;
 
 -- CPUs (12)
 insert into products (name, slug, description, price, category_id, stock) values
-  ('FluxCore CPU 6X', 'fluxcore-cpu-6x', '6 Kerne fuer Allround Builds.', 179.00, (select id from categories where slug = 'components'), 24),
-  ('FluxCore CPU 8X', 'fluxcore-cpu-8x', '8 Kerne fuer Gaming und Streaming.', 239.00, (select id from categories where slug = 'components'), 20),
-  ('FluxCore CPU 9X', 'fluxcore-cpu-9x', '12 Kerne fuer Creator Workflows.', 389.00, (select id from categories where slug = 'components'), 12),
-  ('FluxCore CPU 11X', 'fluxcore-cpu-11x', '16 Kerne fuer Multitasking.', 499.00, (select id from categories where slug = 'components'), 8),
-  ('ZenPulse CPU 5', 'zenpulse-cpu-5', 'Effizient fuer Office Builds.', 149.00, (select id from categories where slug = 'components'), 30),
+  ('FluxCore CPU 6X', 'fluxcore-cpu-6x', '6 Kerne für Allround Builds.', 179.00, (select id from categories where slug = 'components'), 24),
+  ('FluxCore CPU 8X', 'fluxcore-cpu-8x', '8 Kerne für Gaming und Streaming.', 239.00, (select id from categories where slug = 'components'), 20),
+  ('FluxCore CPU 9X', 'fluxcore-cpu-9x', '12 Kerne für Creator Workflows.', 389.00, (select id from categories where slug = 'components'), 12),
+  ('FluxCore CPU 11X', 'fluxcore-cpu-11x', '16 Kerne für Multitasking.', 499.00, (select id from categories where slug = 'components'), 8),
+  ('ZenPulse CPU 5', 'zenpulse-cpu-5', 'Effizient für Office Builds.', 149.00, (select id from categories where slug = 'components'), 30),
   ('ZenPulse CPU 7', 'zenpulse-cpu-7', 'Gaming Fokus mit hohem Takt.', 269.00, (select id from categories where slug = 'components'), 16),
   ('ZenPulse CPU 9', 'zenpulse-cpu-9', 'Creator Fokus mit viel Cache.', 429.00, (select id from categories where slug = 'components'), 10),
-  ('Nova CPU 4', 'nova-cpu-4', 'Budget CPU fuer leise Systeme.', 109.00, (select id from categories where slug = 'components'), 35),
-  ('Nova CPU 6', 'nova-cpu-6', 'Starker Einstieg fuer Casual Gaming.', 159.00, (select id from categories where slug = 'components'), 28),
-  ('Nova CPU 8', 'nova-cpu-8', 'Mehr Kerne fuer Creator Lite.', 219.00, (select id from categories where slug = 'components'), 18),
-  ('Lumen CPU 10', 'lumen-cpu-10', '10 Kerne fuer Workstation Light.', 329.00, (select id from categories where slug = 'components'), 14),
-  ('Lumen CPU 12', 'lumen-cpu-12', '12 Kerne fuer Render und Encode.', 389.00, (select id from categories where slug = 'components'), 11)
+  ('Nova CPU 4', 'nova-cpu-4', 'Budget CPU für leise Systeme.', 109.00, (select id from categories where slug = 'components'), 35),
+  ('Nova CPU 6', 'nova-cpu-6', 'Starker Einstieg für Casual Gaming.', 159.00, (select id from categories where slug = 'components'), 28),
+  ('Nova CPU 8', 'nova-cpu-8', 'Mehr Kerne für Creator Lite.', 219.00, (select id from categories where slug = 'components'), 18),
+  ('Lumen CPU 10', 'lumen-cpu-10', '10 Kerne für Workstation Light.', 329.00, (select id from categories where slug = 'components'), 14),
+  ('Lumen CPU 12', 'lumen-cpu-12', '12 Kerne für Render und Encode.', 389.00, (select id from categories where slug = 'components'), 11)
 on conflict (slug) do nothing;
 
 -- RAM (12)
 insert into products (name, slug, description, price, category_id, stock) values
-  ('Pulse RAM 16GB', 'pulse-ram-16gb', '2x8GB DDR4 3200 fuer Mainstream.', 59.00, (select id from categories where slug = 'components'), 40),
-  ('Pulse RAM 32GB', 'pulse-ram-32gb', '2x16GB DDR4 3600 fuer Creator.', 99.00, (select id from categories where slug = 'components'), 32),
-  ('Pulse RAM 64GB', 'pulse-ram-64gb', '2x32GB DDR4 fuer Workstations.', 189.00, (select id from categories where slug = 'components'), 16),
-  ('Spark RAM 16GB', 'spark-ram-16gb', 'Low Profile fuer Small Form Factor.', 65.00, (select id from categories where slug = 'components'), 22),
-  ('Spark RAM 32GB', 'spark-ram-32gb', 'Schnelle Timings fuer Gaming.', 115.00, (select id from categories where slug = 'components'), 18),
-  ('Spark RAM 64GB', 'spark-ram-64gb', 'Creator RAM fuer 4K Workflows.', 210.00, (select id from categories where slug = 'components'), 10),
+  ('Pulse RAM 16GB', 'pulse-ram-16gb', '2x8GB DDR4 3200 für Mainstream.', 59.00, (select id from categories where slug = 'components'), 40),
+  ('Pulse RAM 32GB', 'pulse-ram-32gb', '2x16GB DDR4 3600 für Creator.', 99.00, (select id from categories where slug = 'components'), 32),
+  ('Pulse RAM 64GB', 'pulse-ram-64gb', '2x32GB DDR4 für Workstations.', 189.00, (select id from categories where slug = 'components'), 16),
+  ('Spark RAM 16GB', 'spark-ram-16gb', 'Low Profile für Small Form Factor.', 65.00, (select id from categories where slug = 'components'), 22),
+  ('Spark RAM 32GB', 'spark-ram-32gb', 'Schnelle Timings für Gaming.', 115.00, (select id from categories where slug = 'components'), 18),
+  ('Spark RAM 64GB', 'spark-ram-64gb', 'Creator RAM für 4K Workflows.', 210.00, (select id from categories where slug = 'components'), 10),
   ('Orbit RAM 16GB', 'orbit-ram-16gb', 'RGB Kit mit niedriger Spannung.', 79.00, (select id from categories where slug = 'components'), 26),
-  ('Orbit RAM 32GB', 'orbit-ram-32gb', 'RGB Kit fuer Enthusiasten.', 129.00, (select id from categories where slug = 'components'), 20),
-  ('Orbit RAM 64GB', 'orbit-ram-64gb', 'RGB Kit fuer Creator Pro.', 239.00, (select id from categories where slug = 'components'), 8),
-  ('Wave RAM 16GB', 'wave-ram-16gb', 'Einsteiger Kit fuer Office.', 49.00, (select id from categories where slug = 'components'), 38),
-  ('Wave RAM 32GB', 'wave-ram-32gb', 'Budget Kit fuer Gaming.', 89.00, (select id from categories where slug = 'components'), 24),
-  ('Wave RAM 64GB', 'wave-ram-64gb', 'Budget Kit fuer Creator.', 169.00, (select id from categories where slug = 'components'), 12)
+  ('Orbit RAM 32GB', 'orbit-ram-32gb', 'RGB Kit für Enthusiasten.', 129.00, (select id from categories where slug = 'components'), 20),
+  ('Orbit RAM 64GB', 'orbit-ram-64gb', 'RGB Kit für Creator Pro.', 239.00, (select id from categories where slug = 'components'), 8),
+  ('Wave RAM 16GB', 'wave-ram-16gb', 'Einsteiger Kit für Office.', 49.00, (select id from categories where slug = 'components'), 38),
+  ('Wave RAM 32GB', 'wave-ram-32gb', 'Budget Kit für Gaming.', 89.00, (select id from categories where slug = 'components'), 24),
+  ('Wave RAM 64GB', 'wave-ram-64gb', 'Budget Kit für Creator.', 169.00, (select id from categories where slug = 'components'), 12)
 on conflict (slug) do nothing;
 
 -- Cases (10)
 insert into products (name, slug, description, price, category_id, stock) values
   ('Bubble Case Airflow', 'bubble-case-airflow', 'Mesh Front und cleanes Layout.', 109.00, (select id from categories where slug = 'components'), 14),
   ('Bubble Case Glass', 'bubble-case-glass', 'Seitenteil aus Glas, RGB ready.', 129.00, (select id from categories where slug = 'components'), 12),
-  ('Bubble Case Mini', 'bubble-case-mini', 'Small Form Factor fuer kompakte Builds.', 119.00, (select id from categories where slug = 'components'), 9),
+  ('Bubble Case Mini', 'bubble-case-mini', 'Small Form Factor für kompakte Builds.', 119.00, (select id from categories where slug = 'components'), 9),
   ('Bubble Case Pro', 'bubble-case-pro', 'Premium Build mit extra Platz.', 169.00, (select id from categories where slug = 'components'), 6),
-  ('Bubble Case Studio', 'bubble-case-studio', 'Leise Materialien fuer Recording.', 149.00, (select id from categories where slug = 'components'), 7),
-  ('Bubble Case Lite', 'bubble-case-lite', 'Guenstig und clean.', 79.00, (select id from categories where slug = 'components'), 18),
-  ('Bubble Case Flow', 'bubble-case-flow', 'Airflow optimiert fuer Gaming.', 119.00, (select id from categories where slug = 'components'), 11),
+  ('Bubble Case Studio', 'bubble-case-studio', 'Leise Materialien für Recording.', 149.00, (select id from categories where slug = 'components'), 7),
+  ('Bubble Case Lite', 'bubble-case-lite', 'Günstig und clean.', 79.00, (select id from categories where slug = 'components'), 18),
+  ('Bubble Case Flow', 'bubble-case-flow', 'Airflow optimiert für Gaming.', 119.00, (select id from categories where slug = 'components'), 11),
   ('Bubble Case Neo', 'bubble-case-neo', 'Modernes Frontpanel mit USB-C.', 139.00, (select id from categories where slug = 'components'), 8),
   ('Bubble Case Edge', 'bubble-case-edge', 'Sharp Lines und RGB Strips.', 159.00, (select id from categories where slug = 'components'), 5),
-  ('Bubble Case Vault', 'bubble-case-vault', 'Extra HDD Bays fuer Storage.', 129.00, (select id from categories where slug = 'components'), 7)
+  ('Bubble Case Vault', 'bubble-case-vault', 'Extra HDD Bays für Storage.', 129.00, (select id from categories where slug = 'components'), 7)
 on conflict (slug) do nothing;
 
 -- PSUs (8)
 insert into products (name, slug, description, price, category_id, stock) values
-  ('Pulse PSU 550W', 'pulse-psu-550w', '80+ Bronze, stabil fuer Budget Builds.', 59.00, (select id from categories where slug = 'components'), 24),
+  ('Pulse PSU 550W', 'pulse-psu-550w', '80+ Bronze, stabil für Budget Builds.', 59.00, (select id from categories where slug = 'components'), 24),
   ('Pulse PSU 650W', 'pulse-psu-650w', '80+ Gold, leise und effizient.', 89.00, (select id from categories where slug = 'components'), 18),
-  ('Pulse PSU 750W', 'pulse-psu-750w', 'Fuer Gaming Systeme mit starker GPU.', 109.00, (select id from categories where slug = 'components'), 14),
-  ('Pulse PSU 850W', 'pulse-psu-850w', 'Fuer Creator Workstations.', 139.00, (select id from categories where slug = 'components'), 10),
-  ('Core PSU 500W', 'core-psu-500w', 'Basic PSU fuer Office Builds.', 49.00, (select id from categories where slug = 'components'), 30),
+  ('Pulse PSU 750W', 'pulse-psu-750w', 'Für Gaming Systeme mit starker GPU.', 109.00, (select id from categories where slug = 'components'), 14),
+  ('Pulse PSU 850W', 'pulse-psu-850w', 'Für Creator Workstations.', 139.00, (select id from categories where slug = 'components'), 10),
+  ('Core PSU 500W', 'core-psu-500w', 'Basic PSU für Office Builds.', 49.00, (select id from categories where slug = 'components'), 30),
   ('Core PSU 600W', 'core-psu-600w', 'Stabiler Allrounder.', 69.00, (select id from categories where slug = 'components'), 22),
-  ('Core PSU 700W', 'core-psu-700w', 'Fuer Midrange Gaming.', 89.00, (select id from categories where slug = 'components'), 16),
-  ('Core PSU 900W', 'core-psu-900w', 'High End fuer Multi GPU.', 159.00, (select id from categories where slug = 'components'), 6)
+  ('Core PSU 700W', 'core-psu-700w', 'Für Midrange Gaming.', 89.00, (select id from categories where slug = 'components'), 16),
+  ('Core PSU 900W', 'core-psu-900w', 'High End für Multi GPU.', 159.00, (select id from categories where slug = 'components'), 6)
 on conflict (slug) do nothing;
 
 -- CPU Coolers (8)
 insert into products (name, slug, description, price, category_id, stock) values
-  ('Breeze Cooler 120', 'breeze-cooler-120', 'Leiser Tower Kuehler.', 39.00, (select id from categories where slug = 'components'), 26),
-  ('Breeze Cooler 140', 'breeze-cooler-140', 'Mehr Luftstrom fuer Gaming CPUs.', 49.00, (select id from categories where slug = 'components'), 20),
-  ('Glacier AIO 240', 'glacier-aio-240', 'AIO Wasserkuehler fuer Clean Builds.', 99.00, (select id from categories where slug = 'components'), 12),
-  ('Glacier AIO 280', 'glacier-aio-280', 'Mehr Radiatorflaeche fuer Creator.', 119.00, (select id from categories where slug = 'components'), 10),
-  ('Glacier AIO 360', 'glacier-aio-360', 'Top Performance fuer High End.', 149.00, (select id from categories where slug = 'components'), 7),
-  ('Nimbus Cooler 92', 'nimbus-cooler-92', 'SFF Kuehler fuer Mini Cases.', 29.00, (select id from categories where slug = 'components'), 18),
+  ('Breeze Cooler 120', 'breeze-cooler-120', 'Leiser Tower Kühler.', 39.00, (select id from categories where slug = 'components'), 26),
+  ('Breeze Cooler 140', 'breeze-cooler-140', 'Mehr Luftstrom für Gaming CPUs.', 49.00, (select id from categories where slug = 'components'), 20),
+  ('Glacier AIO 240', 'glacier-aio-240', 'AIO Wasserkühler für Clean Builds.', 99.00, (select id from categories where slug = 'components'), 12),
+  ('Glacier AIO 280', 'glacier-aio-280', 'Mehr Radiatorfläche für Creator.', 119.00, (select id from categories where slug = 'components'), 10),
+  ('Glacier AIO 360', 'glacier-aio-360', 'Top Performance für High End.', 149.00, (select id from categories where slug = 'components'), 7),
+  ('Nimbus Cooler 92', 'nimbus-cooler-92', 'SFF Kühler für Mini Cases.', 29.00, (select id from categories where slug = 'components'), 18),
   ('Nimbus Cooler 120', 'nimbus-cooler-120', 'Kompakt und effizient.', 35.00, (select id from categories where slug = 'components'), 22),
-  ('Nimbus Cooler 140', 'nimbus-cooler-140', 'Fuer leise Workstations.', 55.00, (select id from categories where slug = 'components'), 14)
+  ('Nimbus Cooler 140', 'nimbus-cooler-140', 'Für leise Workstations.', 55.00, (select id from categories where slug = 'components'), 14)
 on conflict (slug) do nothing;
 
 -- Motherboards (8)
 insert into products (name, slug, description, price, category_id, stock) values
-  ('Pulse Board B550', 'pulse-board-b550', 'Mainstream Board fuer Gaming.', 129.00, (select id from categories where slug = 'components'), 16),
+  ('Pulse Board B550', 'pulse-board-b550', 'Mainstream Board für Gaming.', 129.00, (select id from categories where slug = 'components'), 16),
   ('Pulse Board X570', 'pulse-board-x570', 'Creator Board mit mehr Slots.', 199.00, (select id from categories where slug = 'components'), 10),
-  ('Nova Board B760', 'nova-board-b760', 'Stabiles Board fuer Office Builds.', 119.00, (select id from categories where slug = 'components'), 18),
-  ('Nova Board Z790', 'nova-board-z790', 'High End Board fuer OC.', 249.00, (select id from categories where slug = 'components'), 8),
-  ('Orbit Board ITX', 'orbit-board-itx', 'Mini ITX fuer kompakte Builds.', 159.00, (select id from categories where slug = 'components'), 12),
-  ('Orbit Board ATX', 'orbit-board-atx', 'Viel Platz fuer Erweiterungen.', 179.00, (select id from categories where slug = 'components'), 14),
-  ('Zen Board A520', 'zen-board-a520', 'Budget Board fuer Einsteiger.', 89.00, (select id from categories where slug = 'components'), 20),
-  ('Zen Board B650', 'zen-board-b650', 'Modernes Board fuer neue CPUs.', 169.00, (select id from categories where slug = 'components'), 11)
+  ('Nova Board B760', 'nova-board-b760', 'Stabiles Board für Office Builds.', 119.00, (select id from categories where slug = 'components'), 18),
+  ('Nova Board Z790', 'nova-board-z790', 'High End Board für OC.', 249.00, (select id from categories where slug = 'components'), 8),
+  ('Orbit Board ITX', 'orbit-board-itx', 'Mini ITX für kompakte Builds.', 159.00, (select id from categories where slug = 'components'), 12),
+  ('Orbit Board ATX', 'orbit-board-atx', 'Viel Platz für Erweiterungen.', 179.00, (select id from categories where slug = 'components'), 14),
+  ('Zen Board A520', 'zen-board-a520', 'Budget Board für Einsteiger.', 89.00, (select id from categories where slug = 'components'), 20),
+  ('Zen Board B650', 'zen-board-b650', 'Modernes Board für neue CPUs.', 169.00, (select id from categories where slug = 'components'), 11)
 on conflict (slug) do nothing;
 
 -- Storage SSD (7)
 insert into products (name, slug, description, price, category_id, stock) values
-  ('Swift SSD 500GB', 'swift-ssd-500gb', 'Schnelle NVMe fuer OS.', 59.00, (select id from categories where slug = 'components'), 30),
-  ('Swift SSD 1TB', 'swift-ssd-1tb', 'Genug Platz fuer Games.', 99.00, (select id from categories where slug = 'components'), 24),
-  ('Swift SSD 2TB', 'swift-ssd-2tb', 'Creator Storage fuer Projekte.', 189.00, (select id from categories where slug = 'components'), 12),
-  ('Drift SSD 500GB', 'drift-ssd-500gb', 'Budget NVMe fuer Einsteiger.', 49.00, (select id from categories where slug = 'components'), 28),
-  ('Drift SSD 1TB', 'drift-ssd-1tb', 'Gutes Preis Leistungs Verh?ltnis.', 79.00, (select id from categories where slug = 'components'), 20),
-  ('Drift SSD 2TB', 'drift-ssd-2tb', 'Mehr Platz fuer Creator.', 149.00, (select id from categories where slug = 'components'), 10),
-  ('Vault SSD 4TB', 'vault-ssd-4tb', 'High Capacity fuer Workstations.', 329.00, (select id from categories where slug = 'components'), 6)
+  ('Swift SSD 500GB', 'swift-ssd-500gb', 'Schnelle NVMe für OS.', 59.00, (select id from categories where slug = 'components'), 30),
+  ('Swift SSD 1TB', 'swift-ssd-1tb', 'Genug Platz für Games.', 99.00, (select id from categories where slug = 'components'), 24),
+  ('Swift SSD 2TB', 'swift-ssd-2tb', 'Creator Storage für Projekte.', 189.00, (select id from categories where slug = 'components'), 12),
+  ('Drift SSD 500GB', 'drift-ssd-500gb', 'Budget NVMe für Einsteiger.', 49.00, (select id from categories where slug = 'components'), 28),
+  ('Drift SSD 1TB', 'drift-ssd-1tb', 'Gutes Preis Leistungs Verhältnis.', 79.00, (select id from categories where slug = 'components'), 20),
+  ('Drift SSD 2TB', 'drift-ssd-2tb', 'Mehr Platz für Creator.', 149.00, (select id from categories where slug = 'components'), 10),
+  ('Vault SSD 4TB', 'vault-ssd-4tb', 'High Capacity für Workstations.', 329.00, (select id from categories where slug = 'components'), 6)
 on conflict (slug) do nothing;
 
 -- Cleaning products (30)
 insert into products (name, slug, description, price, image_url, category_id, stock) values
-  ('CryoClean Air Blast', 'cryoclean-air-blast', 'Druckluft fuer empfindliche Komponenten.', 12.90, 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 40),
-  ('CryoClean Air Pro', 'cryoclean-air-pro', 'Starker Luftstrom fuer Radiatoren.', 15.90, 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 34),
+  ('CryoClean Air Blast', 'cryoclean-air-blast', 'Druckluft für empfindliche Komponenten.', 12.90, 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 40),
+  ('CryoClean Air Pro', 'cryoclean-air-pro', 'Starker Luftstrom für Radiatoren.', 15.90, 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 34),
   ('CryoClean Air Mini', 'cryoclean-air-mini', 'Kompaktes Druckluft Set.', 9.90, 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 50),
   ('PureIso 99', 'pureiso-99', 'Isopropanol 99 Prozent, 250ml.', 7.90, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 60),
   ('PureIso 70', 'pureiso-70', 'Isopropanol 70 Prozent, 500ml.', 6.90, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 48),
-  ('PureIso Wipes', 'pureiso-wipes', 'Alkoholtuecher fuer Oberflaechen.', 5.90, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 70),
-  ('StaticSafe Brush Set', 'staticsafe-brush-set', 'Antistatische Pinsel fuer Mainboards.', 11.50, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 28),
+  ('PureIso Wipes', 'pureiso-wipes', 'Alkoholtücher für Oberflächen.', 5.90, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 70),
+  ('StaticSafe Brush Set', 'staticsafe-brush-set', 'Antistatische Pinsel für Mainboards.', 11.50, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 28),
   ('StaticSafe Cloth', 'staticsafe-cloth', 'Mikrofasertuch antistatisch.', 4.90, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 80),
-  ('CableClean Kit', 'cableclean-kit', 'Reinigung fuer Kabel und Ports.', 8.90, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 36),
-  ('DustGuard Vacuum Mini', 'dustguard-vacuum-mini', 'Mini Staubsauger fuer PC Innenraum.', 24.90, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 14),
-  ('DustGuard Filter Pack', 'dustguard-filter-pack', 'Ersatz Staubfilter fuer Cases.', 9.50, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 44),
-  ('ThermalClean Paste Remover', 'thermalclean-paste-remover', 'Loest alte Waermeleitpaste.', 6.50, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 38),
-  ('ThermalClean Applicator', 'thermalclean-applicator', 'Tools fuer saubere Paste.', 5.50, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 42),
+  ('CableClean Kit', 'cableclean-kit', 'Reinigung für Kabel und Ports.', 8.90, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 36),
+  ('DustGuard Vacuum Mini', 'dustguard-vacuum-mini', 'Mini Staubsauger für PC Innenraum.', 24.90, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 14),
+  ('DustGuard Filter Pack', 'dustguard-filter-pack', 'Ersatz Staubfilter für Cases.', 9.50, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 44),
+  ('ThermalClean Paste Remover', 'thermalclean-paste-remover', 'Löst alte Wärmeleitpaste.', 6.50, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 38),
+  ('ThermalClean Applicator', 'thermalclean-applicator', 'Tools für saubere Paste.', 5.50, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 42),
   ('ScreenSafe Cleaner', 'screensafe-cleaner', 'Bildschirmreiniger ohne Streifen.', 7.50, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 32),
-  ('ScreenSafe Wipes', 'screensafe-wipes', 'Display Wipes fuer Monitore.', 6.00, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 45),
-  ('KeyFresh Gel', 'keyfresh-gel', 'Gel fuer Keyboard Reinigung.', 8.00, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 30),
-  ('KeyFresh Brush', 'keyfresh-brush', 'Buerste fuer Tasten und Switches.', 4.50, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 55),
-  ('CaseFoam Cleaner', 'casefoam-cleaner', 'Schaumreiniger fuer Gehaeuse.', 9.00, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 33),
-  ('FanClean Kit', 'fanclean-kit', 'Kit fuer Luefterblaetter und Lager.', 10.50, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 27),
-  ('PortClean Sticks', 'portclean-sticks', 'Reinigung fuer USB und Audio Ports.', 5.20, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 52),
-  ('Air Duster Pro XL', 'air-duster-pro-xl', 'Druckluft XXL fuer Gehaeuse.', 18.90, 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 22),
+  ('ScreenSafe Wipes', 'screensafe-wipes', 'Display Wipes für Monitore.', 6.00, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 45),
+  ('KeyFresh Gel', 'keyfresh-gel', 'Gel für Keyboard Reinigung.', 8.00, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 30),
+  ('KeyFresh Brush', 'keyfresh-brush', 'Bürste für Tasten und Switches.', 4.50, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 55),
+  ('CaseFoam Cleaner', 'casefoam-cleaner', 'Schaumreiniger für Gehäuse.', 9.00, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 33),
+  ('FanClean Kit', 'fanclean-kit', 'Kit für Lüfterblätter und Lager.', 10.50, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 27),
+  ('PortClean Sticks', 'portclean-sticks', 'Reinigung für USB und Audio Ports.', 5.20, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 52),
+  ('Air Duster Pro XL', 'air-duster-pro-xl', 'Druckluft XXL für Gehäuse.', 18.90, 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 22),
   ('ElectroSafe Gloves', 'electrosafe-gloves', 'Antistatische Handschuhe.', 6.90, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 40),
-  ('Dust Seal Strips', 'dust-seal-strips', 'Staubschutz fuer Case Spalten.', 7.20, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 28),
-  ('Fan Bearing Oil', 'fan-bearing-oil', 'Oel fuer ruhige Luefterlager.', 5.40, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 35),
-  ('Cable Ties Pack', 'cable-ties-pack', 'Kabelbinder fuer saubere Builds.', 4.20, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 80),
-  ('Screen Gel', 'screen-gel', 'Gelreiniger fuer Displays.', 6.70, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 38),
-  ('Brush Ultra', 'brush-ultra', 'Detailbuerste fuer Ports.', 3.90, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 60),
-  ('PortCover Kit', 'portcover-kit', 'Schutzkappen fuer Ports.', 4.80, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 55),
+  ('Dust Seal Strips', 'dust-seal-strips', 'Staubschutz für Case Spalten.', 7.20, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 28),
+  ('Fan Bearing Oil', 'fan-bearing-oil', 'Öl für ruhige Lüfterlager.', 5.40, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 35),
+  ('Cable Ties Pack', 'cable-ties-pack', 'Kabelbinder für saubere Builds.', 4.20, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 80),
+  ('Screen Gel', 'screen-gel', 'Gelreiniger für Displays.', 6.70, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 38),
+  ('Brush Ultra', 'brush-ultra', 'Detailbürste für Ports.', 3.90, 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 60),
+  ('PortCover Kit', 'portcover-kit', 'Schutzkappen für Ports.', 4.80, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 55),
   ('Travel Clean Kit', 'travel-clean-kit', 'Kompaktes Reise Set.', 9.90, 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80', (select id from categories where slug = 'cleaning'), 31)
 on conflict (slug) do nothing;
 
@@ -252,20 +252,20 @@ set name = case slug
 end,
 description = case slug
   when 'aeroflow-gpu-760' then 'Effiziente 1080p GPU mit DLSS 3.'
-  when 'aeroflow-gpu-770' then 'Starke 1440p GPU fuer moderne Games.'
-  when 'aeroflow-gpu-780' then 'High FPS GPU fuer kompetitives Gaming.'
-  when 'photon-gpu-700' then 'Solide Einsteiger GPU fuer 1080p.'
-  when 'photon-gpu-720' then 'Starke 1440p Leistung fuer Creator Light.'
+  when 'aeroflow-gpu-770' then 'Starke 1440p GPU für moderne Games.'
+  when 'aeroflow-gpu-780' then 'High FPS GPU für kompetitives Gaming.'
+  when 'photon-gpu-700' then 'Solide Einsteiger GPU für 1080p.'
+  when 'photon-gpu-720' then 'Starke 1440p Leistung für Creator Light.'
   when 'photon-gpu-740' then 'Guter Mix aus Preis und Power.'
   when 'nebula-gpu-800' then '4K Einstieg mit viel VRAM.'
-  when 'nebula-gpu-820' then 'Creator Fokus fuer Render Jobs.'
-  when 'nebula-gpu-840' then 'Maximale Leistung fuer 4K.'
-  when 'vector-gpu-650' then 'Effiziente GPU fuer Budget Builds.'
-  when 'vector-gpu-660' then 'Upgrade fuer 1080p Ultra.'
-  when 'vector-gpu-670' then 'Solide Karte fuer Streaming.'
-  when 'orbit-gpu-900' then 'Enthusiast GPU fuer Benchmarking.'
-  when 'orbit-gpu-910' then 'Silent Edition mit starker Kuehlung.'
-  when 'orbit-gpu-920' then 'Workstation GPU fuer Pro Apps.'
+  when 'nebula-gpu-820' then 'Creator Fokus für Render Jobs.'
+  when 'nebula-gpu-840' then 'Maximale Leistung für 4K.'
+  when 'vector-gpu-650' then 'Effiziente GPU für Budget Builds.'
+  when 'vector-gpu-660' then 'Upgrade für 1080p Ultra.'
+  when 'vector-gpu-670' then 'Solide Karte für Streaming.'
+  when 'orbit-gpu-900' then 'Enthusiast GPU für Benchmarking.'
+  when 'orbit-gpu-910' then 'Silent Edition mit starker Kühlung.'
+  when 'orbit-gpu-920' then 'Workstation GPU für Pro Apps.'
   else description
 end,
 image_url = 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80'
@@ -294,17 +294,17 @@ set name = case slug
   else name
 end,
 description = case slug
-  when 'fluxcore-cpu-6x' then '6 Kerne fuer Allround Builds.'
-  when 'fluxcore-cpu-8x' then '8 Kerne fuer Gaming und Streaming.'
-  when 'fluxcore-cpu-9x' then '12 Kerne fuer Creator Workflows.'
-  when 'fluxcore-cpu-11x' then '16 Kerne fuer Multitasking.'
-  when 'zenpulse-cpu-5' then 'Starker Allrounder fuer Gaming.'
+  when 'fluxcore-cpu-6x' then '6 Kerne für Allround Builds.'
+  when 'fluxcore-cpu-8x' then '8 Kerne für Gaming und Streaming.'
+  when 'fluxcore-cpu-9x' then '12 Kerne für Creator Workflows.'
+  when 'fluxcore-cpu-11x' then '16 Kerne für Multitasking.'
+  when 'zenpulse-cpu-5' then 'Starker Allrounder für Gaming.'
   when 'zenpulse-cpu-7' then 'Gaming Fokus mit hohem Takt.'
   when 'zenpulse-cpu-9' then 'Creator Fokus mit viel Cache.'
-  when 'nova-cpu-4' then 'Budget CPU fuer Office Builds.'
-  when 'nova-cpu-6' then 'Starker Einstieg fuer Casual Gaming.'
-  when 'nova-cpu-8' then 'Mehr Kerne fuer Creator Lite.'
-  when 'lumen-cpu-10' then 'High-End CPU fuer maximale Performance.'
+  when 'nova-cpu-4' then 'Budget CPU für Office Builds.'
+  when 'nova-cpu-6' then 'Starker Einstieg für Casual Gaming.'
+  when 'nova-cpu-8' then 'Mehr Kerne für Creator Lite.'
+  when 'lumen-cpu-10' then 'High-End CPU für maximale Performance.'
   when 'lumen-cpu-12' then 'Gaming CPU mit 3D-Cache.'
   else description
 end,
@@ -333,18 +333,18 @@ set name = case slug
   else name
 end,
 description = case slug
-  when 'pulse-ram-16gb' then '2x8GB Kit fuer Mainstream Builds.'
-  when 'pulse-ram-32gb' then '2x16GB DDR5 fuer Creator.'
-  when 'pulse-ram-64gb' then '2x32GB DDR5 fuer Workstations.'
-  when 'spark-ram-16gb' then 'Low Profile RAM fuer SFF.'
-  when 'spark-ram-32gb' then 'Schnelle Timings fuer Gaming.'
-  when 'spark-ram-64gb' then 'Creator RAM fuer 4K Workflows.'
+  when 'pulse-ram-16gb' then '2x8GB Kit für Mainstream Builds.'
+  when 'pulse-ram-32gb' then '2x16GB DDR5 für Creator.'
+  when 'pulse-ram-64gb' then '2x32GB DDR5 für Workstations.'
+  when 'spark-ram-16gb' then 'Low Profile RAM für SFF.'
+  when 'spark-ram-32gb' then 'Schnelle Timings für Gaming.'
+  when 'spark-ram-64gb' then 'Creator RAM für 4K Workflows.'
   when 'orbit-ram-16gb' then 'RGB Kit mit niedriger Spannung.'
-  when 'orbit-ram-32gb' then 'RGB Kit fuer Enthusiasten.'
-  when 'orbit-ram-64gb' then 'RGB Kit fuer Creator Pro.'
-  when 'wave-ram-16gb' then 'Einsteiger Kit fuer Office.'
-  when 'wave-ram-32gb' then 'Budget Kit fuer Gaming.'
-  when 'wave-ram-64gb' then 'Budget Kit fuer Creator.'
+  when 'orbit-ram-32gb' then 'RGB Kit für Enthusiasten.'
+  when 'orbit-ram-64gb' then 'RGB Kit für Creator Pro.'
+  when 'wave-ram-16gb' then 'Einsteiger Kit für Office.'
+  when 'wave-ram-32gb' then 'Budget Kit für Gaming.'
+  when 'wave-ram-64gb' then 'Budget Kit für Creator.'
   else description
 end,
 image_url = 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80'
@@ -371,15 +371,15 @@ set name = case slug
 end,
 description = case slug
   when 'bubble-case-airflow' then 'Airflow Case mit Mesh Front.'
-  when 'bubble-case-glass' then 'Glas Case fuer Showcase Builds.'
+  when 'bubble-case-glass' then 'Glas Case für Showcase Builds.'
   when 'bubble-case-mini' then 'Kompaktes Mini-ITX Case.'
   when 'bubble-case-pro' then 'Premium Case mit viel Platz.'
-  when 'bubble-case-studio' then 'Leises Case fuer Studio Builds.'
-  when 'bubble-case-lite' then 'Guenstiges Case mit gutem Airflow.'
-  when 'bubble-case-flow' then 'Airflow optimiert fuer Gaming.'
+  when 'bubble-case-studio' then 'Leises Case für Studio Builds.'
+  when 'bubble-case-lite' then 'Günstiges Case mit gutem Airflow.'
+  when 'bubble-case-flow' then 'Airflow optimiert für Gaming.'
   when 'bubble-case-neo' then 'Modernes Case mit USB-C.'
   when 'bubble-case-edge' then 'Case mit starkem Airflow.'
-  when 'bubble-case-vault' then 'Case mit vielen Laufwerksplaetzen.'
+  when 'bubble-case-vault' then 'Case mit vielen Laufwerksplätzen.'
   else description
 end,
 image_url = 'https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=900&q=80'
@@ -402,14 +402,14 @@ set name = case slug
   else name
 end,
 description = case slug
-  when 'pulse-psu-550w' then '80+ Gold Netzteil fuer Budget Builds.'
+  when 'pulse-psu-550w' then '80+ Gold Netzteil für Budget Builds.'
   when 'pulse-psu-650w' then 'Leises 80+ Gold Netzteil.'
-  when 'pulse-psu-750w' then 'Fuer Gaming Systeme mit starker GPU.'
-  when 'pulse-psu-850w' then 'Fuer Creator Workstations.'
-  when 'core-psu-500w' then 'Basic PSU fuer Office Builds.'
+  when 'pulse-psu-750w' then 'Für Gaming Systeme mit starker GPU.'
+  when 'pulse-psu-850w' then 'Für Creator Workstations.'
+  when 'core-psu-500w' then 'Basic PSU für Office Builds.'
   when 'core-psu-600w' then 'Stabiler Allrounder.'
-  when 'core-psu-700w' then 'Fuer Midrange Gaming.'
-  when 'core-psu-900w' then 'High End PSU fuer Multi GPU.'
+  when 'core-psu-700w' then 'Für Midrange Gaming.'
+  when 'core-psu-900w' then 'High End PSU für Multi GPU.'
   else description
 end,
 image_url = 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=900&q=80'
@@ -431,12 +431,12 @@ set name = case slug
   else name
 end,
 description = case slug
-  when 'breeze-cooler-120' then 'Leiser Tower Cooler fuer Gaming CPUs.'
+  when 'breeze-cooler-120' then 'Leiser Tower Cooler für Gaming CPUs.'
   when 'breeze-cooler-140' then 'Starker Air Cooler mit 140mm Fan.'
-  when 'glacier-aio-240' then 'AIO Wasserkuehler fuer Clean Builds.'
-  when 'glacier-aio-280' then 'Mehr Radiatorflaeche fuer Creator.'
-  when 'glacier-aio-360' then 'Top Performance fuer High End.'
-  when 'nimbus-cooler-92' then 'SFF Cooler fuer Mini Cases.'
+  when 'glacier-aio-240' then 'AIO Wasserkühler für Clean Builds.'
+  when 'glacier-aio-280' then 'Mehr Radiatorfläche für Creator.'
+  when 'glacier-aio-360' then 'Top Performance für High End.'
+  when 'nimbus-cooler-92' then 'SFF Cooler für Mini Cases.'
   when 'nimbus-cooler-120' then 'Kompakt und effizient.'
   when 'nimbus-cooler-140' then 'Leiser Workstation Cooler.'
   else description
@@ -460,14 +460,14 @@ set name = case slug
   else name
 end,
 description = case slug
-  when 'pulse-board-b550' then 'Mainstream Board fuer Gaming.'
+  when 'pulse-board-b550' then 'Mainstream Board für Gaming.'
   when 'pulse-board-x570' then 'Creator Board mit mehr Slots.'
-  when 'nova-board-b760' then 'Stabiles Board fuer Office Builds.'
-  when 'nova-board-z790' then 'High End Board fuer OC.'
-  when 'orbit-board-itx' then 'Mini ITX fuer kompakte Builds.'
+  when 'nova-board-b760' then 'Stabiles Board für Office Builds.'
+  when 'nova-board-z790' then 'High End Board für OC.'
+  when 'orbit-board-itx' then 'Mini ITX für kompakte Builds.'
   when 'orbit-board-atx' then 'ATX Board mit viel Platz.'
-  when 'zen-board-a520' then 'Budget Board fuer Einsteiger.'
-  when 'zen-board-b650' then 'Modernes Board fuer neue CPUs.'
+  when 'zen-board-a520' then 'Budget Board für Einsteiger.'
+  when 'zen-board-b650' then 'Modernes Board für neue CPUs.'
   else description
 end,
 image_url = 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=80'
@@ -488,13 +488,13 @@ set name = case slug
   else name
 end,
 description = case slug
-  when 'swift-ssd-500gb' then 'Schnelle NVMe fuer OS.'
-  when 'swift-ssd-1tb' then 'Genug Platz fuer Games.'
-  when 'swift-ssd-2tb' then 'Creator Storage fuer Projekte.'
-  when 'drift-ssd-500gb' then 'Budget NVMe fuer Einsteiger.'
-  when 'drift-ssd-1tb' then 'Gutes Preis Leistungs Verhaeltnis.'
-  when 'drift-ssd-2tb' then 'Mehr Platz fuer Creator.'
-  when 'vault-ssd-4tb' then 'High Capacity fuer Workstations.'
+  when 'swift-ssd-500gb' then 'Schnelle NVMe für OS.'
+  when 'swift-ssd-1tb' then 'Genug Platz für Games.'
+  when 'swift-ssd-2tb' then 'Creator Storage für Projekte.'
+  when 'drift-ssd-500gb' then 'Budget NVMe für Einsteiger.'
+  when 'drift-ssd-1tb' then 'Gutes Preis Leistungs Verhältnis.'
+  when 'drift-ssd-2tb' then 'Mehr Platz für Creator.'
+  when 'vault-ssd-4tb' then 'High Capacity für Workstations.'
   else description
 end,
 image_url = 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=900&q=80'
@@ -507,19 +507,19 @@ update products
 set name = case
   when slug ilike '%air%' then 'Druckluftspray 400ml'
   when slug ilike '%iso%' then 'Isopropanol 99% 500ml'
-  when slug ilike '%wipe%' then 'Display Wipes 50 Stueck'
+  when slug ilike '%wipe%' then 'Display Wipes 50 Stück'
   when slug ilike '%brush%' then 'ESD Pinsel Set'
   when slug ilike '%cloth%' then 'Mikrofaser Tuch Set'
-  when slug ilike '%gel%' then 'Reinigungsgel fuer Tastaturen'
+  when slug ilike '%gel%' then 'Reinigungsgel für Tastaturen'
   else name
 end,
 description = case
   when slug ilike '%air%' then 'Druckluft zur staubfreien Reinigung.'
-  when slug ilike '%iso%' then 'Isopropanol fuer Elektronik und Kontakte.'
-  when slug ilike '%wipe%' then 'Fuer Displays und Oberflaechen.'
-  when slug ilike '%brush%' then 'Pinsel fuer enge Stellen und Ports.'
-  when slug ilike '%cloth%' then 'Sanftes Tuch fuer Monitore.'
-  when slug ilike '%gel%' then 'Gel fuer Keyboard Reinigung.'
+  when slug ilike '%iso%' then 'Isopropanol für Elektronik und Kontakte.'
+  when slug ilike '%wipe%' then 'Für Displays und Oberflächen.'
+  when slug ilike '%brush%' then 'Pinsel für enge Stellen und Ports.'
+  when slug ilike '%cloth%' then 'Sanftes Tuch für Monitore.'
+  when slug ilike '%gel%' then 'Gel für Keyboard Reinigung.'
   else description
 end,
 image_url = case

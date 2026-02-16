@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ShoppingCart, CreditCard, PackageCheck } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
+import { normalizeGermanText } from "@/lib/utils";
 
 export default function CartPage() {
   const { items, removeItem, updateQty, total } = useCart();
@@ -45,7 +46,7 @@ export default function CartPage() {
               Bestellung
             </div>
             <Link href="/products" className="text-sm text-primary">
-              Zurueck zum Shop
+              Zurück zum Shop
             </Link>
           </div>
 
@@ -81,7 +82,7 @@ export default function CartPage() {
                             {item.product.name}
                           </h3>
                           <p className="text-xs text-muted">
-                            {item.product.description}
+                            {normalizeGermanText(item.product.description)}
                           </p>
                           <p className="mt-1 text-xs text-muted">
                             Lieferung: {getDeliveryDate(item.product.id)}
@@ -125,15 +126,15 @@ export default function CartPage() {
             </div>
 
             <div className="rounded-3xl border border-black/10 bg-blue p-6 text-white shadow-soft">
-              <h2 className="font-display text-xl">Bestelluebersicht</h2>
+              <h2 className="font-display text-xl">Bestellübersicht</h2>
               <div className="mt-6 grid gap-2 text-sm">
                 <div className="flex items-center justify-between">
                   <span>Zwischensumme</span>
-                  <span>{total.toFixed(2)} EUR</span>
+                  <span className="text-white">{total.toFixed(2)} EUR</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Mehrwertsteuer</span>
-                  <span>0.00 EUR</span>
+                  <span className="text-white">0.00 EUR</span>
                 </div>
               </div>
               <div className="mt-6 rounded-2xl bg-blue/80 p-4">
@@ -150,7 +151,7 @@ export default function CartPage() {
               </div>
               <div className="mt-6 flex items-center justify-between text-lg font-semibold">
                 <span>Gesamt</span>
-                <span>{total.toFixed(2)} EUR</span>
+                <span className="text-white">{total.toFixed(2)} EUR</span>
               </div>
               <Button asChild className="mt-6 w-full">
                 <Link href="/checkout">Zur Kasse</Link>

@@ -5,8 +5,8 @@ const sections = [
     title: "Kaufberatung",
     items: [
       {
-        q: "Welchen PC brauche ich fuer Gaming?",
-        a: "Fuer 1080p reicht Mittelklasse, fuer 1440p empfehlen wir obere Mittelklasse."
+        q: "Welchen PC brauche ich für Gaming?",
+        a: "Für 1080p reicht Mittelklasse, für 1440p empfehlen wir obere Mittelklasse."
       },
       {
         q: "Wie viel RAM ist sinnvoll?",
@@ -19,7 +19,7 @@ const sections = [
     items: [
       {
         q: "Wie lange dauert der Versand?",
-        a: "In der Regel 2-4 Werktage, bei Sonderbuilds etwas laenger."
+        a: "In der Regel 2-4 Werktage, bei Sonderbuilds etwas länger."
       },
       {
         q: "Kann ich meine Bestellung verfolgen?",
@@ -28,11 +28,11 @@ const sections = [
     ]
   },
   {
-    title: "Service & Rueckgabe",
+    title: "Service & Rückgabe",
     items: [
       {
-        q: "Wie funktioniert die Rueckgabe?",
-        a: "30 Tage Rueckgaberecht, bitte Support kontaktieren."
+        q: "Wie funktioniert die Rückgabe?",
+        a: "30 Tage Rückgaberecht, bitte Support kontaktieren."
       },
       {
         q: "Bietet ihr Support?",

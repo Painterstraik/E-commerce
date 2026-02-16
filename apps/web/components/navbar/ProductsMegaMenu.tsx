@@ -65,7 +65,7 @@ const menuSections = [
           "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=160&q=80"
       },
       {
-        label: "Pinsel & Tuecher",
+        label: "Pinsel & Tücher",
         href: "/products?category=cleaning",
         imageUrl:
           "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=160&q=80"

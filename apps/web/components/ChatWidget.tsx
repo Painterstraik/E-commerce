@@ -28,15 +28,15 @@ const FAQ_CATEGORIES = [
     items: [
       {
         q: "Was ist die Lieferzeit?",
-        a: "In der Regel 2-4 Werktage, bei Konfigurationen kann es laenger dauern."
+        a: "In der Regel 2-4 Werktage, bei Konfigurationen kann es länger dauern."
       },
       {
         q: "Garantie und Support?",
         a: "3 Jahre Garantie und lebenslanger Support sind inklusive."
       },
       {
-        q: "Rueckgabe moeglich?",
-        a: "Ja, 30 Tage Rueckgaberecht."
+        q: "Rückgabe möglich?",
+        a: "Ja, 30 Tage Rückgaberecht."
       }
     ]
   },
@@ -46,7 +46,7 @@ const FAQ_CATEGORIES = [
     items: [
       {
         q: "Reinigung: Wie gehe ich vor?",
-        a: "Druckluft kurz stossen, Filter reinigen, Isopropanol fuer Oberflaechen."
+        a: "Druckluft kurz stoßen, Filter reinigen, Isopropanol für Oberflächen."
       },
       {
         q: "Ist der PC vormontiert?",
