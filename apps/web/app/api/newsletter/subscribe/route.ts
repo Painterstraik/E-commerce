@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
 import {
-  isValidNewsletterEmail,
-  normalizeEmail,
   upsertSubscriber
 } from "@/lib/server/newsletter";
+import { validateSubscribePayload } from "@/lib/newsletter/subscribe";
 
 export async function POST(request: Request) {
   let body: { email?: string; consent?: boolean };
@@ -13,18 +12,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
-  const email = normalizeEmail(String(body.email || ""));
-  const consent = Boolean(body.consent);
-
-  if (!isValidNewsletterEmail(email)) {
-    return NextResponse.json({ error: "Ungultige Email" }, { status: 400 });
+  const validation = validateSubscribePayload(body);
+  if (!validation.ok) {
+    return NextResponse.json({ error: validation.error }, { status: 400 });
   }
 
-  if (!consent) {
-    return NextResponse.json({ error: "Consent erforderlich" }, { status: 400 });
-  }
-
-  const { error } = await upsertSubscriber(email);
+  const { error } = await upsertSubscriber(validation.email);
   if (error) {
     return NextResponse.json({ error: "Speichern fehlgeschlagen" }, { status: 500 });
   }

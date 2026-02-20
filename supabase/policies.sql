@@ -5,6 +5,7 @@ alter table orders enable row level security;
 alter table order_items enable row level security;
 alter table price_offers enable row level security;
 alter table newsletter_subscribers enable row level security;
+alter table newsletter_campaign_meta enable row level security;
 
 -- profiles: user can read/write own
 create policy "Profiles can view own" on profiles
@@ -56,3 +57,12 @@ create policy "Price offers admin write" on price_offers
 -- newsletter: allow insert only
 create policy "Newsletter insert" on newsletter_subscribers
   for insert with check (true);
+
+create policy "Newsletter admin read" on newsletter_subscribers
+  for select using (auth.role() = 'service_role');
+
+create policy "Newsletter admin write" on newsletter_subscribers
+  for update using (auth.role() = 'service_role') with check (auth.role() = 'service_role');
+
+create policy "Newsletter campaign meta admin" on newsletter_campaign_meta
+  for all using (auth.role() = 'service_role') with check (auth.role() = 'service_role');

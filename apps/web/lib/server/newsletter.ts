@@ -1,4 +1,4 @@
-import { getSupabaseAdminClient } from "@/lib/server/supabaseAdmin";
+import { getSupabaseAdminClient } from "./supabaseAdmin.ts";
 
 export const MAX_CAMPAIGNS = 3;
 

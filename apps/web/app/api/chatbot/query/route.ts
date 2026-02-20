@@ -43,12 +43,20 @@ async function searchProducts(
   }
 
   const normalizedTerms = terms.map((term) => term.toLowerCase());
-  const filtered = (data as Array<ProductRow & { categories: { type: string } }>).filter(
-    (product) => {
+  const filtered = data
+    .map((row) => ({
+      id: String(row.id),
+      name: String(row.name),
+      slug: String(row.slug),
+      description: String(row.description),
+      price: Number(row.price),
+      stock: Number(row.stock ?? 0),
+      specs: row.specs as Record<string, string> | null
+    }))
+    .filter((product) => {
       const haystack = `${product.name} ${product.description} ${JSON.stringify(product.specs ?? {})}`.toLowerCase();
       return normalizedTerms.some((term) => haystack.includes(term));
-    }
-  );
+    });
 
   queryCache.set(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: filtered });
   return { data: filtered, error: null };
