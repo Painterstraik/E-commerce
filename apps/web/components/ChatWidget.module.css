@@ -139,11 +139,17 @@
 
 .quickReplyChip:hover:not(:disabled) {
   background: var(--chip-hover-bg);
+  color: var(--chip-text);
 }
 
 .quickReplyChipSelected {
   background: var(--chip-hover-bg);
   border-color: var(--chip-text);
+  color: var(--chip-text);
+}
+
+.quickReplyChip:active:not(:disabled) {
+  background: var(--chip-hover-bg);
   color: var(--chip-text);
 }
 
