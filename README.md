@@ -4,8 +4,13 @@
 E-Commerce Setup für PC Komponenten und Reinigungsutensilien.
 
 ## Upadte Github
-- für aktuellen stand git config --global alias.forcepull "!git fetch origin && git reset --hard origin/main && git clean -fd" im Terminal ausführen 
-- mit git forcepull aktuellen Stand pullen 
+- für aktuellen stand `
+```bash
+git config --global alias.forcepull "!git fetch origin && git reset --hard origin/main && git clean -fd" im Terminal ausführen 
+```
+```bash
+git forcepull aktuellen Stand pullen 
+```
  
 ## Struktur
 - `apps/web` Next.js App Router + Tailwind + framer-motion
