@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Bot, ChevronLeft, X } from "lucide-react";
 import { CHAT_GUIDES, QUICK_REPLIES, type GuideId } from "@/lib/chatbot/guides";
+import styles from "./ChatWidget.module.css";
 
 type ResultPayload = {
   type: "products" | "followup" | "troubleshooting" | "no-results";
@@ -12,16 +13,104 @@ type ResultPayload = {
   checklist?: string[];
 };
 
+type ChatMessage = {
+  id: string;
+  role: "bot" | "user";
+  text: string;
+};
+
+type ReplyOption = {
+  label: string;
+  value: string;
+};
+
+function createMessage(role: ChatMessage["role"], text: string): ChatMessage {
+  return { id: `${Date.now()}-${Math.random()}`, role, text };
+}
+
+function MessageBubble({ message }: { message: ChatMessage }) {
+  const bubbleClass = message.role === "bot" ? styles.botBubble : styles.userBubble;
+  const rowClass = message.role === "bot" ? styles.botRow : styles.userRow;
+
+  return (
+    <div className={`${styles.messageRow} ${rowClass}`}>
+      <div className={`${styles.bubble} ${bubbleClass}`}>{message.text}</div>
+    </div>
+  );
+}
+
+function MessageList({ messages }: { messages: ChatMessage[] }) {
+  const listRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const node = listRef.current;
+    if (!node) return;
+    node.scrollTo({ top: node.scrollHeight, behavior: "smooth" });
+  }, [messages]);
+
+  return (
+    <div ref={listRef} className={styles.messageList}>
+      {messages.map((message) => (
+        <MessageBubble key={message.id} message={message} />
+      ))}
+    </div>
+  );
+}
+
+function QuickReplies({
+  options,
+  onSelect,
+  disabled
+}: {
+  options: ReplyOption[];
+  onSelect: (option: ReplyOption) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <div className={styles.quickReplies}>
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          disabled={disabled}
+          className={styles.quickReplyChip}
+          onClick={() => onSelect(option)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [activeGuideId, setActiveGuideId] = useState<GuideId | null>(null);
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [result, setResult] = useState<ResultPayload | null>(null);
   const [loading, setLoading] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    createMessage(
+      "bot",
+      "Hi, ich helfe dir bei PC-Upgrade, Kompatibilitat, Troubleshooting und Reinigungsmitteln."
+    )
+  ]);
 
   const activeGuide = activeGuideId ? CHAT_GUIDES[activeGuideId] : null;
   const currentStep = useMemo(() => activeGuide?.steps[stepIndex] ?? null, [activeGuide, stepIndex]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   async function logTelemetry(event: "guide_start" | "search_failed", guideId: GuideId) {
     await fetch("/api/chatbot/telemetry", {
@@ -31,18 +120,24 @@ export function ChatWidget() {
     }).catch(() => null);
   }
 
-  function startGuide(guideId: GuideId) {
+  function startGuide(guideId: GuideId, label: string) {
+    const firstPrompt = CHAT_GUIDES[guideId].steps[0]?.prompt;
     setActiveGuideId(guideId);
     setStepIndex(0);
     setAnswers({});
-    setResult(null);
+    setLoading(false);
+    setMessages((prev) => [
+      ...prev,
+      createMessage("user", label),
+      ...(firstPrompt ? [createMessage("bot", firstPrompt)] : [])
+    ]);
     void logTelemetry("guide_start", guideId);
   }
 
   async function runGuide(finalAnswers: Record<string, string>) {
     if (!activeGuideId) return;
     setLoading(true);
-    setResult(null);
+    setMessages((prev) => [...prev, createMessage("bot", "Ich suche passende Ergebnisse...")]);
 
     try {
       const response = await fetch("/api/chatbot/query", {
@@ -51,7 +146,28 @@ export function ChatWidget() {
         body: JSON.stringify({ guideId: activeGuideId, answers: finalAnswers })
       });
       const payload = (await response.json()) as ResultPayload;
-      setResult(payload);
+
+      const nextMessages: ChatMessage[] = [];
+      if (payload.message) {
+        nextMessages.push(createMessage("bot", payload.message));
+      }
+      payload.products?.forEach((product) => {
+        nextMessages.push(
+          createMessage(
+            "bot",
+            `${product.name}\n${product.summary}\n${product.price} EUR | Lager: ${product.stock}`
+          )
+        );
+      });
+      payload.safetyNotes?.forEach((note) => nextMessages.push(createMessage("bot", `Sicherheit: ${note}`)));
+      payload.checklist?.forEach((item) => nextMessages.push(createMessage("bot", `Check: ${item}`)));
+
+      if (!nextMessages.length) {
+        nextMessages.push(createMessage("bot", "Dafur habe ich gerade kein klares Ergebnis."));
+      }
+
+      setMessages((prev) => [...prev, ...nextMessages]);
+
       if (payload.type === "no-results") {
         void logTelemetry("search_failed", activeGuideId);
       }
@@ -60,159 +176,115 @@ export function ChatWidget() {
     }
   }
 
-  function handleStepSelect(value: string) {
+  function handleStepSelect(option: ReplyOption) {
     if (!currentStep?.field) return;
 
-    const nextAnswers = { ...answers, [currentStep.field]: value };
+    const nextAnswers = { ...answers, [currentStep.field]: option.value };
+    const isLastStep = Boolean(activeGuide && stepIndex >= activeGuide.steps.length - 1);
+
     setAnswers(nextAnswers);
+    setMessages((prev) => [...prev, createMessage("user", option.label)]);
 
-    if (!activeGuide) {
-      return;
-    }
-
-    const isLastStep = stepIndex >= activeGuide.steps.length - 1;
     if (isLastStep) {
       void runGuide(nextAnswers);
       return;
     }
 
+    const nextStep = activeGuide?.steps[stepIndex + 1];
     setStepIndex((value) => value + 1);
+    if (nextStep) {
+      setMessages((prev) => [...prev, createMessage("bot", nextStep.prompt)]);
+    }
   }
 
   function goBack() {
-    setResult(null);
     setStepIndex((value) => Math.max(0, value - 1));
+    const previousStep = activeGuide?.steps[Math.max(0, stepIndex - 1)];
+    if (previousStep) {
+      setMessages((prev) => [...prev, createMessage("bot", `Zuruck zu: ${previousStep.prompt}`)]);
+    }
   }
 
   function cancelGuide() {
     setActiveGuideId(null);
     setStepIndex(0);
     setAnswers({});
-    setResult(null);
     setLoading(false);
+    setMessages((prev) => [...prev, createMessage("bot", "Guide abgebrochen. Du kannst direkt neu starten.")]);
   }
 
+  const entryReplies: ReplyOption[] = QUICK_REPLIES.map((item) => ({
+    label: item.label,
+    value: item.guideId
+  }));
+  const stepReplies: ReplyOption[] =
+    currentStep?.options?.map((option) => ({ label: option.label, value: option.value })) ?? [];
+
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className={styles.widgetRoot}>
       {open && (
-        <div className="mb-3 w-[22rem] rounded-2xl border border-white/10 bg-bubble/95 p-4 shadow-glow">
-          <div className="flex items-center justify-between">
-            <h4 className="font-display text-sm">Bubble Bot</h4>
-            {activeGuide && (
-              <button
-                onClick={cancelGuide}
-                className="rounded-full border border-white/20 p-1 text-white/80"
-                aria-label="Guide abbrechen"
-              >
-                <X size={14} />
-              </button>
-            )}
-          </div>
+        <section className={styles.chatPanel} aria-label="Chatbot">
+          <header className={styles.header}>
+            <div className={styles.headerTitle}>Bubble Bot</div>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className={styles.iconButton}
+              aria-label="Chat schliessen"
+            >
+              <X size={14} />
+            </button>
+          </header>
+
+          <MessageList messages={messages} />
 
           {!activeGuide && (
-            <>
-              <p className="mt-2 text-xs text-muted">
-                Wahlen starten: Reinigungsmittel, PC-Upgrades, Kompatibilitat oder Troubleshooting.
-              </p>
-              <div className="mt-3 grid gap-2">
-                {QUICK_REPLIES.map((item) => (
-                  <button
-                    key={item.guideId}
-                    onClick={() => startGuide(item.guideId)}
-                    className="rounded-lg border border-white/10 px-3 py-2 text-left text-xs text-muted hover:text-white"
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </>
+            <QuickReplies
+              options={entryReplies}
+              onSelect={(option) => startGuide(option.value as GuideId, option.label)}
+            />
           )}
 
-          {activeGuide && currentStep && !result && (
-            <div className="mt-3">
-              <p className="text-xs text-white/90">{activeGuide.title}</p>
-              <p className="mt-1 text-xs text-muted">{currentStep.prompt}</p>
-              <div className="mt-3 grid gap-2">
-                {currentStep.options?.map((option) => (
-                  <button
-                    key={option.value}
-                    onClick={() => handleStepSelect(option.value)}
-                    className="rounded-lg border border-white/10 px-3 py-2 text-left text-xs text-muted hover:text-white"
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-              <div className="mt-3 flex items-center justify-between">
+          {activeGuide && currentStep && (
+            <>
+              <QuickReplies
+                options={stepReplies}
+                disabled={loading}
+                onSelect={handleStepSelect}
+              />
+
+              <footer className={styles.footerBar}>
                 <button
+                  type="button"
                   onClick={goBack}
-                  disabled={stepIndex === 0}
-                  className="inline-flex items-center gap-1 text-xs text-muted disabled:opacity-40"
+                  disabled={stepIndex === 0 || loading}
+                  className={styles.footerButton}
                 >
-                  <ChevronLeft size={12} /> Zuruck
+                  <ChevronLeft size={13} /> Zuruck
                 </button>
-                <span className="text-[10px] text-muted">
+                <span className={styles.stepText}>
                   Schritt {stepIndex + 1}/{activeGuide.steps.length}
                 </span>
-              </div>
-            </div>
-          )}
-
-          {loading && <p className="mt-3 text-xs text-muted">Suche passende Produkte...</p>}
-
-          {result && (
-            <div className="mt-3 space-y-2">
-              {result.message && <p className="text-xs text-muted">{result.message}</p>}
-
-              {result.products?.map((product) => (
-                <div key={product.slug} className="rounded-lg border border-white/10 p-2">
-                  <p className="text-xs text-white">{product.name}</p>
-                  <p className="text-[11px] text-muted">{product.summary}</p>
-                  <p className="text-[11px] text-primary">{product.price} EUR</p>
-                </div>
-              ))}
-
-              {result.safetyNotes && (
-                <div className="rounded-lg border border-white/10 p-2">
-                  <p className="text-xs text-white">Sicherheit</p>
-                  {result.safetyNotes.map((note) => (
-                    <p key={note} className="text-[11px] text-muted">
-                      - {note}
-                    </p>
-                  ))}
-                </div>
-              )}
-
-              {result.checklist && (
-                <div className="rounded-lg border border-white/10 p-2">
-                  <p className="text-xs text-white">Checkliste</p>
-                  {result.checklist.map((item) => (
-                    <p key={item} className="text-[11px] text-muted">
-                      - {item}
-                    </p>
-                  ))}
-                </div>
-              )}
-
-              <div className="flex items-center justify-between pt-1">
-                <button onClick={cancelGuide} className="text-xs text-muted">
+                <button
+                  type="button"
+                  onClick={cancelGuide}
+                  className={styles.footerButton}
+                  disabled={loading}
+                >
                   Abbrechen
                 </button>
-                <button
-                  onClick={() => activeGuideId && startGuide(activeGuideId)}
-                  className="text-xs text-primary"
-                >
-                  Neu starten
-                </button>
-              </div>
-            </div>
+              </footer>
+            </>
           )}
-        </div>
+        </section>
       )}
 
       <button
+        type="button"
         onClick={() => setOpen((value) => !value)}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-glow"
+        className={styles.launcher}
+        aria-expanded={open}
+        aria-controls="chat-panel"
         aria-label="Chatbot"
       >
         <Bot size={20} />
