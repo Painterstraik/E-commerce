@@ -4,7 +4,7 @@ export const NEWSLETTER_COOLDOWN_KEY = "newsletterCooldownUntil";
 export type NewsletterStatus = "subscribed" | "dismissed";
 
 export function getPopupDelaySeconds() {
-  return 120 + Math.floor(Math.random() * 61);
+  return 60;
 }
 
 export function shouldShowNewsletterPopup(storage: Storage, nowMs: number) {

@@ -196,9 +196,11 @@ const reviews = [
 export default function HomePage() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<string | null>(null);
+  const [newsletterSuccess, setNewsletterSuccess] = useState(false);
   const marqueeViewportRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const featuredIndexRef = useRef(-1);
+  const successTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reviewsLoop = [...reviews, ...reviews];
 
   useEffect(() => {
@@ -243,8 +245,17 @@ export default function HomePage() {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (successTimerRef.current) {
+        clearTimeout(successTimerRef.current);
+      }
+    };
+  }, []);
+
   async function handleNewsletter() {
     setStatus(null);
+    setNewsletterSuccess(false);
     const res = await fetch("/api/newsletter", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -253,6 +264,13 @@ export default function HomePage() {
     if (res.ok) {
       setStatus("Danke! Bitte Email bestätigen, falls nötig.");
       setEmail("");
+      setNewsletterSuccess(true);
+      if (successTimerRef.current) {
+        clearTimeout(successTimerRef.current);
+      }
+      successTimerRef.current = setTimeout(() => {
+        setNewsletterSuccess(false);
+      }, 2600);
     } else {
       setStatus("Bitte prüfe deine Email.");
     }
@@ -396,7 +414,34 @@ export default function HomePage() {
                   placeholder="Deine Email"
                   className="w-full rounded-lg border border-black/10 bg-transparent px-3 py-2 text-sm"
                 />
-                <Button onClick={handleNewsletter}>Anmelden</Button>
+                <Button
+                  onClick={handleNewsletter}
+                  disabled={newsletterSuccess}
+                  className={`min-w-[132px] transition-all duration-500 ${
+                    newsletterSuccess ? "!bg-emerald-600 hover:!bg-emerald-600" : ""
+                  }`}
+                >
+                  <span className="relative inline-flex h-4 items-center justify-center">
+                    <span
+                      className={`transition-all duration-400 ${
+                        newsletterSuccess
+                          ? "translate-y-2 opacity-0"
+                          : "translate-y-0 opacity-100"
+                      }`}
+                    >
+                      Anmelden
+                    </span>
+                    <span
+                      className={`absolute text-lg leading-none transition-all duration-400 ${
+                        newsletterSuccess
+                          ? "translate-y-0 opacity-100"
+                          : "-translate-y-2 opacity-0"
+                      }`}
+                    >
+                      ✓
+                    </span>
+                  </span>
+                </Button>
               </div>
               {status && <p className="text-xs text-muted">{status}</p>}
             </div>
