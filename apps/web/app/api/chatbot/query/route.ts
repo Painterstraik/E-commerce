@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { PostgrestError } from "@supabase/supabase-js";
 import { getSupabaseAdminClient } from "@/lib/server/supabaseAdmin";
+import { fallbackProducts } from "@/lib/fallback";
 
 type ChatbotRequest = {
   guideId: "pc-upgrade" | "pc-compatibility" | "pc-troubleshoot" | "cleaning-finder";
@@ -20,6 +21,28 @@ type ProductRow = {
 const CACHE_TTL_MS = 60_000;
 const queryCache = new Map<string, { expiresAt: number; data: ProductRow[] }>();
 
+function filterByTerms(products: ProductRow[], terms: string[]) {
+  const normalizedTerms = terms.map((term) => term.toLowerCase());
+  return products.filter((product) => {
+    const haystack = `${product.name} ${product.description} ${JSON.stringify(product.specs ?? {})}`.toLowerCase();
+    return normalizedTerms.some((term) => haystack.includes(term));
+  });
+}
+
+function getFallbackDomainProducts(domain: "components" | "cleaning") {
+  return fallbackProducts
+    .filter((item) => item.category_id === domain)
+    .map((item) => ({
+      id: item.id,
+      name: item.name,
+      slug: item.slug,
+      description: item.description,
+      price: item.price,
+      stock: item.stock ?? 0,
+      specs: item.specs ?? null
+    }));
+}
+
 async function searchProducts(
   domain: "components" | "cleaning",
   terms: string[]
@@ -31,32 +54,50 @@ async function searchProducts(
     return { data: cached.data, error: null };
   }
 
-  const supabase = getSupabaseAdminClient();
-  const { data, error } = await supabase
-    .from("products")
-    .select("id,name,slug,description,price,stock,specs,categories!inner(type)")
-    .eq("categories.type", domain)
-    .limit(20);
+  type QueryRow = {
+    id: unknown;
+    name: unknown;
+    slug: unknown;
+    description: unknown;
+    price: unknown;
+    stock: unknown;
+    specs: unknown;
+  };
+  let data: QueryRow[] | null = null;
+  let error: PostgrestError | null = null;
 
-  if (error || !data) {
-    return { data: [], error };
+  try {
+    const supabase = getSupabaseAdminClient();
+    const response = await supabase
+      .from("products")
+      .select("id,name,slug,description,price,stock,specs,categories!inner(type)")
+      .eq("categories.type", domain)
+      .limit(20);
+    data = response.data as QueryRow[] | null;
+    error = response.error;
+  } catch (thrownError) {
+    console.warn("[chatbot] supabase unavailable, using fallback products", {
+      reason: thrownError instanceof Error ? thrownError.message : "unknown"
+    });
   }
 
-  const normalizedTerms = terms.map((term) => term.toLowerCase());
-  const filtered = data
-    .map((row) => ({
-      id: String(row.id),
-      name: String(row.name),
-      slug: String(row.slug),
-      description: String(row.description),
-      price: Number(row.price),
-      stock: Number(row.stock ?? 0),
-      specs: row.specs as Record<string, string> | null
-    }))
-    .filter((product) => {
-      const haystack = `${product.name} ${product.description} ${JSON.stringify(product.specs ?? {})}`.toLowerCase();
-      return normalizedTerms.some((term) => haystack.includes(term));
-    });
+  if (error || !data) {
+    const fallbackDomainProducts = getFallbackDomainProducts(domain);
+    const filteredFallback = filterByTerms(fallbackDomainProducts, terms);
+    queryCache.set(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: filteredFallback });
+    return { data: filteredFallback, error: null };
+  }
+
+  const normalized = data.map((row) => ({
+    id: String(row.id),
+    name: String(row.name),
+    slug: String(row.slug),
+    description: String(row.description),
+    price: Number(row.price),
+    stock: Number(row.stock ?? 0),
+    specs: row.specs as Record<string, string> | null
+  }));
+  const filtered = filterByTerms(normalized, terms);
 
   queryCache.set(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: filtered });
   return { data: filtered, error: null };

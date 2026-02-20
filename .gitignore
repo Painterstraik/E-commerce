@@ -5,3 +5,4 @@ __pycache__
 .venv
 node-v*/ 
 node-v*/**
+*.tsbuildinfo
