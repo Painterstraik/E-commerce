@@ -24,7 +24,6 @@ body {
 }
 
 .ticker-band {
-  position: relative;
   overflow: hidden;
   box-shadow:
     0 8px 18px rgba(8, 49, 78, 0.18),
@@ -122,7 +121,7 @@ body {
     rgba(255, 255, 255, 0) 100%
   );
   mix-blend-mode: screen;
-  animation: ticker-shine 8.8s linear infinite;
+  animation: ticker-shine 5.6s linear infinite;
 }
 
 @keyframes button-shine {

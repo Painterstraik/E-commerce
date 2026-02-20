@@ -89,7 +89,10 @@ function QuickReplies({
 }
 
 export function ChatWidget() {
+  const nudgeMessage = "Wenn du Hilfe brauchst, frag mich einfach.";
   const [open, setOpen] = useState(false);
+  const [showNudge, setShowNudge] = useState(false);
+  const [nudgeText, setNudgeText] = useState("");
   const [activeGuideId, setActiveGuideId] = useState<GuideId | null>(null);
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -102,12 +105,14 @@ export function ChatWidget() {
     )
   ]);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const nudgeShownRef = useRef(false);
 
   const activeGuide = activeGuideId ? CHAT_GUIDES[activeGuideId] : null;
   const currentStep = useMemo(() => activeGuide?.steps[stepIndex] ?? null, [activeGuide, stepIndex]);
 
   useEffect(() => {
     if (!open) return;
+    setShowNudge(false);
     closeButtonRef.current?.focus();
 
     function onKeyDown(event: KeyboardEvent) {
@@ -119,6 +124,41 @@ export function ChatWidget() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
+
+  useEffect(() => {
+    if (open || nudgeShownRef.current) return;
+    const showTimer = setTimeout(() => {
+      nudgeShownRef.current = true;
+      setShowNudge(true);
+    }, 14000);
+    return () => clearTimeout(showTimer);
+  }, [open]);
+
+  useEffect(() => {
+    if (!showNudge) return;
+    const hideTimer = setTimeout(() => {
+      setShowNudge(false);
+    }, 7600);
+    return () => clearTimeout(hideTimer);
+  }, [showNudge]);
+
+  useEffect(() => {
+    if (!showNudge) {
+      setNudgeText("");
+      return;
+    }
+
+    let index = 0;
+    const typeTimer = setInterval(() => {
+      index += 1;
+      setNudgeText(nudgeMessage.slice(0, index));
+      if (index >= nudgeMessage.length) {
+        clearInterval(typeTimer);
+      }
+    }, 35);
+
+    return () => clearInterval(typeTimer);
+  }, [showNudge, nudgeMessage]);
 
   async function logTelemetry(event: "guide_start" | "search_failed", guideId: GuideId) {
     await fetch("/api/chatbot/telemetry", {
@@ -290,6 +330,12 @@ export function ChatWidget() {
             </>
           )}
         </section>
+      )}
+
+      {showNudge && !open && (
+        <div className={styles.launcherHint} role="status" aria-live="polite">
+          <span className={styles.launcherHintText}>{nudgeText}</span>
+        </div>
       )}
 
       <button

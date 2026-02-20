@@ -197,11 +197,43 @@ export default function HomePage() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<string | null>(null);
   const [newsletterSuccess, setNewsletterSuccess] = useState(false);
+  const [tickerDocked, setTickerDocked] = useState(false);
+  const [tickerHeight, setTickerHeight] = useState(0);
   const marqueeViewportRef = useRef<HTMLDivElement | null>(null);
+  const tickerAnchorRef = useRef<HTMLDivElement | null>(null);
+  const tickerRef = useRef<HTMLElement | null>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const featuredIndexRef = useRef(-1);
   const successTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reviewsLoop = [...reviews, ...reviews];
+
+  useEffect(() => {
+    const navHeight = 80;
+
+    const measureTicker = () => {
+      const ticker = tickerRef.current;
+      if (!ticker) return;
+      setTickerHeight(ticker.offsetHeight);
+    };
+
+    const onScroll = () => {
+      const anchor = tickerAnchorRef.current;
+      if (!anchor) return;
+      const shouldDock = anchor.getBoundingClientRect().top <= navHeight;
+      setTickerDocked((prev) => (prev === shouldDock ? prev : shouldDock));
+    };
+
+    measureTicker();
+    onScroll();
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measureTicker);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measureTicker);
+    };
+  }, []);
 
   useEffect(() => {
     let rafId = 0;
@@ -280,7 +312,14 @@ export default function HomePage() {
     <div className="bg-hero-radial">
       <HeroSlider />
 
-      <AnimatedSection className="ticker-band border-y border-primary/30 bg-primary py-2">
+      <div ref={tickerAnchorRef} aria-hidden="true" />
+      {tickerDocked && tickerHeight > 0 ? <div style={{ height: tickerHeight }} /> : null}
+      <section
+        ref={tickerRef}
+        className={`ticker-band border-y border-primary/30 bg-primary py-2 ${
+          tickerDocked ? "fixed inset-x-0 top-20 z-40" : "relative"
+        }`}
+      >
         <div className="container">
           <div className="grid grid-cols-2 gap-3 py-0 text-center text-sm italic text-white md:grid-cols-4 md:gap-4 md:text-base">
             {highlights.map((item, index) => (
@@ -296,7 +335,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </AnimatedSection>
+      </section>
 
       <AnimatedSection className="container py-10">
         <div className="flex items-center justify-between">
@@ -327,22 +366,27 @@ export default function HomePage() {
 
       <AnimatedSection className="container py-10">
         <h2 className="font-display text-2xl font-black tracking-tight md:text-3xl">
-          Guides & Artikel
+          Was Unsere Kunden Sagen
         </h2>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {guides.map((guide) => (
-            <div key={guide.title} className="rounded-2xl bg-white p-5 shadow-soft">
+        <div
+          ref={marqueeViewportRef}
+          className="review-marquee-viewport review-marquee-clip mt-6"
+        >
+          <div className="marquee-track flex gap-4">
+            {reviewsLoop.map((review, index) => (
               <div
-                className="h-40 rounded-xl bg-cover bg-center"
-                style={{ backgroundImage: `url(${guide.image})` }}
-              />
-              <h3 className="mt-4 font-display text-lg">{guide.title}</h3>
-              <p className="mt-2 text-sm text-muted">{guide.desc}</p>
-              <Button className="mt-4" variant="outline" asChild>
-                <Link href={`/guides/${guide.slug}`}>Weiterlesen</Link>
-              </Button>
-            </div>
-          ))}
+                key={`${review.name}-${index}`}
+                ref={(element) => {
+                  cardRefs.current[index] = element;
+                }}
+                className="review-card rounded-2xl bg-white p-6 shadow-soft"
+              >
+                <div className="text-primary">{"*".repeat(review.rating)}</div>
+                <p className="mt-3 text-sm">{review.text}</p>
+                <p className="mt-4 text-xs text-muted">{review.name}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </AnimatedSection>
 
@@ -371,27 +415,22 @@ export default function HomePage() {
 
       <AnimatedSection className="container py-10">
         <h2 className="font-display text-2xl font-black tracking-tight md:text-3xl">
-          Kundenstimmen
+          Guides & Artikel
         </h2>
-        <div
-          ref={marqueeViewportRef}
-          className="review-marquee-viewport review-marquee-clip mt-6"
-        >
-          <div className="marquee-track flex gap-4">
-            {reviewsLoop.map((review, index) => (
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          {guides.map((guide) => (
+            <div key={guide.title} className="rounded-2xl bg-white p-5 shadow-soft">
               <div
-                key={`${review.name}-${index}`}
-                ref={(element) => {
-                  cardRefs.current[index] = element;
-                }}
-                className="review-card rounded-2xl bg-white p-6 shadow-soft"
-              >
-                <div className="text-primary">{"*".repeat(review.rating)}</div>
-                <p className="mt-3 text-sm">{review.text}</p>
-                <p className="mt-4 text-xs text-muted">{review.name}</p>
-              </div>
-            ))}
-          </div>
+                className="h-40 rounded-xl bg-cover bg-center"
+                style={{ backgroundImage: `url(${guide.image})` }}
+              />
+              <h3 className="mt-4 font-display text-lg">{guide.title}</h3>
+              <p className="mt-2 text-sm text-muted">{guide.desc}</p>
+              <Button className="mt-4" variant="outline" asChild>
+                <Link href={`/guides/${guide.slug}`}>Weiterlesen</Link>
+              </Button>
+            </div>
+          ))}
         </div>
       </AnimatedSection>
 
