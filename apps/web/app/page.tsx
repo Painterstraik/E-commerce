@@ -9,40 +9,21 @@ import { HeroSlider } from "@/components/HeroSlider";
 const highlights = [
   {
     strong: "30 Tage",
-    text: "Rückgaberecht ohne Risiko und ohne komplizierte Bedingungen"
+    text: "Rückgaberecht"
+  },
+  {
+    strong: "Lebenslanger",
+    text: "Support"
   },
   {
     strong: "3 Jahre",
-    text: "Garantie auf deine Konfiguration inklusive schneller Abwicklung"
-  },
-  {
-    strong: "Lebenslanger Support",
-    text: "durch unser Team bei Fragen, Upgrades und Wartung"
+    text: "Garantie"
   },
   {
     strong: "0% Finanzierung",
-    text: "für flexible Raten und planbare monatliche Kosten"
-  },
-  {
-    strong: "Sicher verpackter Versand",
-    text: "mit Tracking und transparentem Lieferstatus"
-  },
-  {
-    strong: "Persönliche Beratung",
-    text: "vor und nach dem Kauf für die passende Auswahl"
+    text: "möglich"
   }
 ];
-const tickerChunk = [
-  ...highlights,
-  ...highlights,
-  ...highlights,
-  ...highlights,
-  ...highlights,
-  ...highlights,
-  ...highlights,
-  ...highlights
-];
-const tickerHighlights = [...tickerChunk, ...tickerChunk];
 
 const latestConfigs = [
   {
@@ -159,6 +140,56 @@ const reviews = [
     name: "Jonas M.",
     text: "Konfigurator easy, Team hilft schnell bei Fragen.",
     rating: 5
+  },
+  {
+    name: "Laura B.",
+    text: "Mega zufrieden mit Leistung und Lautstaerke, jederzeit wieder.",
+    rating: 5
+  },
+  {
+    name: "Emre K.",
+    text: "Lieferung puenktlich, Aufbau hochwertig und sauber.",
+    rating: 5
+  },
+  {
+    name: "Felix N.",
+    text: "Support war direkt erreichbar und hat sofort geholfen.",
+    rating: 5
+  },
+  {
+    name: "Mara L.",
+    text: "Preis passt, Performance noch besser als erwartet.",
+    rating: 4
+  },
+  {
+    name: "Tobias H.",
+    text: "Sehr gute Beratung vor dem Kauf und top Nachbetreuung.",
+    rating: 5
+  },
+  {
+    name: "Nina E.",
+    text: "System kam startklar an, alles lief auf Anhieb.",
+    rating: 5
+  },
+  {
+    name: "Patrick D.",
+    text: "Kuehlung ist leise, selbst unter Last bleibt alles stabil.",
+    rating: 4
+  },
+  {
+    name: "Can A.",
+    text: "Rueckfragen wurden schnell beantwortet, wirklich stark.",
+    rating: 5
+  },
+  {
+    name: "Sarah V.",
+    text: "Optik und Kabelmanagement sind richtig professionell.",
+    rating: 5
+  },
+  {
+    name: "Kevin T.",
+    text: "Gutes Gesamtpaket aus Preis, Qualitaet und Service.",
+    rating: 4
   }
 ];
 
@@ -167,6 +198,7 @@ export default function HomePage() {
   const [status, setStatus] = useState<string | null>(null);
   const marqueeViewportRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const featuredIndexRef = useRef(-1);
   const reviewsLoop = [...reviews, ...reviews];
 
   useEffect(() => {
@@ -176,16 +208,27 @@ export default function HomePage() {
       if (viewport) {
         const viewportRect = viewport.getBoundingClientRect();
         const viewportCenter = viewportRect.left + viewportRect.width / 2;
-        const maxDistance = viewportRect.width * 0.42;
+        let nearestIndex = -1;
+        let nearestDistance = Number.POSITIVE_INFINITY;
 
-        cardRefs.current.forEach((card) => {
+        cardRefs.current.forEach((card, idx) => {
           if (!card) return;
           const rect = card.getBoundingClientRect();
           const cardCenter = rect.left + rect.width / 2;
           const distance = Math.abs(cardCenter - viewportCenter);
-          const focus = Math.max(0, 1 - distance / maxDistance);
-          card.style.setProperty("--focus", focus.toFixed(3));
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearestIndex = idx;
+          }
         });
+
+        if (nearestIndex !== featuredIndexRef.current) {
+          featuredIndexRef.current = nearestIndex;
+          cardRefs.current.forEach((card, idx) => {
+            if (!card) return;
+            card.dataset.featured = idx === nearestIndex ? "true" : "false";
+          });
+        }
       }
       rafId = requestAnimationFrame(updateFocus);
     };
@@ -213,19 +256,19 @@ export default function HomePage() {
     <div className="bg-hero-radial">
       <HeroSlider />
 
-      <AnimatedSection className="ticker-band border-y border-primary/30 bg-primary py-3">
-        <div className="overflow-hidden">
-          <div className="ticker-track flex w-max items-center gap-8 whitespace-nowrap text-sm font-semibold italic text-white md:text-base">
-            {tickerHighlights.map((item, index) => (
-              <span key={`${item.strong}-${index}`} className="flex items-center gap-8">
-                <span>
-                  <strong className="font-black [font-weight:950] text-white">
-                    {item.strong}
-                  </strong>{" "}
-                  {item.text}
-                </span>
-                <span className="text-white/65">|</span>
-              </span>
+      <AnimatedSection className="ticker-band border-y border-primary/30 bg-primary py-2">
+        <div className="container">
+          <div className="grid grid-cols-2 gap-3 py-0 text-center text-sm italic text-white md:grid-cols-4 md:gap-4 md:text-base">
+            {highlights.map((item, index) => (
+              <div
+                key={item.strong}
+                className={`px-2 py-1 ${index > 0 ? "md:border-l md:border-white/25" : ""}`}
+              >
+                <p className="font-black [font-weight:950] leading-tight">
+                  {item.strong}
+                </p>
+                <p className="leading-tight text-white/85">{item.text}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -306,7 +349,10 @@ export default function HomePage() {
         <h2 className="font-display text-2xl font-black tracking-tight md:text-3xl">
           Kundenstimmen
         </h2>
-        <div ref={marqueeViewportRef} className="mt-6 overflow-hidden">
+        <div
+          ref={marqueeViewportRef}
+          className="review-marquee-viewport review-marquee-clip mt-6"
+        >
           <div className="marquee-track flex gap-4">
             {reviewsLoop.map((review, index) => (
               <div
