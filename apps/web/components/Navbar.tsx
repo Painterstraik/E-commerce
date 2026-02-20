@@ -8,6 +8,7 @@ import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
 import { ProductsMegaMenu } from "@/components/navbar/ProductsMegaMenu";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navItems = [
   { label: "Editions", href: "/products?category=systems" },
@@ -45,14 +46,15 @@ export function Navbar() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-black/10 bg-white/55 backdrop-blur-md">
-        <div className="container grid h-20 grid-cols-[1fr_auto_1fr] items-center">
+        <ThemeToggle className="absolute right-3 top-1/2 z-[60] -translate-y-1/2 md:right-4" />
+        <div className="container grid h-20 grid-cols-[1fr_auto_1fr] items-center pr-16 md:pr-20">
           <Link href="/" className="inline-flex items-center" aria-label="Plug & Scrub">
             <Image
               src="/plug-scrub-logo.png"
               alt="Plug & Scrub"
               width={988}
               height={474}
-              className="h-12 w-auto md:h-14"
+              className="nav-logo-glow h-12 w-auto md:h-14"
               priority
             />
           </Link>
