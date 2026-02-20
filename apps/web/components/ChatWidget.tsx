@@ -60,11 +60,13 @@ function MessageList({ messages }: { messages: ChatMessage[] }) {
 function QuickReplies({
   options,
   onSelect,
-  disabled
+  disabled,
+  selectedValue
 }: {
   options: ReplyOption[];
   onSelect: (option: ReplyOption) => void;
   disabled?: boolean;
+  selectedValue?: string | null;
 }) {
   return (
     <div className={styles.quickReplies}>
@@ -73,7 +75,10 @@ function QuickReplies({
           key={option.value}
           type="button"
           disabled={disabled}
-          className={styles.quickReplyChip}
+          aria-pressed={selectedValue === option.value}
+          className={`${styles.quickReplyChip} ${
+            selectedValue === option.value ? styles.quickReplyChipSelected : ""
+          }`}
           onClick={() => onSelect(option)}
         >
           {option.label}
@@ -89,6 +94,7 @@ export function ChatWidget() {
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
+  const [selectedEntryGuide, setSelectedEntryGuide] = useState<GuideId | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
     createMessage(
       "bot",
@@ -125,6 +131,7 @@ export function ChatWidget() {
     setActiveGuideId(guideId);
     setStepIndex(0);
     setAnswers({});
+    setSelectedEntryGuide(guideId);
     setLoading(false);
     setMessages((prev) => [
       ...prev,
@@ -209,6 +216,7 @@ export function ChatWidget() {
     setActiveGuideId(null);
     setStepIndex(0);
     setAnswers({});
+    setSelectedEntryGuide(null);
     setLoading(false);
     setMessages((prev) => [...prev, createMessage("bot", "Guide abgebrochen. Du kannst direkt neu starten.")]);
   }
@@ -241,6 +249,7 @@ export function ChatWidget() {
           {!activeGuide && (
             <QuickReplies
               options={entryReplies}
+              selectedValue={selectedEntryGuide}
               onSelect={(option) => startGuide(option.value as GuideId, option.label)}
             />
           )}
@@ -249,6 +258,7 @@ export function ChatWidget() {
             <>
               <QuickReplies
                 options={stepReplies}
+                selectedValue={currentStep.field ? answers[currentStep.field] : null}
                 disabled={loading}
                 onSelect={handleStepSelect}
               />

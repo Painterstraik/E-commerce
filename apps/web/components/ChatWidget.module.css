@@ -141,6 +141,12 @@
   background: var(--chip-hover-bg);
 }
 
+.quickReplyChipSelected {
+  background: var(--chip-hover-bg);
+  border-color: var(--chip-text);
+  color: var(--chip-text);
+}
+
 .quickReplyChip:disabled {
   opacity: 0.55;
   cursor: not-allowed;
