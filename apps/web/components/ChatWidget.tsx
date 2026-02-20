@@ -101,12 +101,14 @@ export function ChatWidget() {
       "Hi, ich helfe dir bei PC-Upgrade, Kompatibilitat, Troubleshooting und Reinigungsmitteln."
     )
   ]);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const activeGuide = activeGuideId ? CHAT_GUIDES[activeGuideId] : null;
   const currentStep = useMemo(() => activeGuide?.steps[stepIndex] ?? null, [activeGuide, stepIndex]);
 
   useEffect(() => {
     if (!open) return;
+    closeButtonRef.current?.focus();
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -231,10 +233,11 @@ export function ChatWidget() {
   return (
     <div className={styles.widgetRoot}>
       {open && (
-        <section className={styles.chatPanel} aria-label="Chatbot">
+        <section id="chat-panel" className={styles.chatPanel} aria-label="Chatbot">
           <header className={styles.header}>
             <div className={styles.headerTitle}>Bubble Bot</div>
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={() => setOpen(false)}
               className={styles.iconButton}

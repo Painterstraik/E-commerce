@@ -162,6 +162,8 @@
   margin-top: 0.15rem;
   border-top: 1px solid rgba(148, 163, 184, 0.3);
   padding-top: 0.55rem;
+  padding-bottom: 0.1rem;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.26), rgba(15, 23, 42, 0));
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
@@ -171,11 +173,12 @@
 .footerButton {
   border-radius: 0.6rem;
   border: 1px solid rgba(148, 163, 184, 0.55);
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(15, 23, 42, 0.62);
   color: var(--chat-text);
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 0.33rem 0.5rem;
+  min-height: 2rem;
+  padding: 0.33rem 0.62rem;
   display: inline-flex;
   gap: 0.2rem;
   align-items: center;
@@ -220,5 +223,13 @@
 
   .messageList {
     max-height: 60vh;
+  }
+
+  .footerBar {
+    grid-template-columns: 1fr;
+  }
+
+  .stepText {
+    order: -1;
   }
 }
