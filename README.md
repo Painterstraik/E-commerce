@@ -1,7 +1,7 @@
 <<<<<<< HEAD
 # Bubble PC Shop Monorepo
 
-E-Commerce Setup für PC Komponenten und Reinigungsutensilien.
+E-Commerce Setup für PC Komponenten und Reinigungsutensilien
 
 ## Upadte Github
 - für aktuellen stand `
