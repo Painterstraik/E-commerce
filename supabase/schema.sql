@@ -59,8 +59,19 @@ create table if not exists price_offers (
 create table if not exists newsletter_subscribers (
   id uuid primary key default gen_random_uuid(),
   email text not null unique,
+  status text not null default 'active' check (status in ('active', 'inactive')),
   created_at timestamptz default now()
 );
+
+create table if not exists newsletter_campaign_meta (
+  id integer primary key,
+  sent_count integer not null default 0,
+  last_sent_at timestamptz
+);
+
+insert into newsletter_campaign_meta (id, sent_count)
+values (1, 0)
+on conflict (id) do nothing;
 
 create index if not exists idx_products_category on products(category_id);
 create index if not exists idx_products_slug on products(slug);
