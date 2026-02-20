@@ -143,12 +143,12 @@ const reviews = [
   },
   {
     name: "Laura B.",
-    text: "Mega zufrieden mit Leistung und Lautstaerke, jederzeit wieder.",
+    text: "Mega zufrieden mit Leistung und Lautstärke, jederzeit wieder.",
     rating: 5
   },
   {
     name: "Emre K.",
-    text: "Lieferung puenktlich, Aufbau hochwertig und sauber.",
+    text: "Lieferung pünktlich, Aufbau hochwertig und sauber.",
     rating: 5
   },
   {
@@ -173,12 +173,12 @@ const reviews = [
   },
   {
     name: "Patrick D.",
-    text: "Kuehlung ist leise, selbst unter Last bleibt alles stabil.",
+    text: "Kühlung ist leise, selbst unter Last bleibt alles stabil.",
     rating: 4
   },
   {
     name: "Can A.",
-    text: "Rueckfragen wurden schnell beantwortet, wirklich stark.",
+    text: "Rückfragen wurden schnell beantwortet, wirklich stark.",
     rating: 5
   },
   {
@@ -188,7 +188,7 @@ const reviews = [
   },
   {
     name: "Kevin T.",
-    text: "Gutes Gesamtpaket aus Preis, Qualitaet und Service.",
+    text: "Gutes Gesamtpaket aus Preis, Qualität und Service.",
     rating: 4
   }
 ];
@@ -229,6 +229,12 @@ export default function HomePage() {
             card.dataset.featured = idx === nearestIndex ? "true" : "false";
           });
         }
+      } else if (featuredIndexRef.current !== -1) {
+        featuredIndexRef.current = -1;
+        cardRefs.current.forEach((card) => {
+          if (!card) return;
+          card.dataset.featured = "false";
+        });
       }
       rafId = requestAnimationFrame(updateFocus);
     };
