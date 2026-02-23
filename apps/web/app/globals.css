@@ -318,3 +318,174 @@ html.theme-animating *::after {
   mix-blend-mode: screen;
   animation: button-shine 5.8s linear infinite;
 }
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(18px, 240px, 0) rotate(520deg);
+    opacity: 0;
+  }
+}
+
+.confetti-burst {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  z-index: 20;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  opacity: 0;
+  animation-name: confetti-fall;
+  animation-timing-function: cubic-bezier(0.2, 0.95, 0.35, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes pay-check-in {
+  0% {
+    transform: translate3d(-14px, 7px, 0) scale(0.5);
+    opacity: 0;
+  }
+  15% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  46% {
+    transform: translate3d(29px, 0, 0) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(29px, 0, 0) scale(0.62);
+    opacity: 0;
+  }
+}
+
+@keyframes pay-box-move {
+  0% {
+    transform: translate3d(12px, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  24% {
+    transform: translate3d(12px, 0, 0) scale(1);
+    opacity: 1;
+  }
+  56% {
+    transform: translate3d(12px, 0, 0) scale(1);
+    opacity: 1;
+  }
+  74% {
+    transform: translate3d(40px, 0, 0) scale(0.96);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(40px, 0, 0) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes pay-truck-drive {
+  0% {
+    transform: translate3d(38px, 0, 0);
+    opacity: 0;
+  }
+  50% {
+    transform: translate3d(38px, 0, 0);
+    opacity: 1;
+  }
+  72% {
+    transform: translate3d(38px, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(120px, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes pay-box-check-in {
+  0%,
+  48% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  56%,
+  72% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.pay-cta-flow {
+  position: relative;
+  display: inline-flex;
+  height: 20px;
+  width: 132px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pay-cta-check {
+  position: absolute;
+  left: 18px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+  animation: pay-check-in 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pay-cta-box {
+  position: absolute;
+  left: 44px;
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  border: 1.6px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.14);
+  animation: pay-box-move 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pay-cta-box::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 5px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.pay-cta-box-check {
+  font-size: 9px;
+  line-height: 1;
+  color: #fff;
+  animation: pay-box-check-in 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pay-cta-truck {
+  position: absolute;
+  left: 72px;
+  color: #fff;
+  animation: pay-truck-drive 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

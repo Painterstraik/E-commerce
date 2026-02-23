@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { useCart } from "@/lib/cart";
 import {
@@ -22,11 +22,13 @@ export default function CheckoutPage() {
   const [userId, setUserId] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [paymentSuccess, setPaymentSuccess] = useState<string | null>(null);
+  const [showConfetti, setShowConfetti] = useState(false);
   const [delivery, setDelivery] = useState("standard");
   const [paymentMethod, setPaymentMethod] = useState("Apple Pay");
   const [loading, setLoading] = useState(false);
   const [validatedReady, setValidatedReady] = useState(false);
   const [newsletterOptIn, setNewsletterOptIn] = useState(false);
+  const [paySuccessAnimating, setPaySuccessAnimating] = useState(false);
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -107,6 +109,22 @@ export default function CheckoutPage() {
     setValidatedReady(false);
   }, [form, paymentDetails, delivery, paymentMethod, items.length]);
 
+  useEffect(() => {
+    if (!paymentSuccess) return;
+    setShowConfetti(true);
+    setPaySuccessAnimating(true);
+    const payAnimTimeoutId = window.setTimeout(() => {
+      setPaySuccessAnimating(false);
+    }, 3200);
+    const timeoutId = window.setTimeout(() => {
+      setShowConfetti(false);
+    }, 4200);
+    return () => {
+      window.clearTimeout(timeoutId);
+      window.clearTimeout(payAnimTimeoutId);
+    };
+  }, [paymentSuccess]);
+
   function setField<K extends keyof typeof form>(key: K, value: (typeof form)[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
   }
@@ -133,6 +151,17 @@ export default function CheckoutPage() {
   const isFormValid = isFormComplete && isEmailOk && items.length > 0;
   const totalWithShipping = total + (delivery === "standard" ? 0 : 19);
   const newsletterReady = newsletterOptIn && isEmailOk;
+  const confettiPieces = useMemo(
+    () =>
+      Array.from({ length: 24 }, (_, index) => ({
+        id: index,
+        left: `${(index / 24) * 100}%`,
+        delay: `${(index % 7) * 0.06}s`,
+        duration: `${2.4 + (index % 6) * 0.28}s`,
+        color: ["#44a7e0", "#10b981", "#f59e0b", "#ef4444", "#a78bfa"][index % 5]
+      })),
+    []
+  );
 
   function validatePaymentDetails() {
     if (paymentMethod === "PayPal") {
@@ -184,6 +213,16 @@ export default function CheckoutPage() {
     }
     if (requiredValues.some((value) => value.trim().length === 0)) {
       setStatus("Bitte alle Pflichtfelder mit * ausfüllen.");
+      setValidatedReady(false);
+      return;
+    }
+    if (!/\d/.test(form.postalCode)) {
+      setStatus("Bitte bei der PLZ mindestens eine Zahl angeben.");
+      setValidatedReady(false);
+      return;
+    }
+    if (!/\d/.test(form.houseNumber)) {
+      setStatus("Bitte bei der Hausnummer mindestens eine Zahl angeben (z. B. 12A).");
       setValidatedReady(false);
       return;
     }
@@ -287,7 +326,7 @@ export default function CheckoutPage() {
         clear();
         setValidatedReady(false);
         setPaymentSuccess(
-          `Herzlichen Glückwunsch zu deiner Bestellung! Sie wurde erfolgreich gespeichert und bezahlt.${newsletterNote}`
+          newsletterNote.trim() || "Vielen Dank für deinen Einkauf bei Plug & Scrub."
         );
       }
     } catch {
@@ -301,7 +340,7 @@ export default function CheckoutPage() {
     <div className="bg-hero-radial">
       <div className="container py-12">
         <div className="grid gap-10 lg:grid-cols-[1.4fr,1fr]">
-          <div className="rounded-3xl border border-black/10 bg-white p-8 shadow-soft">
+          <div className="relative overflow-hidden rounded-3xl border border-black/10 bg-white p-8 shadow-soft">
             <h1 className="font-display text-3xl">Checkout</h1>
             <p className="mt-2 text-sm text-muted">
               Bitte prüfe deine Angaben, bevor du bestellst.
@@ -385,6 +424,8 @@ export default function CheckoutPage() {
                     value={form.houseNumber}
                     onChange={(event) => setField("houseNumber", event.target.value)}
                     placeholder="12A"
+                    pattern=".*\\d.*"
+                    title="Die Hausnummer muss mindestens eine Zahl enthalten, z. B. 12A."
                     className="w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm"
                   />
                 </label>
@@ -394,6 +435,8 @@ export default function CheckoutPage() {
                     value={form.postalCode}
                     onChange={(event) => setField("postalCode", event.target.value)}
                     placeholder="04109"
+                    pattern=".*\\d.*"
+                    title="Die PLZ muss mindestens eine Zahl enthalten."
                     className="w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm"
                   />
                 </label>
@@ -647,11 +690,32 @@ export default function CheckoutPage() {
               </div>
             </div>
             <Button
-              className="mt-6 w-full"
+              className={`mt-6 w-full transition-all duration-300 ${
+                paySuccessAnimating ? "pointer-events-none" : ""
+              }`}
               onClick={handleOrder}
-              disabled={loading || !validatedReady}
+              disabled={loading || !validatedReady || paySuccessAnimating}
             >
-              {loading ? "Verarbeite..." : "Bezahlen"}
+              {loading ? (
+                "Verarbeite..."
+              ) : paySuccessAnimating ? (
+                <span className="pay-cta-flow" aria-hidden="true">
+                  <span className="pay-cta-check">✓</span>
+                  <span className="pay-cta-box">
+                    <span className="pay-cta-box-check">✓</span>
+                  </span>
+                  <span className="pay-cta-truck">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M3 6h10v9H3z" />
+                      <path d="M13 9h4l4 3v3h-8z" />
+                      <circle cx="8" cy="17" r="1.8" />
+                      <circle cx="18" cy="17" r="1.8" />
+                    </svg>
+                  </span>
+                </span>
+              ) : (
+                "Bezahlen"
+              )}
             </Button>
             {paymentSuccess && (
               <div className="mt-4 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-emerald-800">
@@ -665,6 +729,24 @@ export default function CheckoutPage() {
                   Die Bestellbestätigung wird per E-Mail an dich gesendet.
                 </p>
                 <p className="mt-2 text-xs text-emerald-700/90">{paymentSuccess}</p>
+              </div>
+            )}
+            {showConfetti && (
+              <div className="confetti-burst" aria-hidden="true">
+                {confettiPieces.map((piece) => (
+                  <span
+                    key={piece.id}
+                    className="confetti-piece"
+                    style={
+                      {
+                        left: piece.left,
+                        animationDelay: piece.delay,
+                        animationDuration: piece.duration,
+                        backgroundColor: piece.color
+                      } as CSSProperties
+                    }
+                  />
+                ))}
               </div>
             )}
           </div>
