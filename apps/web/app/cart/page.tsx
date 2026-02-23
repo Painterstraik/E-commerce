@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingCart, CreditCard, PackageCheck } from "lucide-react";
+import { ShoppingCart, CreditCard, PackageCheck, Mail } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
 import { normalizeGermanText } from "@/lib/utils";
@@ -147,6 +147,28 @@ export default function CartPage() {
                   <button className="rounded-lg bg-white/10 px-3 py-2 text-sm">
                     +
                   </button>
+                </div>
+              </div>
+              <div className="mt-4 rounded-2xl border border-white/20 bg-white/10 p-4">
+                <div className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/15">
+                    <Mail size={14} />
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold">
+                      Newsletter-Vorteil sichern
+                    </p>
+                    <p className="mt-1 text-xs text-white/80">
+                      Erhalte exklusive Angebote und einen geldwerten Vorteil fur
+                      deinen Einkauf.
+                    </p>
+                    <Link
+                      href="/#newsletter"
+                      className="mt-2 inline-flex text-xs font-semibold text-white underline underline-offset-2 hover:text-white/85"
+                    >
+                      Zum Newsletter
+                    </Link>
+                  </div>
                 </div>
               </div>
               <div className="mt-6 flex items-center justify-between text-lg font-semibold">

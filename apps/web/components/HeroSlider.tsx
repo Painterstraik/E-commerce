@@ -47,11 +47,11 @@ export function HeroSlider() {
       onMouseLeave={() => setIsPaused(false)}
     >
       <div
-        className="flex transition-transform duration-[900ms] ease-[cubic-bezier(0.45,0.05,0.15,0.95)]"
-        style={{ transform: `translateX(-${index * 100}%)` }}
+        className="flex will-change-transform transition-transform duration-[1100ms] ease-[cubic-bezier(0.45,0.05,0.15,0.95)]"
+        style={{ transform: `translate3d(-${index * 100}%, 0, 0)` }}
       >
         {slides.map((slide, i) => (
-          <article key={slide.title} className="relative min-w-full">
+          <article key={slide.title} className="relative min-w-full overflow-hidden">
             <div
               className="absolute inset-0 bg-cover bg-center opacity-40 transition-transform duration-1000 ease-out"
               style={{

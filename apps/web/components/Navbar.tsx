@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
 import { ProductsMegaMenu } from "@/components/navbar/ProductsMegaMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { GlobalSearch } from "@/components/GlobalSearch";
 
 const navItems = [
   { label: "Editions", href: "/products?category=systems" },
@@ -18,6 +19,7 @@ const navItems = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
@@ -27,6 +29,7 @@ export function Navbar() {
     () => items.reduce((sum, item) => sum + item.quantity, 0),
     [items]
   );
+  const activeCategory = searchParams.get("category");
   const openMega = () => {
     if (closeTimer.current) {
       clearTimeout(closeTimer.current);
@@ -88,7 +91,8 @@ export function Navbar() {
                 key={item.label}
                 href={item.href}
                 className={`rounded-md px-3 py-2 transition-transform transition-colors duration-200 hover:scale-105 ${
-                  pathname === "/products" && item.href.startsWith("/products")
+                  pathname === "/products" &&
+                  activeCategory === item.href.split("category=")[1]
                     ? "bg-primary/10 text-primary"
                     : "text-slate hover:bg-primary/5 hover:text-primary"
                 }`}
@@ -98,6 +102,7 @@ export function Navbar() {
             ))}
           </nav>
           <div className="flex items-center justify-end gap-3">
+            <GlobalSearch />
             <Button variant="outline" className="h-11 px-5 text-sm" asChild>
               <Link href="/account">Login</Link>
             </Button>

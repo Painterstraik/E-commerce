@@ -325,7 +325,9 @@ export default function HomePage() {
             {highlights.map((item, index) => (
               <div
                 key={item.strong}
-                className={`px-2 py-1 ${index > 0 ? "md:border-l md:border-white/25" : ""}`}
+                className={`px-2 py-1 transition-transform duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 ${
+                  index > 0 ? "md:border-l md:border-white/25" : ""
+                }`}
               >
                 <p className="font-black [font-weight:950] leading-tight">
                   {item.strong}
@@ -435,7 +437,7 @@ export default function HomePage() {
       </AnimatedSection>
 
       <AnimatedSection className="container py-12">
-        <div className="rounded-2xl bg-white p-8 shadow-soft">
+        <div id="newsletter" className="rounded-2xl bg-white p-8 shadow-soft">
           <div className="grid gap-6 md:grid-cols-[1.2fr,1fr]">
             <div>
               <h2 className="font-display text-2xl font-black tracking-tight md:text-3xl">

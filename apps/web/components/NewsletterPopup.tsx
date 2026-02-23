@@ -81,9 +81,13 @@ export function NewsletterPopup() {
       <div className="w-full max-w-md rounded-2xl border border-black/10 bg-white p-6 shadow-soft">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className="font-display text-xl">Newsletter</h3>
+            <p className="inline-flex rounded-full bg-primary/10 px-2 py-1 text-[11px] font-semibold text-primary">
+              Exklusiver Vorteil
+            </p>
+            <h3 className="mt-2 font-display text-xl">Sichere dir einen Newsletter-Vorteil</h3>
             <p className="mt-1 text-sm text-muted">
-              Updates zu Angeboten, PC-Guides und neuen Reinigungsprodukten.
+              Melde dich an und erhalte exklusive Angebote sowie einen geldwerten Vorteil fur
+              deine Shopping Experience.
             </p>
           </div>
           <button
@@ -114,7 +118,7 @@ export function NewsletterPopup() {
             Ich stimme zu, Newsletter per Email zu erhalten.
           </label>
           <Button type="button" onClick={handleSubmit} disabled={loading} className="w-full">
-            {loading ? "Sende..." : "Anmelden"}
+            {loading ? "Sende..." : "Vorteil sichern"}
           </Button>
           {status && <p className="text-xs text-muted">{status}</p>}
         </div>
