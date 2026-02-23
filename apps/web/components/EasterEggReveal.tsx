@@ -115,7 +115,7 @@ export function EasterEggReveal() {
       </div>
       {videoOpen && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-4">
-          <div className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-black shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+          <div className="relative h-[92vh] w-[96vw] overflow-hidden rounded-2xl border border-white/15 bg-black shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
             <button
               type="button"
               onClick={handleCloseVideo}
@@ -126,7 +126,7 @@ export function EasterEggReveal() {
             <video
               ref={videoRef}
               src={EASTER_EGG_VIDEO_SRC}
-              className="h-auto w-full"
+              className="h-full w-full object-contain"
               controls
               playsInline
               preload="auto"

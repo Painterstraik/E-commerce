@@ -1,14 +1,49 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ShoppingCart, CreditCard, PackageCheck, Mail } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
 import { normalizeGermanText } from "@/lib/utils";
 
+const PROMO_STORAGE_KEY = "newsletterPromoCode";
+
+function getDiscountRateFromCode(code: string) {
+  const normalized = code.trim().toLowerCase();
+  if (normalized === "bestandeneinsnull") return 1;
+  if (normalized === "plug10") return 0.1;
+  return 0;
+}
+
 export default function CartPage() {
   const { items, removeItem, updateQty, total } = useCart();
   const today = new Date();
+  const [couponInput, setCouponInput] = useState("");
+  const [appliedCode, setAppliedCode] = useState("");
+  const [couponStatus, setCouponStatus] = useState<string | null>(null);
+
+  useEffect(() => {
+    const navEntry = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (navEntry?.type === "reload") {
+      window.localStorage.removeItem(PROMO_STORAGE_KEY);
+      setAppliedCode("");
+      setCouponInput("");
+      return;
+    }
+
+    const saved = window.localStorage.getItem(PROMO_STORAGE_KEY) || "";
+    if (saved) {
+      setAppliedCode(saved);
+      setCouponInput(saved);
+    }
+  }, []);
+
+  const discountRate = useMemo(() => getDiscountRateFromCode(appliedCode), [appliedCode]);
+  const discountAmount = total * discountRate;
+  const finalTotal = Math.max(total - discountAmount, 0);
 
   function getDeliveryDate(productId: string) {
     let hash = 0;
@@ -22,6 +57,29 @@ export default function CartPage() {
     const mm = String(delivery.getMonth() + 1).padStart(2, "0");
     const yyyy = delivery.getFullYear();
     return `${dd}.${mm}.${yyyy}`;
+  }
+
+  function applyCoupon() {
+    const normalized = couponInput.trim().toLowerCase();
+    const rate = getDiscountRateFromCode(normalized);
+
+    if (!normalized) {
+      setCouponStatus("Bitte Gutscheincode eingeben.");
+      return;
+    }
+
+    if (rate <= 0) {
+      setCouponStatus("Code ungültig.");
+      return;
+    }
+
+    setAppliedCode(normalized);
+    window.localStorage.setItem(PROMO_STORAGE_KEY, normalized);
+    if (normalized === "bestandeneinsnull") {
+      setCouponStatus("Easter Egg aktiv: 100% Rabatt angewendet.");
+    } else {
+      setCouponStatus("Gutschein erfolgreich angewendet.");
+    }
   }
 
   return (
@@ -132,6 +190,12 @@ export default function CartPage() {
                   <span>Zwischensumme</span>
                   <span className="text-white">{total.toFixed(2)} EUR</span>
                 </div>
+                {discountRate > 0 && (
+                  <div className="flex items-center justify-between">
+                    <span>Rabatt ({Math.round(discountRate * 100)}%)</span>
+                    <span className="text-white">- {discountAmount.toFixed(2)} EUR</span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between">
                   <span>Mehrwertsteuer</span>
                   <span className="text-white">0.00 EUR</span>
@@ -141,13 +205,22 @@ export default function CartPage() {
                 <p className="text-xs text-white/80">Gutschein</p>
                 <div className="mt-2 flex items-center gap-2">
                   <input
-                    placeholder="Gutscheincode"
+                    value={couponInput}
+                    onChange={(event) => setCouponInput(event.target.value)}
+                    placeholder="z.B. bestandeneinsnull"
                     className="w-full rounded-lg border border-white/20 bg-transparent px-3 py-2 text-sm text-white placeholder:text-white/60"
                   />
-                  <button className="rounded-lg bg-white/10 px-3 py-2 text-sm">
+                  <button
+                    type="button"
+                    onClick={applyCoupon}
+                    className="rounded-lg bg-white/10 px-3 py-2 text-sm"
+                  >
                     +
                   </button>
                 </div>
+                {couponStatus && (
+                  <p className="mt-2 text-xs text-white/85">{couponStatus}</p>
+                )}
               </div>
               <div className="mt-4 rounded-2xl border border-white/20 bg-white/10 p-4">
                 <div className="flex items-start gap-3">
@@ -173,7 +246,7 @@ export default function CartPage() {
               </div>
               <div className="mt-6 flex items-center justify-between text-lg font-semibold">
                 <span>Gesamt</span>
-                <span className="text-white">{total.toFixed(2)} EUR</span>
+                <span className="text-white">{finalTotal.toFixed(2)} EUR</span>
               </div>
               <Button asChild className="mt-6 w-full">
                 <Link href="/checkout">Zur Kasse</Link>

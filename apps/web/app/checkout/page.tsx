@@ -17,6 +17,15 @@ import { Button } from "@/components/ui/button";
 import { createOrder } from "@/lib/api";
 import { isValidEmail } from "@/lib/newsletter/popup";
 
+const PROMO_STORAGE_KEY = "newsletterPromoCode";
+
+function getDiscountRateFromCode(code: string) {
+  const normalized = code.trim().toLowerCase();
+  if (normalized === "bestandeneinsnull") return 1;
+  if (normalized === "plug10") return 0.1;
+  return 0;
+}
+
 export default function CheckoutPage() {
   const { items, total, clear } = useCart();
   const [userId, setUserId] = useState<string | null>(null);
@@ -29,6 +38,7 @@ export default function CheckoutPage() {
   const [validatedReady, setValidatedReady] = useState(false);
   const [newsletterOptIn, setNewsletterOptIn] = useState(false);
   const [paySuccessAnimating, setPaySuccessAnimating] = useState(false);
+  const [appliedPromoCode, setAppliedPromoCode] = useState("");
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -103,6 +113,16 @@ export default function CheckoutPage() {
     supabase.auth.getUser().then(({ data }) => {
       setUserId(data.user?.id ?? null);
     });
+    const navEntry = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (navEntry?.type === "reload") {
+      window.localStorage.removeItem(PROMO_STORAGE_KEY);
+      setAppliedPromoCode("");
+      return;
+    }
+    const savedPromoCode = window.localStorage.getItem(PROMO_STORAGE_KEY) || "";
+    setAppliedPromoCode(savedPromoCode);
   }, []);
 
   useEffect(() => {
@@ -150,6 +170,9 @@ export default function CheckoutPage() {
   const isFormComplete = requiredValues.every((value) => value.trim().length > 0);
   const isFormValid = isFormComplete && isEmailOk && items.length > 0;
   const totalWithShipping = total + (delivery === "standard" ? 0 : 19);
+  const discountRate = getDiscountRateFromCode(appliedPromoCode);
+  const discountAmount = totalWithShipping * discountRate;
+  const payableTotal = Math.max(totalWithShipping - discountAmount, 0);
   const newsletterReady = newsletterOptIn && isEmailOk;
   const confettiPieces = useMemo(
     () =>
@@ -260,7 +283,7 @@ export default function CheckoutPage() {
           {
             user_id: userId,
             status: "created",
-            total,
+            total: payableTotal,
             items: items.map((item) => ({
               product_id: item.product.id,
               name: item.product.name,
@@ -293,7 +316,7 @@ export default function CheckoutPage() {
           delivery,
           paymentMethod,
           newsletterOptIn,
-          total: totalWithShipping,
+          total: payableTotal,
           items: items.map((item) => ({
             productId: item.product.id,
             name: item.product.name,
@@ -682,10 +705,16 @@ export default function CheckoutPage() {
                   {delivery === "standard" ? "0.00" : "19.00"} EUR
                 </span>
               </div>
+              {discountRate > 0 && (
+                <div className="mt-2 flex items-center justify-between text-sm">
+                  <span>Rabatt ({Math.round(discountRate * 100)}%)</span>
+                  <span className="text-primary">- {discountAmount.toFixed(2)} EUR</span>
+                </div>
+              )}
               <div className="mt-4 flex items-center justify-between text-lg font-semibold">
                 <span>Total</span>
                 <span className="text-primary">
-                  {totalWithShipping.toFixed(2)} EUR
+                  {payableTotal.toFixed(2)} EUR
                 </span>
               </div>
             </div>
