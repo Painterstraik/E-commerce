@@ -33,7 +33,25 @@ const staticItems: SearchItem[] = [
     href: "/products?category=cleaning",
     keywords: "reinigung zubehör putzen dust druckluft"
   },
+  {
+    title: "Reinigungsservice",
+    subtitle: "Privat & Business",
+    href: "/reinigungsservice",
+    keywords: "service reinigung business privat vor ort"
+  },
+  {
+    title: "Über uns",
+    subtitle: "Team & Kontaktformular",
+    href: "/ueber-uns",
+    keywords: "über uns kontakt team formular"
+  },
   { title: "FAQ", subtitle: "Häufige Fragen", href: "/faq", keywords: "faq fragen hilfe" },
+  {
+    title: "Hilfe",
+    subtitle: "Alle Anleitungen",
+    href: "/guides",
+    keywords: "hilfe guides anleitungen wissen tutorial"
+  },
   { title: "Warenkorb", subtitle: "Dein Einkauf", href: "/cart", keywords: "cart warenkorb checkout" },
   { title: "Account", subtitle: "Login & Konto", href: "/account", keywords: "konto login account" },
   {

@@ -12,9 +12,9 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { GlobalSearch } from "@/components/GlobalSearch";
 
 const navItems = [
-  { label: "Editions", href: "/products?category=systems" },
-  { label: "Desktop PCs", href: "/products?category=systems" },
-  { label: "Reinigung", href: "/products?category=cleaning" }
+  { label: "Reinigung", href: "/reinigungsservice" },
+  { label: "Hilfe", href: "/guides" },
+  { label: "Über uns", href: "/ueber-uns" }
 ];
 
 export function Navbar() {
@@ -30,6 +30,7 @@ export function Navbar() {
     [items]
   );
   const activeCategory = searchParams.get("category");
+  const isProductsActive = pathname === "/products";
   const openMega = () => {
     if (closeTimer.current) {
       clearTimeout(closeTimer.current);
@@ -70,14 +71,13 @@ export function Navbar() {
               <Link
                 href="/products"
                 className={`flex items-center gap-2 rounded-md px-3 py-2 transition-transform transition-colors duration-200 hover:scale-105 ${
-                  pathname === "/products"
+                  isProductsActive
                     ? "bg-primary/10 text-primary"
                     : "text-slate hover:bg-primary/5 hover:text-primary"
                 }`}
                 onClick={() => setMegaOpen(false)}
               >
                 Produkte
-                <span className="text-xs">v</span>
               </Link>
               <ProductsMegaMenu
                 open={megaOpen}
@@ -91,8 +91,10 @@ export function Navbar() {
                 key={item.label}
                 href={item.href}
                 className={`rounded-md px-3 py-2 transition-transform transition-colors duration-200 hover:scale-105 ${
-                  pathname === "/products" &&
-                  activeCategory === item.href.split("category=")[1]
+                  (item.href.includes("category=") &&
+                    pathname === "/products" &&
+                    activeCategory === item.href.split("category=")[1]) ||
+                  pathname === item.href
                     ? "bg-primary/10 text-primary"
                     : "text-slate hover:bg-primary/5 hover:text-primary"
                 }`}
@@ -134,7 +136,6 @@ export function Navbar() {
                 onClick={() => setMobileProductsOpen((prev) => !prev)}
               >
                 Produkte
-                <span className="text-xs">v</span>
               </button>
               {mobileProductsOpen && (
                 <div className="grid gap-3 rounded-lg bg-mist p-3 text-xs">
