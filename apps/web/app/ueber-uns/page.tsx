@@ -38,17 +38,17 @@ export default function UeberUnsPage() {
           </p>
 
           <div className="mt-12 grid gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border border-black/10 bg-mist/80 p-5 md:p-6 dark:!border-slate-700 dark:!bg-slate-900">
-              <p className="text-2xl font-semibold text-ink dark:!text-white md:text-3xl">3+ Jahre</p>
-              <p className="mt-2 text-sm text-muted dark:!text-white/90 md:text-base">aktive Builds und Serviceeinsätze</p>
+            <div className="about-stat-card rounded-2xl p-5 md:p-6">
+              <p className="about-stat-title text-2xl font-semibold md:text-3xl">3+ Jahre</p>
+              <p className="about-stat-copy mt-2 text-sm md:text-base">aktive Builds und Serviceeinsätze</p>
             </div>
-            <div className="rounded-2xl border border-black/10 bg-mist/80 p-5 md:p-6 dark:!border-slate-700 dark:!bg-slate-900">
-              <p className="text-2xl font-semibold text-ink dark:!text-white md:text-3xl">1000+</p>
-              <p className="mt-2 text-sm text-muted dark:!text-white/90 md:text-base">Kundensysteme betreut und optimiert</p>
+            <div className="about-stat-card rounded-2xl p-5 md:p-6">
+              <p className="about-stat-title text-2xl font-semibold md:text-3xl">1000+</p>
+              <p className="about-stat-copy mt-2 text-sm md:text-base">Kundensysteme betreut und optimiert</p>
             </div>
-            <div className="rounded-2xl border border-black/10 bg-mist/80 p-5 md:p-6 dark:!border-slate-700 dark:!bg-slate-900">
-              <p className="text-2xl font-semibold text-ink dark:!text-white md:text-3xl">persönlich</p>
-              <p className="mt-2 text-sm text-muted dark:!text-white/90 md:text-base">Beratung statt Standardantworten</p>
+            <div className="about-stat-card rounded-2xl p-5 md:p-6">
+              <p className="about-stat-title text-2xl font-semibold md:text-3xl">persönlich</p>
+              <p className="about-stat-copy mt-2 text-sm md:text-base">Beratung statt Standardantworten</p>
             </div>
           </div>
         </AnimatedSection>

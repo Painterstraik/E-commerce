@@ -103,6 +103,32 @@ html.theme-animating *::after {
   @apply mx-auto w-full max-w-6xl px-4;
 }
 
+.about-stat-card {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background-color: #ffffff;
+}
+
+.about-stat-title {
+  color: #0f172a;
+}
+
+.about-stat-copy {
+  color: #475569;
+}
+
+.dark .about-stat-card {
+  border-color: rgba(148, 163, 184, 0.45);
+  background-color: #0b1220;
+}
+
+.dark .about-stat-title {
+  color: #f8fafc;
+}
+
+.dark .about-stat-copy {
+  color: #cbd5e1;
+}
+
 @keyframes neon-flicker {
   0%,
   100% {
