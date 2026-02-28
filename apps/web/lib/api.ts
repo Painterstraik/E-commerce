@@ -1,10 +1,18 @@
 import type { Category, Product } from "@acme/shared";
 import { createClient } from "@supabase/supabase-js";
 import { fallbackCategories, fallbackProducts } from "@/lib/fallback";
+import { resolveProductImageUrl } from "@/lib/productImage";
 import { supabase } from "@/lib/supabaseClient";
 
 function isMissingCreatedAtColumn(errorMessage: string) {
   return /created_at/i.test(errorMessage) && /column/i.test(errorMessage);
+}
+
+function withResolvedImage(product: Product): Product {
+  return {
+    ...product,
+    image_url: resolveProductImageUrl(product.image_url)
+  };
 }
 
 export async function fetchProducts(): Promise<Product[]> {
@@ -15,7 +23,7 @@ export async function fetchProducts(): Promise<Product[]> {
       .order("created_at", { ascending: false });
 
     if (!orderedResult.error) {
-      return (orderedResult.data ?? []) as Product[];
+      return ((orderedResult.data ?? []) as Product[]).map(withResolvedImage);
     }
 
     if (!isMissingCreatedAtColumn(orderedResult.error.message)) {
@@ -26,7 +34,7 @@ export async function fetchProducts(): Promise<Product[]> {
     if (fallbackOrderResult.error) {
       throw fallbackOrderResult.error;
     }
-    return (fallbackOrderResult.data ?? []) as Product[];
+    return ((fallbackOrderResult.data ?? []) as Product[]).map(withResolvedImage);
   } catch {
     return fallbackProducts;
   }
@@ -59,7 +67,8 @@ export async function fetchProductBySlug(
     if (error) {
       throw error;
     }
-    return (data as Product | null) ?? null;
+    const product = (data as Product | null) ?? null;
+    return product ? withResolvedImage(product) : null;
   } catch {
     return fallbackProducts.find((item) => item.slug === slug) ?? null;
   }
