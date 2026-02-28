@@ -3,11 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
-import { ProductsMegaMenu } from "@/components/navbar/ProductsMegaMenu";
+import { MegaMenu, MegaMenuMobile } from "@/components/navbar/MegaMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { GlobalSearch } from "@/components/GlobalSearch";
 
@@ -22,9 +22,9 @@ export function Navbar() {
   const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
-  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const { items } = useCart();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const megaWrapperRef = useRef<HTMLDivElement | null>(null);
   const cartCount = useMemo(
     () => items.reduce((sum, item) => sum + item.quantity, 0),
     [items]
@@ -46,6 +46,50 @@ export function Navbar() {
       setMegaOpen(false);
     }, 120);
   };
+  const closeMegaImmediate = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    setMegaOpen(false);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimer.current) {
+        clearTimeout(closeTimer.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!megaOpen) {
+      return;
+    }
+    const onPointerDown = (event: MouseEvent | TouchEvent) => {
+      const target = event.target as Node | null;
+      if (!target) {
+        return;
+      }
+      if (megaWrapperRef.current?.contains(target)) {
+        return;
+      }
+      closeMegaImmediate();
+    };
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeMegaImmediate();
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown);
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+      document.removeEventListener("keydown", onEscape);
+    };
+  }, [megaOpen]);
 
   return (
     <>
@@ -65,6 +109,7 @@ export function Navbar() {
           <nav className="relative hidden items-center justify-center gap-3 text-[14px] font-bold uppercase tracking-wide text-slate md:flex">
             <div
               className="relative"
+              ref={megaWrapperRef}
               onMouseEnter={openMega}
               onMouseLeave={closeMega}
             >
@@ -75,15 +120,21 @@ export function Navbar() {
                     ? "bg-primary/10 text-primary"
                     : "text-slate hover:bg-primary/5 hover:text-primary"
                 }`}
-                onClick={() => setMegaOpen(false)}
+                onClick={closeMegaImmediate}
+                onFocus={openMega}
+                aria-haspopup="menu"
+                aria-expanded={megaOpen}
+                aria-controls="products-mega-menu"
               >
                 Produkte
               </Link>
-              <ProductsMegaMenu
+              <MegaMenu
+                id="products-mega-menu"
                 open={megaOpen}
-                onNavigate={() => setMegaOpen(false)}
+                onNavigate={closeMegaImmediate}
                 onOpen={openMega}
                 onClose={closeMega}
+                onEscape={closeMegaImmediate}
               />
             </div>
             {navItems.map((item) => (
@@ -133,65 +184,21 @@ export function Navbar() {
             <div className="container grid gap-2 py-4 text-sm font-semibold uppercase text-slate">
               <button
                 className="flex items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-mist"
-                onClick={() => setMobileProductsOpen((prev) => !prev)}
+                onClick={() => setMegaOpen((prev) => !prev)}
+                aria-expanded={megaOpen}
+                aria-controls="mobile-products-mega-menu"
               >
                 Produkte
               </button>
-              {mobileProductsOpen && (
-                <div className="grid gap-3 rounded-lg bg-mist p-3 text-xs">
-                  {[
-                    {
-                      title: "PC Systeme",
-                      items: [
-                        { label: "Gaming PCs", href: "/products?category=systems" },
-                        {
-                          label: "Creator PCs",
-                          href: "/products?category=systems"
-                        },
-                        { label: "Office PCs", href: "/products?category=systems" }
-                      ]
-                    },
-                    {
-                      title: "Komponenten",
-                      items: [
-                        { label: "GPUs", href: "/products?category=components" },
-                        { label: "CPUs", href: "/products?category=components" },
-                        { label: "RAM", href: "/products?category=components" }
-                      ]
-                    },
-                    {
-                      title: "Reinigung",
-                      items: [
-                        { label: "Druckluft", href: "/products?category=cleaning" },
-                        {
-                          label: "Isopropanol",
-                          href: "/products?category=cleaning"
-                        },
-                        {
-                          label: "Pinsel & Tücher",
-                          href: "/products?category=cleaning"
-                        }
-                      ]
-                    }
-                  ].map((group) => (
-                    <div key={group.title}>
-                      <p className="font-semibold uppercase text-muted">
-                        {group.title}
-                      </p>
-                      <div className="mt-2 grid gap-1">
-                        {group.items.map((item) => (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={() => setOpen(false)}
-                            className="rounded-md px-2 py-1 text-slate"
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+              {megaOpen && (
+                <div id="mobile-products-mega-menu">
+                  <MegaMenuMobile
+                    open={megaOpen}
+                    onNavigate={() => {
+                      setOpen(false);
+                      closeMegaImmediate();
+                    }}
+                  />
                 </div>
               )}
               {navItems.map((item) => (
