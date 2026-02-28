@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatWidget } from "@/components/ChatWidget";
@@ -20,7 +21,9 @@ export default function RootLayout({
     <html lang="de">
       <body>
         <CartProvider>
-          <Navbar />
+          <Suspense fallback={<div className="h-20" />}>
+            <Navbar />
+          </Suspense>
           <main className="min-h-screen">{children}</main>
           <Footer />
           <ChatWidget />
