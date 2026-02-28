@@ -798,3 +798,13 @@ set image_url = case
   when slug = 'zenboard-x870' then 'data:image/jpeg;base64'
   else image_url
 end;
+
+-- Final image override for RAM + AMD GPUs
+-- Replace the two URLs below with your final hosted image URLs if needed.
+update products
+set image_url = '/products/components/ram.png'
+where name ilike '%RAM%';
+
+update products
+set image_url = '/products/components/amd_radeon_gpu.png'
+where name ilike '%Radeon%';

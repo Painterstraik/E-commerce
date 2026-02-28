@@ -44,7 +44,7 @@ export function Navbar() {
     }
     closeTimer.current = setTimeout(() => {
       setMegaOpen(false);
-    }, 120);
+    }, 220);
   };
   const closeMegaImmediate = () => {
     if (closeTimer.current) {

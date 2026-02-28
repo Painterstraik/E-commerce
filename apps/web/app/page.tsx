@@ -27,25 +27,28 @@ const highlights = [
 
 const latestConfigs = [
   {
-    title: "Nova Strike 2024",
-    desc: "RTX 4070 Super, 32GB DDR5, 2TB NVMe.",
-    price: "1.899 EUR",
+    title: "Aurora Gaming X",
+    desc: "RTX 4070 + Ryzen 7 7800X3D, 32GB DDR5.",
+    price: "1.799 EUR",
     image:
-      "https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=900&q=80"
+      "/products/systems/gaming-pc.svg",
+    href: "/products/aurora-gaming-x"
   },
   {
-    title: "Creator Forge Z",
-    desc: "Ryzen 9, 64GB RAM, leiser Airflow.",
-    price: "2.499 EUR",
+    title: "Creator Studio Z",
+    desc: "RTX 4080 + Ryzen 9 7900X, 64GB DDR5.",
+    price: "2.399 EUR",
     image:
-      "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=80"
+      "/products/systems/creator-pc.svg",
+    href: "/products/creator-studio-z"
   },
   {
-    title: "Office Breeze",
+    title: "Office Silent S",
     desc: "Kompakt, leise, energieeffizient.",
     price: "899 EUR",
     image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80"
+      "/products/systems/office-pc.svg",
+    href: "/products/office-silent-s"
   }
 ];
 
@@ -78,25 +81,29 @@ const accessories = [
     name: "CryoClean Air Blast",
     price: "12,90 EUR",
     image:
-      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80"
+      "/products/cleaning/air-blast.svg",
+    href: "/products/cryoclean-air-blast"
   },
   {
     name: "PureIso 99",
     price: "7,90 EUR",
     image:
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80"
+      "/products/cleaning/isopropanol.svg",
+    href: "/products?category=cleaning&q=iso"
   },
   {
     name: "StaticSafe Brush Set",
     price: "11,50 EUR",
     image:
-      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80"
+      "/products/cleaning/brush-set.svg",
+    href: "/products?category=cleaning&q=pinsel"
   },
   {
     name: "DustGuard Vacuum Mini",
     price: "24,90 EUR",
     image:
-      "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80"
+      "/products/cleaning/air-blast.svg",
+    href: "/products?category=cleaning&q=dust"
   }
 ];
 
@@ -350,7 +357,11 @@ export default function HomePage() {
         </div>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {latestConfigs.map((item) => (
-            <div key={item.title} className="rounded-2xl bg-white p-6 shadow-soft">
+            <Link
+              key={item.title}
+              href={item.href}
+              className="rounded-2xl bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-md"
+            >
               <div
                 className="h-40 rounded-xl bg-cover bg-center"
                 style={{ backgroundImage: `url(${item.image})` }}
@@ -358,7 +369,7 @@ export default function HomePage() {
               <h3 className="mt-4 font-display text-lg">{item.title}</h3>
               <p className="mt-2 text-sm text-muted">{item.desc}</p>
               <p className="mt-3 text-sm text-primary">{item.price}</p>
-            </div>
+            </Link>
           ))}
         </div>
         <p className="mt-4 text-sm text-muted">
@@ -403,14 +414,18 @@ export default function HomePage() {
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-4">
           {accessories.map((item) => (
-            <div key={item.name} className="rounded-xl bg-white p-4 shadow-soft">
+            <Link
+              key={item.name}
+              href={item.href}
+              className="rounded-xl bg-white p-4 shadow-soft transition hover:-translate-y-0.5 hover:shadow-md"
+            >
               <div
                 className="h-28 rounded-lg bg-cover bg-center"
                 style={{ backgroundImage: `url(${item.image})` }}
               />
               <p className="mt-3 text-sm">{item.name}</p>
               <p className="text-xs text-primary">{item.price}</p>
-            </div>
+            </Link>
           ))}
         </div>
       </AnimatedSection>

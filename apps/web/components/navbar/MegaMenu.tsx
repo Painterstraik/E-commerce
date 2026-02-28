@@ -39,25 +39,23 @@ export function MegaMenu({
       id={id}
       role="menu"
       aria-hidden={!open}
-      className={`fixed inset-x-0 top-20 z-[1000] hidden border-t border-slate-700 bg-[#0f172a] px-4 py-4 transition-transform duration-200 md:block ${
+      className={`fixed inset-x-0 top-20 z-[1000] hidden px-4 py-4 transition-transform duration-200 md:block ${
         open
-          ? "visible translate-y-0"
+          ? "pointer-events-none visible translate-y-0"
           : "pointer-events-none invisible translate-y-2"
       }`}
-      onMouseEnter={onOpen}
-      onMouseLeave={onClose}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           onEscape?.();
         }
       }}
     >
-      <div className="container">
-        <div className="grid gap-8 rounded-3xl border border-slate-700 bg-[#111827] p-8 shadow-[0_20px_40px_rgba(0,0,0,0.15)] md:grid-cols-[1.35fr,0.85fr]">
+      <div className="container pointer-events-auto" onMouseEnter={onOpen} onMouseLeave={onClose}>
+        <div className="mega-menu-panel grid gap-8 rounded-3xl border border-black/10 bg-white p-8 shadow-[0_20px_40px_rgba(0,0,0,0.15)] md:grid-cols-[1.35fr,0.85fr]">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {megaMenuData.map((section) => (
               <section key={section.sectionTitle} aria-label={section.sectionTitle}>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-400">
+                <p className="mega-menu-heading text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
                   {section.sectionTitle}
                 </p>
                 <div className="mt-4 grid gap-1">
@@ -71,8 +69,8 @@ export function MegaMenu({
                       onFocus={() => setActiveItem(item)}
                       className={`rounded-xl px-3 py-2 text-sm transition ${
                         activeItem.label === item.label
-                          ? "bg-slate-700 text-white"
-                          : "text-slate-200 hover:bg-slate-800 hover:text-white"
+                          ? "mega-menu-link-active bg-slate-100 text-slate-900"
+                          : "mega-menu-link text-slate-800 hover:bg-slate-100 hover:text-slate-900"
                       }`}
                     >
                       {item.label}
@@ -99,7 +97,7 @@ export function MegaMenu({
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
             <div className="relative mt-auto p-6">
               <p className="font-display text-2xl text-white">{activeItem.preview.title}</p>
-              <p className="mt-2 text-sm text-slate-200">{activeItem.preview.subtitle}</p>
+              <p className="mt-2 text-sm text-white">{activeItem.preview.subtitle}</p>
             </div>
           </Link>
         </div>
@@ -127,8 +125,8 @@ export function MegaMenuMobile({ open, onNavigate }: MegaMenuMobileProps) {
   }, [open]);
 
   return (
-    <div className="grid gap-3 rounded-xl bg-slate-900 px-3 py-4 text-white">
-      <div className="overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
+    <div className="mega-menu-mobile-shell grid gap-3 rounded-xl bg-white px-3 py-4 text-slate-900">
+      <div className="overflow-hidden rounded-xl border border-black/10 bg-slate-950">
         <div className="relative h-28 w-full">
           <Image
             src={activeItem.preview.imageSrc}
@@ -139,7 +137,7 @@ export function MegaMenuMobile({ open, onNavigate }: MegaMenuMobileProps) {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent p-3">
             <p className="font-display text-lg">{activeItem.preview.title}</p>
-            <p className="mt-1 text-xs text-slate-200">{activeItem.preview.subtitle}</p>
+            <p className="mt-1 text-xs text-white">{activeItem.preview.subtitle}</p>
           </div>
         </div>
       </div>
@@ -149,9 +147,9 @@ export function MegaMenuMobile({ open, onNavigate }: MegaMenuMobileProps) {
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "-")}`;
         return (
-          <section key={section.sectionTitle} className="rounded-lg border border-slate-700 bg-slate-950">
+          <section key={section.sectionTitle} className="rounded-lg border border-black/10 bg-white">
             <button
-              className="flex w-full items-center justify-between px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.16em] text-slate-300"
+              className="flex w-full items-center justify-between px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.16em] text-slate-600"
               onClick={() =>
                 setOpenSections((prev) => ({
                   ...prev,
@@ -172,7 +170,7 @@ export function MegaMenuMobile({ open, onNavigate }: MegaMenuMobileProps) {
                     href={item.href}
                     onClick={onNavigate}
                     onFocus={() => setActiveItem(item)}
-                    className="rounded-md px-2 py-2 text-sm text-slate-200 hover:bg-slate-800"
+                    className="rounded-md px-2 py-2 text-sm text-slate-800 hover:bg-slate-100"
                   >
                     {item.label}
                   </Link>

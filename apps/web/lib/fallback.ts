@@ -8,7 +8,7 @@ export const fallbackProducts: Product[] = [
     description: "Solide Gaming GPU für 1440p.",
     price: 469,
     image_url:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80",
+      "/products/components/gpu.svg",
     category_id: "components",
     stock: 12
   },
@@ -19,7 +19,7 @@ export const fallbackProducts: Product[] = [
     description: "Druckluft für empfindliche Komponenten.",
     price: 12.9,
     image_url:
-      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80",
+      "/products/cleaning/air-blast.svg",
     category_id: "cleaning",
     stock: 40
   },
@@ -30,7 +30,7 @@ export const fallbackProducts: Product[] = [
     description: "Starker 12-Core für Creator Workflows.",
     price: 389,
     image_url:
-      "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=700&q=80",
+      "/products/components/cpu.svg",
     category_id: "components",
     stock: 6
   },
@@ -41,7 +41,7 @@ export const fallbackProducts: Product[] = [
     description: "RTX 4070 + Ryzen 7 7800X3D, 32GB DDR5.",
     price: 1799,
     image_url:
-      "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=80",
+      "/products/systems/gaming-pc.svg",
     category_id: "systems",
     stock: 8
   },
@@ -52,7 +52,7 @@ export const fallbackProducts: Product[] = [
     description: "RTX 4080 + Ryzen 9 7900X, 64GB DDR5.",
     price: 2399,
     image_url:
-      "https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=900&q=80",
+      "/products/systems/creator-pc.svg",
     category_id: "systems",
     stock: 6
   },
@@ -63,7 +63,7 @@ export const fallbackProducts: Product[] = [
     description: "Leise Office Konfiguration für Alltag und Home Office.",
     price: 899,
     image_url:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80",
+      "/products/systems/office-pc.svg",
     category_id: "systems",
     stock: 12
   }

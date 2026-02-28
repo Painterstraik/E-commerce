@@ -25,8 +25,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Gaming PCs",
           subtitle: "High-FPS Builds fuer kompetitives Gaming und AAA Titel.",
-          imageSrc:
-            "https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1200&q=80"
+          imageSrc: "/products/systems/gaming-pc.svg"
         }
       },
       {
@@ -35,8 +34,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Creator PCs",
           subtitle: "Workstations fuer Rendering, Video und Streaming.",
-          imageSrc:
-            "https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=1200&q=80"
+          imageSrc: "/products/systems/creator-pc.svg"
         }
       },
       {
@@ -45,8 +43,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Office PCs",
           subtitle: "Leise und stabile Konfigurationen fuer den Alltag.",
-          imageSrc:
-            "https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1200&q=80"
+          imageSrc: "/products/systems/office-pc.svg"
         }
       }
     ]
@@ -60,8 +57,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Grafikkarten",
           subtitle: "Aktuelle GPUs fuer 1080p bis 4K mit starkem Preis-Leistungs-Verhaeltnis.",
-          imageSrc:
-            "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=1200&q=80"
+          imageSrc: "/products/components/gpu.svg"
         }
       },
       {
@@ -70,8 +66,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Prozessoren",
           subtitle: "Gaming- und Creator-CPUs mit effizienter Performance.",
-          imageSrc:
-            "https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=1200&q=80"
+          imageSrc: "/products/components/cpu.svg"
         }
       },
       {
@@ -80,8 +75,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Arbeitsspeicher",
           subtitle: "Schneller DDR Speicher fuer stabile Frametimes und Workloads.",
-          imageSrc:
-            "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=1200&q=80"
+          imageSrc: "/products/components/ram.svg"
         }
       }
     ]
@@ -95,8 +89,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Druckluft",
           subtitle: "Sanfte Reinigung fuer Gehaeuse, Luefter und Kuehler.",
-          imageSrc:
-            "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=80"
+          imageSrc: "/products/cleaning/air-blast.svg"
         }
       },
       {
@@ -105,8 +98,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Isopropanol",
           subtitle: "Rueckstandsfreie Reinigung fuer Kontakte und Waermeleitpaste.",
-          imageSrc:
-            "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=1200&q=80"
+          imageSrc: "/products/cleaning/isopropanol.svg"
         }
       },
       {
@@ -115,8 +107,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Pinsel & Tuecher",
           subtitle: "Feine Tools fuer staubfreie und sichere Wartung.",
-          imageSrc:
-            "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1200&q=80"
+          imageSrc: "/products/cleaning/brush-set.svg"
         }
       }
     ]
