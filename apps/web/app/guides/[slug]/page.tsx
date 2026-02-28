@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getGuideBySlug } from "@/lib/guides";
+import { toBackgroundImageStyle } from "@/lib/backgroundImage";
 
 const prepByTopic: Record<string, string[]> = {
   Aufbau: [
@@ -106,7 +107,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
       <div className="rounded-3xl bg-white p-8 shadow-soft md:p-10">
         <div
           className="h-64 w-full rounded-2xl bg-cover bg-center"
-          style={{ backgroundImage: `url(${guide.image})` }}
+          style={toBackgroundImageStyle(guide.image)}
         />
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-primary/10 px-2 py-1 text-[11px] font-semibold text-primary">

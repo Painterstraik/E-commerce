@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { Button } from "@/components/ui/button";
 import { HeroSlider } from "@/components/HeroSlider";
+import { toBackgroundImageStyle } from "@/lib/backgroundImage";
 
 const highlights = [
   {
@@ -364,7 +365,7 @@ export default function HomePage() {
             >
               <div
                 className="h-40 rounded-xl bg-cover bg-center"
-                style={{ backgroundImage: `url(${item.image})` }}
+                style={toBackgroundImageStyle(item.image)}
               />
               <h3 className="mt-4 font-display text-lg">{item.title}</h3>
               <p className="mt-2 text-sm text-muted">{item.desc}</p>
@@ -421,7 +422,7 @@ export default function HomePage() {
             >
               <div
                 className="h-28 rounded-lg bg-cover bg-center"
-                style={{ backgroundImage: `url(${item.image})` }}
+                style={toBackgroundImageStyle(item.image)}
               />
               <p className="mt-3 text-sm">{item.name}</p>
               <p className="text-xs text-primary">{item.price}</p>
@@ -439,7 +440,7 @@ export default function HomePage() {
             <div key={guide.title} className="rounded-2xl bg-white p-5 shadow-soft">
               <div
                 className="h-40 rounded-xl bg-cover bg-center"
-                style={{ backgroundImage: `url(${guide.image})` }}
+                style={toBackgroundImageStyle(guide.image)}
               />
               <h3 className="mt-4 font-display text-lg">{guide.title}</h3>
               <p className="mt-2 text-sm text-muted">{guide.desc}</p>

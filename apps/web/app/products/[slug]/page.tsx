@@ -6,6 +6,7 @@ import type { Product } from "@acme/shared";
 import { fetchPriceOffers, fetchProductBySlug } from "@/lib/api";
 import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
+import { toBackgroundImageStyle } from "@/lib/backgroundImage";
 import { normalizeGermanText } from "@/lib/utils";
 import type { PriceOffer } from "@acme/shared";
 
@@ -35,7 +36,7 @@ export default function ProductDetailPage() {
       <div className="grid gap-8 md:grid-cols-2">
         <div
           className="aspect-[4/3] rounded-3xl border border-white/10 bg-white/5 bg-cover bg-center"
-          style={product.image_url ? { backgroundImage: `url(${product.image_url})` } : undefined}
+          style={toBackgroundImageStyle(product.image_url)}
         />
         <div>
           <h1 className="font-display text-3xl">{product.name}</h1>

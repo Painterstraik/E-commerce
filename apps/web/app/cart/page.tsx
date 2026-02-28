@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ShoppingCart, CreditCard, PackageCheck, Mail } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
+import { toBackgroundImageStyle } from "@/lib/backgroundImage";
 import { normalizeGermanText } from "@/lib/utils";
 
 const PROMO_STORAGE_KEY = "newsletterPromoCode";
@@ -129,11 +130,7 @@ export default function CartPage() {
                       <div className="flex items-center gap-4">
                         <div
                           className="h-20 w-24 rounded-lg bg-cover bg-center"
-                          style={
-                            item.product.image_url
-                              ? { backgroundImage: `url(${item.product.image_url})` }
-                              : undefined
-                          }
+                          style={toBackgroundImageStyle(item.product.image_url)}
                         />
                         <div>
                           <h3 className="font-display text-lg">

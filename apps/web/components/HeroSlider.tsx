@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { toBackgroundImageStyle } from "@/lib/backgroundImage";
 
 const slides = [
   {
@@ -55,7 +56,7 @@ export function HeroSlider() {
             <div
               className="absolute inset-0 bg-cover bg-center opacity-40 transition-transform duration-1000 ease-out"
               style={{
-                backgroundImage: `url(${slide.image})`,
+                ...toBackgroundImageStyle(slide.image),
                 transform: i === index ? "scale(1.02)" : "scale(1.06)"
               }}
             />

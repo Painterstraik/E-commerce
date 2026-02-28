@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Product } from "@acme/shared";
 import { Button } from "@/components/ui/button";
+import { toBackgroundImageStyle } from "@/lib/backgroundImage";
 import { normalizeGermanText } from "@/lib/utils";
 
 export function ProductCard({
@@ -14,7 +15,7 @@ export function ProductCard({
     <div className="rounded-xl border border-black/10 bg-white p-4 shadow-soft">
       <div
         className="aspect-[4/3] w-full rounded-lg bg-gradient-to-br from-white/5 to-white/10 bg-cover bg-center"
-        style={product.image_url ? { backgroundImage: `url(${product.image_url})` } : undefined}
+        style={toBackgroundImageStyle(product.image_url)}
       />
       <div className="mt-4 flex items-start justify-between gap-3">
         <div>
