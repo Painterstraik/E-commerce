@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 from pathlib import Path
+import os
 from .routers import health, products, orders, prices, categories
 
 load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
@@ -9,8 +10,9 @@ load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
 app = FastAPI(title="Bubble PC API")
 
 origins = [
-    "http://localhost:3000",
-    "https://*.vercel.app",
+    origin.strip()
+    for origin in os.getenv("CORS_ALLOW_ORIGINS", "https://*.vercel.app").split(",")
+    if origin.strip()
 ]
 
 app.add_middleware(

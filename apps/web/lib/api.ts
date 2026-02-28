@@ -87,7 +87,7 @@ export async function fetchPriceOffers(slug: string) {
 
     const { data, error } = await supabase
       .from("price_offers")
-      .select("shop_name,shop_url,price,currency")
+      .select("id,product_id,shop_name,shop_url,price,currency,last_checked_at")
       .eq("product_id", product.id);
 
     if (error) {
