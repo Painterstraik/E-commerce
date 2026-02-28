@@ -242,19 +242,21 @@ export function ChatWidget() {
         </section>
       )}
 
-      <button
-        type="button"
-        onClick={() => {
-          setOpen((value) => !value);
-          setMaximized(false);
-        }}
-        className={styles.launcher}
-        aria-expanded={open}
-        aria-controls="chat-panel"
-        aria-label="Chatbot"
-      >
-        <Bot size={20} />
-      </button>
+      {!open && (
+        <button
+          type="button"
+          onClick={() => {
+            setOpen((value) => !value);
+            setMaximized(false);
+          }}
+          className={styles.launcher}
+          aria-expanded={open}
+          aria-controls="chat-panel"
+          aria-label="Chatbot"
+        >
+          <Bot size={20} />
+        </button>
+      )}
     </div>
   );
 }

@@ -808,3 +808,44 @@ where name ilike '%RAM%';
 update products
 set image_url = '/products/components/amd_radeon_gpu.png'
 where name ilike '%Radeon%';
+
+update products
+set image_url = '/products/components/intel_chip.png'
+where name ilike '%Intel Core%';
+
+update products
+set image_url = '/products/components/m2_ssd.png'
+where name ilike '%SSD%';
+
+update products
+set image_url = '/products/components/mainboard.png'
+where name ilike '%Board%';
+
+update products
+set image_url = '/products/components/nvidia_gpu.png'
+where name ilike '%GeForce%';
+
+update products
+set image_url = '/products/components/netzteil.png'
+where name ilike '%PSU%';
+
+update products
+set image_url = '/products/components/luftkühler.png'
+where name ilike '%Cooler%';
+
+update products
+set image_url = '/products/components/wasserkühlung.png'
+where name ilike '%AIO%';
+
+update products
+set image_url = '/products/components/amd_cpu.png'
+where name ilike '%AMD Ryzen%';
+
+update products
+set image_url = case
+  when slug in ('aero-case-elite', 'bubble-case-airflow', 'bubble-case-lite', 'bubble-case-neo') then '/products/components/case-1.png'
+  when slug in ('bubble-case-glass', 'bubble-case-mini', 'bubble-case-flow', 'bubble-case-vault', 'orbit-case-xl') then '/products/components/case-2.png'
+  else '/products/components/case-3.png'
+end
+where category_id = (select id from categories where slug = 'components')
+  and name ilike '%Case%';
