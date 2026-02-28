@@ -19,15 +19,13 @@ export default function AccountPage() {
     const { data } = await supabase.auth.getUser();
     setUserEmail(data.user?.email ?? null);
     if (data.user?.id) {
-      const { data: sessionData } = await supabase.auth.getSession();
-      const token = sessionData.session?.access_token;
-      if (!token) return;
-      const res = await fetch(
-        `/api/orders?user_id=${data.user.id}`,
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
-      if (res.ok) {
-        setOrders(await res.json());
+      const { data: orderData, error } = await supabase
+        .from("orders")
+        .select("id,status,total")
+        .eq("user_id", data.user.id)
+        .order("created_at", { ascending: false });
+      if (!error) {
+        setOrders(orderData ?? []);
       }
     }
   }

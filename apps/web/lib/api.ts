@@ -1,11 +1,32 @@
 import type { Category, Product } from "@acme/shared";
+import { createClient } from "@supabase/supabase-js";
 import { fallbackCategories, fallbackProducts } from "@/lib/fallback";
+import { supabase } from "@/lib/supabaseClient";
+
+function isMissingCreatedAtColumn(errorMessage: string) {
+  return /created_at/i.test(errorMessage) && /column/i.test(errorMessage);
+}
 
 export async function fetchProducts(): Promise<Product[]> {
   try {
-    const res = await fetch("/api/products", { cache: "no-store" });
-    if (!res.ok) throw new Error("Failed");
-    return res.json();
+    const orderedResult = await supabase
+      .from("products")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (!orderedResult.error) {
+      return (orderedResult.data ?? []) as Product[];
+    }
+
+    if (!isMissingCreatedAtColumn(orderedResult.error.message)) {
+      throw orderedResult.error;
+    }
+
+    const fallbackOrderResult = await supabase.from("products").select("*");
+    if (fallbackOrderResult.error) {
+      throw fallbackOrderResult.error;
+    }
+    return (fallbackOrderResult.data ?? []) as Product[];
   } catch {
     return fallbackProducts;
   }
@@ -13,9 +34,14 @@ export async function fetchProducts(): Promise<Product[]> {
 
 export async function fetchCategories(): Promise<Category[]> {
   try {
-    const res = await fetch("/api/categories", { cache: "no-store" });
-    if (!res.ok) throw new Error("Failed");
-    return res.json();
+    const { data, error } = await supabase
+      .from("categories")
+      .select("id,name,slug,type")
+      .order("name", { ascending: true });
+    if (error) {
+      throw error;
+    }
+    return (data ?? []) as Category[];
   } catch {
     return fallbackCategories;
   }
@@ -25,11 +51,15 @@ export async function fetchProductBySlug(
   slug: string
 ): Promise<Product | null> {
   try {
-    const res = await fetch(`/api/products/${slug}`, {
-      cache: "no-store"
-    });
-    if (!res.ok) return null;
-    return res.json();
+    const { data, error } = await supabase
+      .from("products")
+      .select("*")
+      .eq("slug", slug)
+      .maybeSingle();
+    if (error) {
+      throw error;
+    }
+    return (data as Product | null) ?? null;
   } catch {
     return fallbackProducts.find((item) => item.slug === slug) ?? null;
   }
@@ -37,11 +67,25 @@ export async function fetchProductBySlug(
 
 export async function fetchPriceOffers(slug: string) {
   try {
-    const res = await fetch(`/api/prices/${slug}`, { cache: "no-store" });
-    if (!res.ok) {
+    const { data: product, error: productError } = await supabase
+      .from("products")
+      .select("id")
+      .eq("slug", slug)
+      .maybeSingle();
+    if (productError || !product?.id) {
       return [];
     }
-    return res.json();
+
+    const { data, error } = await supabase
+      .from("price_offers")
+      .select("shop_name,shop_url,price,currency")
+      .eq("product_id", product.id);
+
+    if (error) {
+      throw error;
+    }
+
+    return data ?? [];
   } catch {
     return [];
   }
@@ -56,16 +100,50 @@ export async function createOrder(
 },
   accessToken: string
 ) {
-  const res = await fetch("/api/orders", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${accessToken}`
-    },
-    body: JSON.stringify(payload)
-  });
-  if (!res.ok) {
-    throw new Error("Order failed");
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+  if (!supabaseUrl || !supabaseAnonKey) {
+    throw new Error("Order failed: Supabase env vars are missing.");
   }
-  return res.json();
+
+  const authedSupabase = createClient(supabaseUrl, supabaseAnonKey, {
+    global: {
+      headers: {
+        Authorization: `Bearer ${accessToken}`
+      }
+    },
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false
+    }
+  });
+
+  const { data: order, error: orderError } = await authedSupabase
+    .from("orders")
+    .insert({
+      user_id: payload.user_id,
+      status: payload.status,
+      total: payload.total
+    })
+    .select("id,user_id,status,total,created_at")
+    .single();
+
+  if (orderError || !order?.id) {
+    throw new Error("Order failed: order record could not be created.");
+  }
+
+  const orderItems = payload.items.map((item) => ({
+    order_id: order.id,
+    product_id: item.product_id,
+    name: item.name,
+    price: item.price,
+    quantity: item.quantity
+  }));
+
+  const { error: itemsError } = await authedSupabase.from("order_items").insert(orderItems);
+  if (itemsError) {
+    throw new Error("Order failed: order items could not be created.");
+  }
+
+  return order;
 }

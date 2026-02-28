@@ -101,6 +101,8 @@ export default function ProductsClient() {
   const searchParams = useSearchParams();
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState<string>(searchParams.get("q") ?? "");
   const [filter, setFilter] = useState<string>(
     searchParams.get("category") ?? "all"
@@ -114,8 +116,28 @@ export default function ProductsClient() {
   const { addItem } = useCart();
 
   useEffect(() => {
-    fetchProducts().then(setProducts);
-    fetchCategories().then(setCategories);
+    let mounted = true;
+    setLoading(true);
+    setError(null);
+
+    Promise.all([fetchProducts(), fetchCategories()])
+      .then(([productsData, categoriesData]) => {
+        if (!mounted) return;
+        setProducts(productsData);
+        setCategories(categoriesData);
+      })
+      .catch(() => {
+        if (!mounted) return;
+        setError("Produkte konnten nicht geladen werden. Bitte später erneut versuchen.");
+      })
+      .finally(() => {
+        if (!mounted) return;
+        setLoading(false);
+      });
+
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -300,7 +322,15 @@ export default function ProductsClient() {
         </aside>
 
         <section>
-          {filtered.length === 0 ? (
+          {loading ? (
+            <div className="rounded-2xl border border-black/10 bg-white p-6 text-sm text-muted shadow-soft">
+              Produkte werden geladen...
+            </div>
+          ) : error ? (
+            <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-700 shadow-soft">
+              {error}
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="rounded-2xl border border-black/10 bg-white p-6 text-sm text-muted shadow-soft">
               Keine Produkte gefunden. Versuche einen anderen Filter oder suche erneut.
             </div>
