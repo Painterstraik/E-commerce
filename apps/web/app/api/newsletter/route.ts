@@ -18,9 +18,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Ungultige Email" }, { status: 400 });
   }
 
-  const { error } = await upsertSubscriber(email);
-  if (error) {
-    return NextResponse.json({ error: "Speichern fehlgeschlagen" }, { status: 500 });
+  try {
+    const { error } = await upsertSubscriber(email);
+    if (error) {
+      return NextResponse.json({ error: "Speichern fehlgeschlagen" }, { status: 500 });
+    }
+  } catch {
+    return NextResponse.json({ error: "Newsletter-Service nicht verfügbar" }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true, status: "active" });

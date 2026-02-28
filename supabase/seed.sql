@@ -708,7 +708,7 @@ set image_url = case
   when slug = 'air-duster-pro-xl' then 'https://www.proshop.de/Gehaeusezubehoer/DUTZO-Air-Duster-Pro-3-speed/3117672?utm_source=google&utm_medium=cpc&utm_campaign=searchengine&gad_source=1&gad_campaignid=21874506657&gclid=Cj0KCQiApfjKBhC0ARIsAMiR_Itn1RcbIcPye7qyQHdqYdSP3K2jPeFP59XF114lyPpnC_qTIyW_bSEaAjRdEALw_wcB'
   when slug = 'antidust-case-spray' then 'https://www.reichelt.de/de/de/shop/produkt/druckluftspray_dust_clean_pb_400_ml-287893?PROVID=2788&gad_source=1&gad_campaignid=18347782207&gclid=Cj0KCQiApfjKBhC0ARIsAMiR_Isfbd7JOMS-kbjwur1B_wbQMtrYw1Vfek4mYSL187wsK3AaoJPIDQoaAtSbEALw_wcB'
   when slug = 'antistatic-spray' then 'https://www.reichelt.de/de/de/shop/produkt/antistatikspray_antistatik_100_200_ml-326605?PROVID=2788&gad_source=1&gad_campaignid=18347782207&gclid=Cj0KCQiApfjKBhC0ARIsAMiR_IuTqCWqSAZhEMlHR2IYGcPF6cL4Tvuy3RzIFxAADeYrXSXPu6uJWsYaAsQlEALw_wcB'
-  when slug = 'aurora-gaming-x' then 'https://m.media-amazon.com/images/I/71eUpcmcxJL._AC_UF1000'
+  when slug = 'aurora-gaming-x' then '/products/systems/pc_gaming.png'
   when slug = 'breeze-cooler-120' then 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREUhAcDOqHFnzLqAhI1onV3jZ4Kq1VAKJd3g&s'
   when slug = 'breeze-cooler-140' then 'https://www.pcstudio.in/wp-content/uploads/2025/01/Corsair-A115-Twin-Tower-Air-Cpu-Cooler-1-1.webp'
   when slug = 'brush-ultra' then 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCiGSpfT-XcZb_ClFisbWgFaoci0erGbk4wg&s'
@@ -733,7 +733,7 @@ set image_url = case
   when slug = 'core-psu-900w' then 'data:image/jpeg;base64'
   when slug = 'coreburst-cpu-10x' then 'data:image/jpeg;base64'
   when slug = 'coreburst-cpu-12x' then 'data:image/jpeg;base64'
-  when slug = 'creator-studio-z' then 'data:image/jpeg;base64'
+  when slug = 'creator-studio-z' then '/products/systems/pc_creator.png'
   when slug = 'cryoclean-air-blast' then 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80'
   when slug = 'cryoclean-air-mini' then 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80'
   when slug = 'cryoclean-air-pro' then 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80'
@@ -759,7 +759,7 @@ set image_url = case
   when slug = 'nova-board-z790' then 'data:image/jpeg;base64'
   when slug = 'nova-gpu-750' then 'data:image/jpeg;base64'
   when slug = 'nova-gpu-850' then 'data:image/jpeg;base64'
-  when slug = 'office-silent-s' then 'data:image/jpeg;base64'
+  when slug = 'office-silent-s' then '/products/systems/pc_office.png'
   when slug = 'orbit-board-atx' then 'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTuMicoEFhi7xkgGUGMTXFVDyoCLTDuLyuw4fHiEx1uosRdJZ66ZNgb4_PzNx2iW4BjzC50LXbVqyzKcBlcda0MFUmPdHawvsdSMBxPl9mkgDPVjmKvR_oWOgAQ0w&usqp=CAc'
   when slug = 'orbit-board-itx' then 'data:image/webp;base64'
   when slug = 'orbit-case-xl' then 'data:image/webp;base64'
@@ -849,3 +849,65 @@ set image_url = case
 end
 where category_id = (select id from categories where slug = 'components')
   and name ilike '%Case%';
+
+
+-- Final image override for cleaning products (local assets)
+update products
+set image_url = '/products/cleaning/druck_reini.png'
+where slug in ('cryoclean-air-blast', 'cryoclean-air-pro', 'cryoclean-air-mini', 'air-duster-pro-xl', 'dustguard-blower', 'cleanair-station');
+
+update products
+set image_url = '/products/cleaning/iso_reini.png'
+where slug in ('pureiso-99', 'pureiso-70', 'isopropanol-500ml');
+
+update products
+set image_url = '/products/cleaning/pinsel_reini.png'
+where slug in ('staticsafe-brush-set', 'case-brush-pro', 'keyfresh-brush', 'brush-ultra');
+
+update products
+set image_url = '/products/cleaning/mikrotuch_reini.png'
+where slug in ('pureiso-wipes', 'screensafe-wipes', 'screensafe-cloth-pack', 'microfiber-duo-pack', 'staticsafe-cloth');
+
+update products
+set image_url = '/products/cleaning/toolclean_reini.png'
+where slug in ('toolclean-kit', 'travel-clean-kit');
+
+update products
+set image_url = '/products/cleaning/handschu_reini.png'
+where slug in ('electrosafe-gloves');
+
+update products
+set image_url = '/products/cleaning/sprueh_reini.png'
+where slug in ('antidust-case-spray');
+
+-- remove placeholder/empty image values
+update products
+set image_url = null
+where trim(coalesce(image_url, '')) = '' or image_url like 'data:image%';
+
+
+-- Remove deprecated cleaning products from catalog
+delete from products
+where slug in (
+  'cableclean-kit',
+  'casefoam-cleaner',
+  'thermalclean-applicator',
+  'dustguard-filter-pack',
+  'dustguard-vacuum-mini',
+  'thermalclean-paste-remover',
+  'dust-seal-strips',
+  'cable-ties-pack',
+  'fan-bearing-oil',
+  'portcover-kit',
+  'port-dust-caps',
+  'thermal-paste-kit',
+  'antistatic-spray',
+  'screensafe-wipes',
+  'keycap-cleaner',
+  'keyfresh-gel',
+  'screensafe-cleaner',
+  'fanclean-kit',
+  'portclean-sticks',
+);
+
+

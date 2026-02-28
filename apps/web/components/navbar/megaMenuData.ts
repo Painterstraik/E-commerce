@@ -25,7 +25,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Gaming PCs",
           subtitle: "High-FPS Builds fuer kompetitives Gaming und AAA Titel.",
-          imageSrc: "/products/systems/gaming-pc.svg"
+          imageSrc: "/products/systems/pc_gaming.png"
         }
       },
       {
@@ -34,7 +34,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Creator PCs",
           subtitle: "Workstations fuer Rendering, Video und Streaming.",
-          imageSrc: "/products/systems/creator-pc.svg"
+          imageSrc: "/products/systems/pc_creator.png"
         }
       },
       {
@@ -43,7 +43,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Office PCs",
           subtitle: "Leise und stabile Konfigurationen fuer den Alltag.",
-          imageSrc: "/products/systems/office-pc.svg"
+          imageSrc: "/products/systems/pc_office.png"
         }
       }
     ]
@@ -57,7 +57,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Grafikkarten",
           subtitle: "Aktuelle GPUs fuer 1080p bis 4K mit starkem Preis-Leistungs-Verhaeltnis.",
-          imageSrc: "/products/components/gpu.svg"
+          imageSrc: "/products/components/amd_radeon_gpu.png"
         }
       },
       {
@@ -66,7 +66,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Prozessoren",
           subtitle: "Gaming- und Creator-CPUs mit effizienter Performance.",
-          imageSrc: "/products/components/cpu.svg"
+          imageSrc: "/products/components/intel_chip.png"
         }
       },
       {
@@ -75,7 +75,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Arbeitsspeicher",
           subtitle: "Schneller DDR Speicher fuer stabile Frametimes und Workloads.",
-          imageSrc: "/products/components/ram.svg"
+          imageSrc: "/products/components/ram.png"
         }
       }
     ]
@@ -89,7 +89,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Druckluft",
           subtitle: "Sanfte Reinigung fuer Gehaeuse, Luefter und Kuehler.",
-          imageSrc: "/products/cleaning/air-blast.svg"
+          imageSrc: "/products/cleaning/druck_reini.png"
         }
       },
       {
@@ -98,7 +98,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Isopropanol",
           subtitle: "Rueckstandsfreie Reinigung fuer Kontakte und Waermeleitpaste.",
-          imageSrc: "/products/cleaning/isopropanol.svg"
+          imageSrc: "/products/cleaning/iso_reini.png"
         }
       },
       {
@@ -107,7 +107,7 @@ export const megaMenuData: MegaMenuSection[] = [
         preview: {
           title: "Pinsel & Tuecher",
           subtitle: "Feine Tools fuer staubfreie und sichere Wartung.",
-          imageSrc: "/products/cleaning/brush-set.svg"
+          imageSrc: "/products/cleaning/pinsel_reini.png"
         }
       }
     ]
@@ -115,3 +115,6 @@ export const megaMenuData: MegaMenuSection[] = [
 ];
 
 export const defaultMegaMenuItem: MegaMenuItem = megaMenuData[0].items[0];
+
+
+

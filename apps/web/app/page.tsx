@@ -32,7 +32,7 @@ const latestConfigs = [
     desc: "RTX 4070 + Ryzen 7 7800X3D, 32GB DDR5.",
     price: "1.799 EUR",
     image:
-      "/products/systems/gaming-pc.svg",
+      "/products/systems/pc_gaming.png",
     href: "/products/aurora-gaming-x"
   },
   {
@@ -40,7 +40,7 @@ const latestConfigs = [
     desc: "RTX 4080 + Ryzen 9 7900X, 64GB DDR5.",
     price: "2.399 EUR",
     image:
-      "/products/systems/creator-pc.svg",
+      "/products/systems/pc_creator.png",
     href: "/products/creator-studio-z"
   },
   {
@@ -48,7 +48,7 @@ const latestConfigs = [
     desc: "Kompakt, leise, energieeffizient.",
     price: "899 EUR",
     image:
-      "/products/systems/office-pc.svg",
+      "/products/systems/pc_office.png",
     href: "/products/office-silent-s"
   }
 ];
@@ -82,29 +82,29 @@ const accessories = [
     name: "CryoClean Air Blast",
     price: "12,90 EUR",
     image:
-      "/products/cleaning/air-blast.svg",
+      "/products/cleaning/toolclean_reini.png",
     href: "/products/cryoclean-air-blast"
   },
   {
     name: "PureIso 99",
     price: "7,90 EUR",
     image:
-      "/products/cleaning/isopropanol.svg",
+      "/products/cleaning/iso_reini.png",
     href: "/products?category=cleaning&q=iso"
   },
   {
     name: "StaticSafe Brush Set",
     price: "11,50 EUR",
     image:
-      "/products/cleaning/brush-set.svg",
+      "/products/cleaning/pinsel_reini.png",
     href: "/products?category=cleaning&q=pinsel"
   },
   {
-    name: "DustGuard Vacuum Mini",
-    price: "24,90 EUR",
+    name: "ToolClean Kit",
+    price: "9,90 EUR",
     image:
-      "/products/cleaning/air-blast.svg",
-    href: "/products?category=cleaning&q=dust"
+      "/products/cleaning/toolclean_reini.png",
+    href: "/products/toolclean-kit"
   }
 ];
 
@@ -508,3 +508,7 @@ export default function HomePage() {
     </div>
   );
 }
+
+
+
+

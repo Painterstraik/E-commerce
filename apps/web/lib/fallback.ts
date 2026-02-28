@@ -19,7 +19,7 @@ export const fallbackProducts: Product[] = [
     description: "Druckluft für empfindliche Komponenten.",
     price: 12.9,
     image_url:
-      "/products/cleaning/air-blast.svg",
+      "/products/cleaning/druck_reini.png",
     category_id: "cleaning",
     stock: 40
   },
@@ -41,7 +41,7 @@ export const fallbackProducts: Product[] = [
     description: "RTX 4070 + Ryzen 7 7800X3D, 32GB DDR5.",
     price: 1799,
     image_url:
-      "/products/systems/gaming-pc.svg",
+      "/products/systems/pc_gaming.png",
     category_id: "systems",
     stock: 8
   },
@@ -52,7 +52,7 @@ export const fallbackProducts: Product[] = [
     description: "RTX 4080 + Ryzen 9 7900X, 64GB DDR5.",
     price: 2399,
     image_url:
-      "/products/systems/creator-pc.svg",
+      "/products/systems/pc_creator.png",
     category_id: "systems",
     stock: 6
   },
@@ -63,7 +63,7 @@ export const fallbackProducts: Product[] = [
     description: "Leise Office Konfiguration für Alltag und Home Office.",
     price: 899,
     image_url:
-      "/products/systems/office-pc.svg",
+      "/products/systems/pc_office.png",
     category_id: "systems",
     stock: 12
   }
@@ -89,3 +89,6 @@ export const fallbackCategories: Category[] = [
     type: "components"
   }
 ];
+
+
+

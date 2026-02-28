@@ -1,3 +1,4 @@
+import { createClient, type PostgrestError, type SupabaseClient } from "@supabase/supabase-js";
 import { getSupabaseAdminClient } from "./supabaseAdmin.ts";
 
 export const MAX_CAMPAIGNS = 3;
@@ -30,17 +31,48 @@ export function isValidNewsletterEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-export async function upsertSubscriber(email: string) {
-  const supabase = getSupabaseAdminClient();
-  const { error } = await supabase.from("newsletter_subscribers").upsert(
-    {
-      email,
-      status: "active"
-    },
-    { onConflict: "email", ignoreDuplicates: false }
-  );
+function getSupabasePublicClient(): SupabaseClient {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 
-  return { error };
+  if (!supabaseUrl || !supabaseAnonKey) {
+    throw new Error(
+      "Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY"
+    );
+  }
+
+  return createClient(supabaseUrl, supabaseAnonKey, {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+}
+
+function isDuplicateEmailError(error: PostgrestError | null) {
+  if (!error) return false;
+  return error.code === "23505" || /duplicate|unique/i.test(error.message);
+}
+
+export async function upsertSubscriber(email: string) {
+  try {
+    const supabase = getSupabaseAdminClient();
+    const { error } = await supabase.from("newsletter_subscribers").upsert({ email }, { onConflict: "email", ignoreDuplicates: false });
+
+    if (isDuplicateEmailError(error)) {
+      return { error: null };
+    }
+
+    return { error };
+  } catch {
+    const supabase = getSupabasePublicClient();
+    const { error } = await supabase
+      .from("newsletter_subscribers")
+      .insert({ email });
+
+    if (isDuplicateEmailError(error)) {
+      return { error: null };
+    }
+
+    return { error };
+  }
 }
 
 export async function getCampaignMeta() {
@@ -79,7 +111,7 @@ export async function markCampaignSent(nextCount: number) {
 
 export async function getActiveSubscribers() {
   const supabase = getSupabaseAdminClient();
-  return supabase.from("newsletter_subscribers").select("email").eq("status", "active");
+  return supabase.from("newsletter_subscribers").select("email");
 }
 
 async function sendViaResend({
@@ -133,3 +165,4 @@ export async function sendCampaignEmail(campaignNumber: number, recipients: stri
 export function canSendCampaign(currentCount: number) {
   return currentCount < MAX_CAMPAIGNS;
 }
+

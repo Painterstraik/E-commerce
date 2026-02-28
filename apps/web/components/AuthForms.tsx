@@ -11,20 +11,30 @@ export function AuthForms({ onAuthed }: { onAuthed?: () => void }) {
   const [message, setMessage] = useState<string | null>(null);
 
   async function handleAuth(mode: "signIn" | "signUp") {
-    setLoading(true);
-    setMessage(null);
-    const action =
-      mode === "signIn"
-        ? supabase.auth.signInWithPassword
-        : supabase.auth.signUp;
-    const { error } = await action({ email, password });
-    if (error) {
-      setMessage(error.message);
-    } else {
-      setMessage("Erfolg. Bitte Email bestätigen falls nötig.");
-      onAuthed?.();
+    try {
+      setLoading(true);
+      setMessage(null);
+
+      const { error } =
+        mode === "signIn"
+          ? await supabase.auth.signInWithPassword({ email, password })
+          : await supabase.auth.signUp({ email, password });
+
+      if (error) {
+        setMessage(error.message);
+      } else {
+        setMessage("Erfolg. Bitte Email bestätigen falls nötig.");
+        onAuthed?.();
+      }
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Authentifizierung fehlgeschlagen.";
+      setMessage(message);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }
 
   return (
