@@ -1,12 +1,9 @@
 import type { Category, Product } from "@acme/shared";
 import { fallbackCategories, fallbackProducts } from "@/lib/fallback";
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, "");
-
 export async function fetchProducts(): Promise<Product[]> {
   try {
-    const endpoint = API_URL ? `${API_URL}/products` : "/api/products";
-    const res = await fetch(endpoint, { cache: "no-store" });
+    const res = await fetch("/api/products", { cache: "no-store" });
     if (!res.ok) throw new Error("Failed");
     return res.json();
   } catch {
@@ -16,8 +13,7 @@ export async function fetchProducts(): Promise<Product[]> {
 
 export async function fetchCategories(): Promise<Category[]> {
   try {
-    const endpoint = API_URL ? `${API_URL}/categories` : "/api/categories";
-    const res = await fetch(endpoint, { cache: "no-store" });
+    const res = await fetch("/api/categories", { cache: "no-store" });
     if (!res.ok) throw new Error("Failed");
     return res.json();
   } catch {
@@ -29,8 +25,7 @@ export async function fetchProductBySlug(
   slug: string
 ): Promise<Product | null> {
   try {
-    const endpoint = API_URL ? `${API_URL}/products/${slug}` : `/api/products/${slug}`;
-    const res = await fetch(endpoint, {
+    const res = await fetch(`/api/products/${slug}`, {
       cache: "no-store"
     });
     if (!res.ok) return null;
@@ -42,8 +37,7 @@ export async function fetchProductBySlug(
 
 export async function fetchPriceOffers(slug: string) {
   try {
-    const endpoint = API_URL ? `${API_URL}/prices/${slug}` : `/api/prices/${slug}`;
-    const res = await fetch(endpoint, { cache: "no-store" });
+    const res = await fetch(`/api/prices/${slug}`, { cache: "no-store" });
     if (!res.ok) {
       return [];
     }
@@ -62,7 +56,7 @@ export async function createOrder(
 },
   accessToken: string
 ) {
-  const res = await fetch(`${API_URL}/orders`, {
+  const res = await fetch("/api/orders", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

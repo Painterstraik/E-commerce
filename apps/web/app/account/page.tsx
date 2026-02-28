@@ -23,7 +23,7 @@ export default function AccountPage() {
       const token = sessionData.session?.access_token;
       if (!token) return;
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}/orders?user_id=${data.user.id}`,
+        `/api/orders?user_id=${data.user.id}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       if (res.ok) {
