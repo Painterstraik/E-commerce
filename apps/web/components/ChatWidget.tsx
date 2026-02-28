@@ -101,7 +101,7 @@ export function ChatWidget() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
-  const quickTopics = useMemo(() => helpTopics.slice(0, 6), []);
+  const quickTopics = useMemo(() => helpTopics, []);
 
   useEffect(() => {
     if (!open) return;
@@ -117,6 +117,12 @@ export function ChatWidget() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
+
+  useEffect(() => {
+    if (open && messages.length === 0) {
+      setShowInitialChoices(true);
+    }
+  }, [open, messages.length]);
 
   function replyWithTopic(topic: HelpTopic, prompt: string) {
     setMessages((prev) => [
