@@ -830,11 +830,11 @@ set image_url = '/products/components/netzteil.png'
 where name ilike '%PSU%';
 
 update products
-set image_url = '/products/components/luftkühler.png'
+set image_url = '/products/components/luftkuehler.png'
 where name ilike '%Cooler%';
 
 update products
-set image_url = '/products/components/wasserkühlung.png'
+set image_url = '/products/components/wasserkuehlung.png'
 where name ilike '%AIO%';
 
 update products
